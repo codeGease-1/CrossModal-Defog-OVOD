@@ -1,0 +1,26 @@
+{
+  "rgb_h": {
+    "macro_group_psnr_difference_db": -0.8201185335713937,
+    "stratified_content_group_bootstrap_95": [
+      -0.9333345050682437,
+      -0.7124593164385781
+    ],
+    "scope": "single fixed training seed; exact-clear-content groups only; does not include training-seed or geographic uncertainty"
+  },
+  "fixed_h": {
+    "macro_group_psnr_difference_db": -0.6784214299389572,
+    "stratified_content_group_bootstrap_95": [
+      -0.804757030457471,
+      -0.551764574621154
+    ],
+    "scope": "single fixed training seed; exact-clear-content groups only; does not include training-seed or geographic uncertainty"
+  },
+  "dynamic_h": {
+    "macro_group_psnr_difference_db": -0.3938770758449574,
+    "stratified_content_group_bootstrap_95": [
+      -0.503304588795023,
+      -0.2862024749946317
+    ],
+    "scope": "single fixed training seed; exact-clear-content groups only; does not include training-seed or geographic uncertainty"
+  }
+}

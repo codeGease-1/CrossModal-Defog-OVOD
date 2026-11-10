@@ -1,0 +1,9 @@
+{
+  "steps": 8000,
+  "best_development_group_macro_psnr": 26.851397672197805,
+  "best_sha256": "57a526acff09176899e3837d2665005a26196e951e35762fd83ed518f288dd13",
+  "training_stream_digest": "55508111c1a46076595d33f30c5a1974a2f7a1dfd3d827c35a624c6ee116a638",
+  "seconds": 236.09836703166366,
+  "restoration_parameters": 934275,
+  "guide_parameters": 0
+}

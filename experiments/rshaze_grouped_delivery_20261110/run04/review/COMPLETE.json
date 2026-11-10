@@ -1,0 +1,16 @@
+{
+  "independent_summary_recompute": true,
+  "clear_groups_disjoint": true,
+  "four_training_streams_identical": {
+    "rgb": "55508111c1a46076595d33f30c5a1974a2f7a1dfd3d827c35a624c6ee116a638",
+    "rgb_h": "55508111c1a46076595d33f30c5a1974a2f7a1dfd3d827c35a624c6ee116a638",
+    "fixed_h": "55508111c1a46076595d33f30c5a1974a2f7a1dfd3d827c35a624c6ee116a638",
+    "dynamic_h": "55508111c1a46076595d33f30c5a1974a2f7a1dfd3d827c35a624c6ee116a638"
+  },
+  "frozen_models_unchanged": true,
+  "source_sha256": {
+    "scripts/dehazing_grouped_review/review.py": "f8d0a825f4a46895ad964a64837b186c176dcf35bcab4e5eca82d02632c3d519"
+  },
+  "official_split_failure_retained": true,
+  "limitations": "one seed; unknown parent-crop geography; regrouped dataset, not original official split"
+}

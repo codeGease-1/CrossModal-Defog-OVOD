@@ -1,3 +1,5 @@
+2026-11-10 去雾进展：[当日入口](../docs/dehazing_progress_20261110.md)、[内容分组与历史测试证据](rshaze_grouped_delivery_20261110/README.md)、[冻结主体小修正](refinement_delivery_20261110/README.md)、[网络内部使用H](internal_h_delivery_20261110/README.md)。后两轮仅开发实验，未重新使用已曝光测试；权重、恢复状态、PNG和数据均留在用户授权的今日持久卷/root/gpufree-data。
+
 # 精选实验归档
 
 2026-11-02 追加：[候选校正提交归档](candidate_correction_delivery_20261102/README.md)。包括冻结候选动态融合、联合校正、逐样本三条件成功/失败指标、完整成本、协议、训练记录和权重哈希。原始文件字节不变，归档路径映射见 manifest.json；不发布权重、缓存或重复源码快照。

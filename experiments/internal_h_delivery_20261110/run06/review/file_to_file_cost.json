@@ -1,0 +1,26 @@
+[
+  {
+    "model": "baseline",
+    "size": 512,
+    "scope": "PNG read/decode/H2D/full eager/D2H/encode/write; excludes model load, fsync and network",
+    "p50_ms": 98.56771677732468,
+    "p95_ms": 101.51562057435513,
+    "repetitions": 8
+  },
+  {
+    "model": "prior_seed42",
+    "size": 512,
+    "scope": "PNG read/decode/H2D/full eager/D2H/encode/write; excludes model load, fsync and network",
+    "p50_ms": 141.32999628782272,
+    "p95_ms": 146.16615567356348,
+    "repetitions": 8
+  },
+  {
+    "model": "rgb_seed42",
+    "size": 512,
+    "scope": "PNG read/decode/H2D/full eager/D2H/encode/write; excludes model load, fsync and network",
+    "p50_ms": 98.40971231460571,
+    "p95_ms": 100.64066145569086,
+    "repetitions": 8
+  }
+]

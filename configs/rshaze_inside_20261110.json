@@ -1,0 +1,11 @@
+{
+  "parent": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped",
+  "previous": "/root/gpufree-data/dehaze-runs/20261110_run05b_frozen_rgb_refinement",
+  "output": "/root/gpufree-data/dehaze-runs/20261110_run06_internal_H",
+  "patch": 256,
+  "batch_size": 8,
+  "steps": 4000,
+  "eval_every": 1000,
+  "body_lr": 0.00001,
+  "adapter_lr": 0.0001
+}

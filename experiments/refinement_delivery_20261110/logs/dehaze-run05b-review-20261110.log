@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-b-20261110/scripts/dehazing_refine_review/review.py", line 138, in <module>
+    p=argparse.ArgumentParser();p.add_argument("--config",required=True);a=p.parse_args();main(read(a.config))
+                                                                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-b-20261110/scripts/dehazing_refine_review/review.py", line 19, in main
+    cfg=read(config);out=Path(cfg["output"])
+        ^^^^^^^^^^^^
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-b-20261110/scripts/dehazing/common.py", line 8, in read
+    def read(p):return json.loads(Path(p).read_text(encoding="utf-8"))
+                                  ^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 871, in __new__
+    self = cls._from_parts(args)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 509, in _from_parts
+    drv, root, parts = self._parse_args(args)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/pathlib.py", line 493, in _parse_args
+    a = os.fspath(a)
+        ^^^^^^^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not dict

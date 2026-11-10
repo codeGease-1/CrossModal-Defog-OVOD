@@ -1,0 +1,6 @@
+{
+  "source_before": "dfb7bfcfc207ae01cc141bdd5fb40976fe0df8244964b26b056178ea1e88005a",
+  "source_after": "239dc7dde9fb870a4081f872a1ece32b9d8575163a05ac4d61d8880513ff34a1",
+  "fix": "Cast NumPy boolean count sums to Python int before JSON. Original frozen source snapshots retained on cloud.",
+  "training_before_failure": false
+}

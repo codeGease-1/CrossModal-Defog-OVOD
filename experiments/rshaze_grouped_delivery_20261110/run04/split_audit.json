@@ -1,0 +1,50 @@
+{
+  "counts": {
+    "train": {
+      "RSHaze_G": {
+        "pairs": 1039,
+        "clear_groups": 166
+      },
+      "RSHaze_L": {
+        "pairs": 4050,
+        "clear_groups": 4050
+      },
+      "RSHaze_S": {
+        "pairs": 999,
+        "clear_groups": 90
+      }
+    },
+    "development": {
+      "RSHaze_G": {
+        "pairs": 129,
+        "clear_groups": 27
+      },
+      "RSHaze_L": {
+        "pairs": 675,
+        "clear_groups": 675
+      },
+      "RSHaze_S": {
+        "pairs": 179,
+        "clear_groups": 15
+      }
+    },
+    "test": {
+      "RSHaze_G": {
+        "pairs": 162,
+        "clear_groups": 27
+      },
+      "RSHaze_L": {
+        "pairs": 675,
+        "clear_groups": 675
+      },
+      "RSHaze_S": {
+        "pairs": 152,
+        "clear_groups": 15
+      }
+    }
+  },
+  "exact_clear_group_intersections_zero": true,
+  "original_official_split_reused": false,
+  "motivation": "Original official split has 651 test clear targets repeated in training; filenames and encoded-file hashes miss re-encoded identical pixels.",
+  "remaining_limit": "Decoded identical clear images grouped globally; unavailable original-parent crop/geolocation map prevents proving all adjacent crops or geographic regions are disjoint."
+}

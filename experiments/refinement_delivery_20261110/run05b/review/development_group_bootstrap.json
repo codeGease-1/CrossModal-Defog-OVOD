@@ -1,0 +1,26 @@
+{
+  "rgb_minus_baseline": {
+    "mean_db": 0.013254544912320558,
+    "descriptive_95_interval": [
+      -0.0005319363154342009,
+      0.026436535801337452
+    ],
+    "scope": "development data used for checkpoint selection; single seed; not an unbiased confirmation interval"
+  },
+  "prior_minus_baseline": {
+    "mean_db": 0.01994291273517216,
+    "descriptive_95_interval": [
+      -0.0011419352355520752,
+      0.040907056587417855
+    ],
+    "scope": "development data used for checkpoint selection; single seed; not an unbiased confirmation interval"
+  },
+  "prior_minus_rgb": {
+    "mean_db": 0.006688367822851606,
+    "descriptive_95_interval": [
+      -0.0019379143971039246,
+      0.015328135696039559
+    ],
+    "scope": "development data used for checkpoint selection; single seed; not an unbiased confirmation interval"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "all_models": [
+    "identity",
+    "rgb",
+    "rgb_h",
+    "fixed_h",
+    "dynamic_h"
+  ],
+  "test_pairs": 989,
+  "precision": "FP32",
+  "native_size": [
+    512,
+    512
+  ],
+  "original_official_split": false,
+  "same_clear_content_groups_disjoint": true,
+  "parent_scene_geographic_independence": "not established",
+  "test_exposed_now": true,
+  "subsequent_tuning": "development only; this test is no longer fresh confirmation"
+}

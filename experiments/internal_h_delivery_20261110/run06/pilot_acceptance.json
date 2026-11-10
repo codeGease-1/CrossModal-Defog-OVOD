@@ -1,0 +1,11 @@
+{
+  "delta_db": 0.0017126259556228263,
+  "checks": {
+    "gain_at_least_0.10dB": false,
+    "beats_frozen_baseline": true,
+    "all_subsets_within_0.10dB": true,
+    "ssim_within_0.002": true,
+    "clear_within_0.002": true
+  },
+  "passed": false
+}

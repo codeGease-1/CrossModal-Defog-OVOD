@@ -1,0 +1,32 @@
+{
+  "parent": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped",
+  "output": "/root/gpufree-data/dehaze-runs/20261110_run05b_frozen_rgb_refinement",
+  "seed": 42,
+  "patch": 256,
+  "batch_size": 8,
+  "width": 24,
+  "delta_limit": 0.1,
+  "steps": 4000,
+  "eval_every": 500,
+  "lr": 0.0005,
+  "clear_fraction": 0.1,
+  "edge_weight": 0.05,
+  "delta_penalty": 0.01,
+  "modes": [
+    "rgb",
+    "prior"
+  ],
+  "test_policy": "Development only; no evaluation of already exposed 989-image test.",
+  "acceptance": {
+    "prior_vs_rgb_head_psnr_db": 0.1,
+    "prior_vs_base_psnr_db": 0,
+    "maximum_subgroup_psnr_drop_db": 0.1,
+    "maximum_ssim_drop": 0.002,
+    "maximum_clear_mae_increase_over_base": 0.002,
+    "rgb_head_vs_base_psnr_db": 0.05,
+    "scope": "Exploratory development gates, not new confirmation or physical confidence probabilities."
+  },
+  "initialization": "Same head weights, last convolution zero. RGB-only seventh input is grayscale, prior seventh input is predicted H.",
+  "budget": "Only two 7395-parameter heads, 4000 steps each, seed42; body and prior network frozen; no automatic architecture search",
+  "work_location_override": "User authorized implementation and experiments on today's rented4090 /root/gpufree-data"
+}

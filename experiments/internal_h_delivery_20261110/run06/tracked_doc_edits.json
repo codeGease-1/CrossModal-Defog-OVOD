@@ -1,0 +1,17 @@
+[
+  {
+    "path": "experiments/README.md",
+    "before_sha256": "53e8216b489887e8cbea20e3575b6298ba3de0344a53b0f9c06f7f907890c657",
+    "after_sha256": "4f94bc9c007fa6d284d893513ec2bb2a957da45ff17ed52ea2782794304e1040"
+  },
+  {
+    "path": "docs/guides/github_sync.md",
+    "before_sha256": "67d23f38cee663a59a8113d913d6ff5ed265474ee04116cc58a80638d48d04c2",
+    "after_sha256": "4256df68371b41b5c06b2396cc4a9a13dc2afe1d92c124415d9ba40ae8d7b6a7"
+  },
+  {
+    "path": ".gitattributes",
+    "before_sha256": "49167c16c61734875932a4df37ef4dd2b4f838c6efa523a504f4ae226b6a7d0c",
+    "after_sha256": "8409cf41bb5387ff7369724e0aac6d9f773056526e8e06a6b4499b3244a5fcba"
+  }
+]

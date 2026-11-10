@@ -1,0 +1,6 @@
+{
+  "paired_clear_identity_exact": true,
+  "augmentation_and_data_rng_resume_exact": true,
+  "training_and_H_groups_exclude_development_and_test": true,
+  "finite_normalized_native_crops": true
+}

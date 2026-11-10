@@ -1,0 +1,6 @@
+{
+  "development_pairs": 983,
+  "test_evaluated": false,
+  "decomposition": "MSE(error)=mean_channel(mean_spatial(error)^2)+remaining spatial variation; target-based diagnostic only, never used for inference correction",
+  "content_proxy": "input brightness is an RGB statistic, not land-cover semantics"
+}

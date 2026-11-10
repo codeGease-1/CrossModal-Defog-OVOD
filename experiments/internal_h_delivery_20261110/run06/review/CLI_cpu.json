@@ -1,0 +1,10 @@
+{
+  "format": "internal_h_v1",
+  "mode": "prior",
+  "seed": 42,
+  "step": 4000,
+  "weights_sha256": "bc535824f2623aaedff6de65e448ae35371e07d0b1b19676516deadfd0bb58bb",
+  "input_sha256": "b3936dddb761b4b61c2028da6d2fdf4affce49ac97634514e517bdb27e2f314d",
+  "device": "cpu",
+  "precision": "FP32"
+}

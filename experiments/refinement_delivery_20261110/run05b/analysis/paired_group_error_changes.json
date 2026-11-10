@@ -1,0 +1,80 @@
+{
+  "rgb_h": {
+    "RSHaze_G": {
+      "groups": 27,
+      "improved_groups": 6,
+      "worse_groups": 21,
+      "group_mean_psnr_difference": -0.48699953232282456,
+      "group_mean_edge_mae_difference": -0.0002984535254577481,
+      "group_mean_global_color_bias_energy_difference": -0.00029928861222325206
+    },
+    "RSHaze_L": {
+      "groups": 675,
+      "improved_groups": 208,
+      "worse_groups": 467,
+      "group_mean_psnr_difference": -0.6714625732987015,
+      "group_mean_edge_mae_difference": -0.00011350353144937091,
+      "group_mean_global_color_bias_energy_difference": 0.00034549690593832093
+    },
+    "RSHaze_S": {
+      "groups": 15,
+      "improved_groups": 1,
+      "worse_groups": 14,
+      "group_mean_psnr_difference": -1.1801810504572992,
+      "group_mean_edge_mae_difference": -1.3068978493442224e-05,
+      "group_mean_global_color_bias_energy_difference": 0.0007294694390567726
+    }
+  },
+  "fixed_h": {
+    "RSHaze_G": {
+      "groups": 27,
+      "improved_groups": 23,
+      "worse_groups": 4,
+      "group_mean_psnr_difference": 0.6200634328986813,
+      "group_mean_edge_mae_difference": -0.0014493147994932014,
+      "group_mean_global_color_bias_energy_difference": -0.0005221126924988455
+    },
+    "RSHaze_L": {
+      "groups": 675,
+      "improved_groups": 216,
+      "worse_groups": 459,
+      "group_mean_psnr_difference": -0.8563684943870262,
+      "group_mean_edge_mae_difference": -0.0004346282540441111,
+      "group_mean_global_color_bias_energy_difference": 0.0005801414498817844
+    },
+    "RSHaze_S": {
+      "groups": 15,
+      "improved_groups": 0,
+      "worse_groups": 15,
+      "group_mean_psnr_difference": -1.3588704944567458,
+      "group_mean_edge_mae_difference": -0.0004303012320724305,
+      "group_mean_global_color_bias_energy_difference": 0.0003186658040535487
+    }
+  },
+  "dynamic_h": {
+    "RSHaze_G": {
+      "groups": 27,
+      "improved_groups": 22,
+      "worse_groups": 5,
+      "group_mean_psnr_difference": 0.5746477781359695,
+      "group_mean_edge_mae_difference": -0.0012044638166790482,
+      "group_mean_global_color_bias_energy_difference": -0.0005114127115697291
+    },
+    "RSHaze_L": {
+      "groups": 675,
+      "improved_groups": 195,
+      "worse_groups": 480,
+      "group_mean_psnr_difference": -0.706291697466815,
+      "group_mean_edge_mae_difference": -0.0003458218588666232,
+      "group_mean_global_color_bias_energy_difference": 0.000385632651900778
+    },
+    "RSHaze_S": {
+      "groups": 15,
+      "improved_groups": 1,
+      "worse_groups": 14,
+      "group_mean_psnr_difference": -0.7393988181010189,
+      "group_mean_edge_mae_difference": -0.0002353770225526277,
+      "group_mean_global_color_bias_energy_difference": 8.442880956265485e-05
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mode": "dynamic_h",
+  "input": "hazy RGB only",
+  "shape": [
+    512,
+    512,
+    3
+  ],
+  "device": "cuda",
+  "execution": "captured",
+  "build_seconds_excluding_model_loading": 0.5259041786193848,
+  "forward_seconds": 0.008092477917671204,
+  "weights": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/dynamic_h/best.pth",
+  "execution_policy": "FP32 below 512x512; BF16 at/above; --fp32 overrides",
+  "cold_eager_warning": "first eager forward may initialize kernels; use repeated benchmark for steady latency"
+}

@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "error": "AssertionError('Exact train/test clean-pixel overlap; do not proceed with frozen pretrained guidance')",
+  "updated_unix": 1794282306.0469623
+}

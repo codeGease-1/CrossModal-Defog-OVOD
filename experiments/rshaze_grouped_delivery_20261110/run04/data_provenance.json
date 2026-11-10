@@ -1,0 +1,13 @@
+{
+  "native_cache": "/root/gpufree-data/dehaze-runs/20261110_run03_native_official/cache",
+  "native_train_manifest_sha256": "e620d0ef7e62aaea0cc46b6e420bcf2af379eaa5ef96a5185982d478c02efb59",
+  "native_test_manifest_sha256": "1c387ca718a9a24b9fdaef92415bd53e040b28af3ef97322fcce074bfccbfa00",
+  "archive_identity": {
+    "archive": "/root/gpufree-data/RSHaze+.zip",
+    "md5": "82a4d5f5d6eff35989a64bbf233fa65c",
+    "publisher_md5": "82a4d5f5d6eff35989a64bbf233fa65c",
+    "source": "https://zenodo.org/records/13837162",
+    "match": true
+  },
+  "old_weights": "NONE reused; previous models saw most new holdouts and are ineligible as independent controls."
+}

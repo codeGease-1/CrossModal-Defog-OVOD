@@ -48,3 +48,10 @@
 /docs/匹配训练机会的候选校正动态融合报告_20261102.md -text
 /docs/联合校正构建与运行协议_20261102.md -text
 /docs/candidate_correction_next_steps_20261102.md -text
+
+# Preserve frozen 2026-11-10 dehazing source, protocols and configs.
+/scripts/dehazing*/** -text
+/src/models/dehazing/** -text
+/configs/*20261110.json -text
+/docs/*20261110.* -text
+/docs/guides/github_sync.md -text

@@ -1,0 +1,13 @@
+{
+  "models": {
+    "rgb": "57a526acff09176899e3837d2665005a26196e951e35762fd83ed518f288dd13",
+    "rgb_h": "82c99c8ed27004fbd63229fe5a76f34e9acc95fe4fcfff8423805815891bcb5d",
+    "fixed_h": "9a17f0879e2082d9e39ffaab5cfb9996d99c8db6d249038be1160fa11ec1bf82",
+    "dynamic_h": "3d3736b2a136d2d9044a71be4b584936a6352ccffccf1624934585a6a878f8bd"
+  },
+  "protocol_sha256": "8942655f07b9480ddd14aa266b873e29db79677f9c432c12eac6272c255698e6",
+  "split_sha256": "41d741750b6a37dba85b0e21c4da6829102f679f4ee58363c129238cc5b7bb0e",
+  "frozen_unix": 1794284225.683015,
+  "all_models_selected_before_test": true,
+  "old_weights_used": false
+}

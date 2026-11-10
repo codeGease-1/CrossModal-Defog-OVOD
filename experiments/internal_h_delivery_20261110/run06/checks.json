@@ -1,0 +1,7 @@
+{
+  "same_adapter_initialization": true,
+  "zero_adapter_equals_baseline_odd_size": true,
+  "body_and_adapter_receive_gradients": true,
+  "H_frozen": true,
+  "adapter_parameters": 568
+}

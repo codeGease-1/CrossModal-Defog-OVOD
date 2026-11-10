@@ -1,0 +1,15 @@
+{
+  "format": "frozen_rgb_refiner_v1",
+  "mode": "prior",
+  "execution": "captured",
+  "shape": [
+    133,
+    129,
+    3
+  ],
+  "device": "cuda",
+  "precision": "FP32",
+  "forward_seconds": 0.004083938896656036,
+  "capture_build_seconds": 0.4712328799068928,
+  "input": "hazy RGB only"
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "mode": "baseline",
+    "execution": "eager",
+    "size": [
+      512,
+      512
+    ],
+    "p50_ms": 97.3694659769535,
+    "p95_ms": 100.6331680342555,
+    "scope": "Actual warmed PNG read/decode/normalize/H2D/full pipeline/D2H/quantize/PNG encode/write; excludes model/capture construction, fsync and network"
+  },
+  {
+    "mode": "baseline",
+    "execution": "captured",
+    "size": [
+      512,
+      512
+    ],
+    "p50_ms": 95.95215506851673,
+    "p95_ms": 100.77944193035364,
+    "scope": "Actual warmed PNG read/decode/normalize/H2D/full pipeline/D2H/quantize/PNG encode/write; excludes model/capture construction, fsync and network"
+  },
+  {
+    "mode": "rgb",
+    "execution": "eager",
+    "size": [
+      512,
+      512
+    ],
+    "p50_ms": 106.25400952994823,
+    "p95_ms": 109.52222272753716,
+    "scope": "Actual warmed PNG read/decode/normalize/H2D/full pipeline/D2H/quantize/PNG encode/write; excludes model/capture construction, fsync and network"
+  },
+  {
+    "mode": "rgb",
+    "execution": "captured",
+    "size": [
+      512,
+      512
+    ],
+    "p50_ms": 106.9533172994852,
+    "p95_ms": 108.52529015392065,
+    "scope": "Actual warmed PNG read/decode/normalize/H2D/full pipeline/D2H/quantize/PNG encode/write; excludes model/capture construction, fsync and network"
+  },
+  {
+    "mode": "prior",
+    "execution": "eager",
+    "size": [
+      512,
+      512
+    ],
+    "p50_ms": 147.44595997035503,
+    "p95_ms": 156.35572113096714,
+    "scope": "Actual warmed PNG read/decode/normalize/H2D/full pipeline/D2H/quantize/PNG encode/write; excludes model/capture construction, fsync and network"
+  },
+  {
+    "mode": "prior",
+    "execution": "captured",
+    "size": [
+      512,
+      512
+    ],
+    "p50_ms": 145.66203206777573,
+    "p95_ms": 153.57355177402496,
+    "scope": "Actual warmed PNG read/decode/normalize/H2D/full pipeline/D2H/quantize/PNG encode/write; excludes model/capture construction, fsync and network"
+  }
+]

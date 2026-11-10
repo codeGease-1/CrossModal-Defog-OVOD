@@ -1,0 +1,20 @@
+NATIVE_CACHE train 1000 7130
+NATIVE_CACHE train 2000 7130
+NATIVE_CACHE train 3000 7130
+NATIVE_CACHE train 4000 7130
+NATIVE_CACHE train 5000 7130
+NATIVE_CACHE train 6000 7130
+NATIVE_CACHE train 7000 7130
+Traceback (most recent call last):
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-official-20261110/scripts/dehazing_official/run.py", line 160, in <module>
+    a=argparse.ArgumentParser();a.add_argument("--config",required=True);args=a.parse_args();main(args.config)
+                                                                                             ^^^^^^^^^^^^^^^^^
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-official-20261110/scripts/dehazing_official/run.py", line 149, in main
+    p=protocol(cfg)
+      ^^^^^^^^^^^^^
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-official-20261110/scripts/dehazing_official/run.py", line 22, in protocol
+    prepare(cfg)
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-official-20261110/scripts/dehazing_official/data.py", line 37, in prepare
+    assert not overlaps,"Exact train/test clean-pixel overlap; do not proceed with frozen pretrained guidance"
+           ^^^^^^^^^^^^
+AssertionError: Exact train/test clean-pixel overlap; do not proceed with frozen pretrained guidance

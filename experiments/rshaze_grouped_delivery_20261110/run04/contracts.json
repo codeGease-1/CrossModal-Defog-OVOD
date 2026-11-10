@@ -1,0 +1,6 @@
+{
+  "identity_initialization_and_odd_sizes": true,
+  "predicted_map_can_affect_restoration": true,
+  "disk_optimizer_resume_next_update_equal": true,
+  "rgb_psnr_and_gaussian_valid_ssim": true
+}

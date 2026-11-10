@@ -1,0 +1,8 @@
+{
+  "original_helper": "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-b-20261110/scripts/dehazing_refine_review/review.py",
+  "original_helper_sha256": "d47d70c301d909217a53bc60dcfc08cc083665354261677f2cd153e1709149e7",
+  "corrected_helper": "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-b-20261110/scripts/dehazing_refine_audit/review.py",
+  "corrected_sha256": "fffb6f0417d067372df0b2f31821ce40cc03c32c8c5fd7768386d1378588c600",
+  "fix": "main accepts config path; pass a.config once, not an already decoded dictionary",
+  "training_source_or_weights_changed": false
+}

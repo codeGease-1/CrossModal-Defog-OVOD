@@ -1,0 +1,114 @@
+[
+  {
+    "mode": "rgb",
+    "execution": "eager",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 105.00488802790642,
+    "p95_ms": 110.43301559984684,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.015665315091609955,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  },
+  {
+    "mode": "rgb",
+    "execution": "captured",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 103.64306904375553,
+    "p95_ms": 106.88063893467188,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.08923598751425743,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  },
+  {
+    "mode": "rgb_h",
+    "execution": "eager",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 109.89638604223728,
+    "p95_ms": 113.13444674015045,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.024048134684562683,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  },
+  {
+    "mode": "rgb_h",
+    "execution": "captured",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 108.60089398920536,
+    "p95_ms": 110.10886114090681,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.10640368238091469,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  },
+  {
+    "mode": "fixed_h",
+    "execution": "eager",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 110.44922284781933,
+    "p95_ms": 112.6467514783144,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.019881226122379303,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  },
+  {
+    "mode": "fixed_h",
+    "execution": "captured",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 108.66579413414001,
+    "p95_ms": 114.26606327295303,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.11174634844064713,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  },
+  {
+    "mode": "dynamic_h",
+    "execution": "eager",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 110.39472557604313,
+    "p95_ms": 129.07530721276999,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.02087848260998726,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  },
+  {
+    "mode": "dynamic_h",
+    "execution": "captured",
+    "size": [
+      512,
+      512
+    ],
+    "precision": "FP32",
+    "p50_ms": 107.53009282052517,
+    "p95_ms": 111.68796066194773,
+    "runner_construction_seconds_excluding_checkpoint_read": 0.1103702150285244,
+    "scope": "actual warmed-file read+PNG decode+normalize+H2D+full inference+D2H+quantize+PNG encode+file write; excludes checkpoint loading and fsync/durable storage/network latency",
+    "source_id": "RSHaze_G_train_108"
+  }
+]

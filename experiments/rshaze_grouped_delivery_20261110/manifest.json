@@ -1,0 +1,406 @@
+{
+  "files": [
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/protocol.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/protocol.json",
+      "bytes": 6627,
+      "sha256": "8942655f07b9480ddd14aa266b873e29db79677f9c432c12eac6272c255698e6"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/run_config.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/run_config.json",
+      "bytes": 1245,
+      "sha256": "ac40435f295ceeb0e84db4596065b35ce2826340c6ee9edd5e012698674fc930"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/split_manifest.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/split_manifest.json",
+      "bytes": 6023462,
+      "sha256": "41d741750b6a37dba85b0e21c4da6829102f679f4ee58363c129238cc5b7bb0e"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/split_audit.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/split_audit.json",
+      "bytes": 1242,
+      "sha256": "99928f3fe07966161532eb5d0003a04e8642ce2c5720cfed9f44949a26640e6f"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/data_provenance.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/data_provenance.json",
+      "bytes": 662,
+      "sha256": "972c5e1f68407750e5ebca46cf8f62a8dc29a61465cde082c3b8155102ac2829"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/environment.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/environment.json",
+      "bytes": 577,
+      "sha256": "8274cecbed9cb9d16cb14b3710092c09680d7a4ccf580d8be83d3d79bc716894"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/rotation_flip_overlap_audit.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/rotation_flip_overlap_audit.json",
+      "bytes": 163,
+      "sha256": "544feb2e80c2f2f0006f75c926e35fd7fc362fb0f3639abdb0367fe703cc6c15"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/grouped_data_contracts.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/grouped_data_contracts.json",
+      "bytes": 195,
+      "sha256": "bf10bcfe2d62ba08975f02d77b7b2de3cc7323381ad9894c73ab24f83d1fe59c"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/contracts.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/contracts.json",
+      "bytes": 194,
+      "sha256": "242a1c02f5b055f64801ba74848648539c420f06828944934611db011c4b2f84"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/TEST_FREEZE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/TEST_FREEZE.json",
+      "bytes": 631,
+      "sha256": "146553eb417cbb9ba3b3217b78bfed786c58cadad7b1ca6a21d1bb031e5f8c31"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/status.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/status.json",
+      "bytes": 126,
+      "sha256": "f4d385f3a5bea72284da7953035586034253606d89c16323070aafd743e0a1a9"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/report.md",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/report.md",
+      "bytes": 7294,
+      "sha256": "1dec6d4083f03171020519c3801d20b51329b1be3e3cb7237f9387885011d52b"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/heldout_test/rgb_per_image.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/heldout_test/rgb_per_image.csv",
+      "bytes": 150580,
+      "sha256": "34962768aeea3910a587d45266e73b0b2cc2f6d45eb8b276b4ee501d1d8deebb"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/heldout_test/summary.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/heldout_test/summary.json",
+      "bytes": 7210,
+      "sha256": "a74aedd633fd33ca17e5e49fb0451c9047189815dad82db69ca04f6b5caaf34f"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/heldout_test/fixed_h_per_image.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/heldout_test/fixed_h_per_image.csv",
+      "bytes": 150562,
+      "sha256": "7a87715074fd1c0b5ee8f1bc777c13cfc418e45e3de808405bf708b5b4ed6b7a"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/heldout_test/rgb_h_per_image.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/heldout_test/rgb_h_per_image.csv",
+      "bytes": 150626,
+      "sha256": "25e9feb60cf90f520eb1c5f5ea3001e4018dbc038a37dbd54ba994f0e041e267"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/heldout_test/identity_per_image.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/heldout_test/identity_per_image.csv",
+      "bytes": 149907,
+      "sha256": "f29d4a9db7efe9ef529b5da161d59cbbc345757ceb3c96a2c22ea6b8b3b99b07"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/heldout_test/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/heldout_test/COMPLETE.json",
+      "bytes": 438,
+      "sha256": "b09d420d2b6b2d7ab845abaca9e76d85bd0dff1a5e4738f765959c1b06ae0e99"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/heldout_test/dynamic_h_per_image.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/heldout_test/dynamic_h_per_image.csv",
+      "bytes": 150604,
+      "sha256": "4f1e4c93ccf1b9d0c5a5f3e15d1192560b602590b09a7205bc336690ef697b78"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb/history.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb/history.json",
+      "bytes": 1872,
+      "sha256": "1556c0f0d0d8ef10d9b6752a2e54379bf3c615b637200be7fc05bd80f9ec1c02"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb/COMPLETE.json",
+      "bytes": 353,
+      "sha256": "b6f1d74894d0ce55af150b0ef3377b362a563464b39feab25ab14bed8c84fb32"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb/selected_development.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb/selected_development.csv",
+      "bytes": 149667,
+      "sha256": "4cbf0d1fa22623ace8d3c2e41765ec3428fae426b04770405d0afeed24f21c2f"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb/selected_development_summary.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb/selected_development_summary.json",
+      "bytes": 1330,
+      "sha256": "99e1630648b543036b7c7dcbc5ff07610aeffa698a075c74d8a37bd82c965340"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb_h/history.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb_h/history.json",
+      "bytes": 1863,
+      "sha256": "0793adf4d03acbbc331371b41837ed8d9386dcb304c6caa3f0fd376ceef2a2bb"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb_h/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb_h/COMPLETE.json",
+      "bytes": 357,
+      "sha256": "ec146aeafdd46009c9de7b2fed327ccb384f72085e70fcfb8d587ea9caa638f0"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb_h/selected_development.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb_h/selected_development.csv",
+      "bytes": 149603,
+      "sha256": "5addec542398ef9e87a0614b143f7774a83e07c87851faa7d788ebaa236ae950"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/rgb_h/selected_development_summary.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/rgb_h/selected_development_summary.json",
+      "bytes": 1332,
+      "sha256": "ec164f5c14459cbae93ffe27dbacc7a9b8dfc69eff98db1e16f09805f30f31ac"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/fixed_h/history.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/fixed_h/history.json",
+      "bytes": 1877,
+      "sha256": "d2ffc5bacacc2c67d8c8eb2d5d5b0354204e98e3dae45f8b8646be083f085703"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/fixed_h/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/fixed_h/COMPLETE.json",
+      "bytes": 358,
+      "sha256": "6379057853a972453bafb409350e3223e7582c0a212bded97602d13fb8b06e3c"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/fixed_h/selected_development.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/fixed_h/selected_development.csv",
+      "bytes": 149690,
+      "sha256": "aed6f301bc8506026dd1c69b16b5beb69e118f5ba289f0af25cf4b3d7614de2d"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/fixed_h/selected_development_summary.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/fixed_h/selected_development_summary.json",
+      "bytes": 1334,
+      "sha256": "71259f906a0f74848045c5eb47cf34b769cffdec4206ede12a5b4226d403bad4"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/dynamic_h/history.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/dynamic_h/history.json",
+      "bytes": 1873,
+      "sha256": "dc24132d4214f7b125dcd23033f97d0912f86ecc59cafa3e76af2df76cc50281"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/dynamic_h/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/dynamic_h/COMPLETE.json",
+      "bytes": 357,
+      "sha256": "07600dad4ae829a8c27dd3b8aaa1342b338e80d72cc680d6c78b6bfef7c9bd58"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/dynamic_h/selected_development.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/dynamic_h/selected_development.csv",
+      "bytes": 149645,
+      "sha256": "e111801a26a0c91108c73f3d544ee1c1a6a968a23bda1dc195d465b82cefaeb4"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/models/dynamic_h/selected_development_summary.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/models/dynamic_h/selected_development_summary.json",
+      "bytes": 1329,
+      "sha256": "4a2185dc590965e7fadc10001bbe0974c0143318a0c38ce0b1ad40b55b39c83b"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/guidance/rgb/history.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/guidance/rgb/history.json",
+      "bytes": 585,
+      "sha256": "87f48c97c49f59043e968fe77d51fe8f54d2e261b55838392a1c9ef439056758"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/guidance/rgb/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/guidance/rgb/COMPLETE.json",
+      "bytes": 330,
+      "sha256": "d12a08e853925298d6758c59b709c257ecfa7869974ab26c4585018c43478cdd"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/guidance/dynamic/history.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/guidance/dynamic/history.json",
+      "bytes": 589,
+      "sha256": "c51c0c0fb9871bc0841605c4e724f0c8f53808526a68cb2006e238594a61c5e3"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/guidance/dynamic/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/guidance/dynamic/COMPLETE.json",
+      "bytes": 331,
+      "sha256": "29c20fd330c0ae977ea9f3a36a010b7b51c3c74a2bbb55ffcc267277288f2d16"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/guidance/calibration.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/guidance/calibration.json",
+      "bytes": 6067,
+      "sha256": "d7ec16f438c6f68f1565bb3491e64bafafa5b2268c81a5fef321f64406995a37"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/HELDOUT_dynamic_captured.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/HELDOUT_dynamic_captured.json",
+      "bytes": 542,
+      "sha256": "b9b0abaa810db733919e9f7b2da27a7b63f97baa6ed0bd97cf1da3dfe410f3cf"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/paired_group_comparisons.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/paired_group_comparisons.json",
+      "bytes": 956,
+      "sha256": "12b033a36d01ad06e55cbf9ae60e9506d8e47296204ee5a0e0fab54bc8a932e3"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/H_development_per_case.csv",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/H_development_per_case.csv",
+      "bytes": 37167,
+      "sha256": "120ec210e35ca8bfb737d12619673e31b52b43c976b52ed4322709ce10a519f6"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/full_pipeline_cost.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/full_pipeline_cost.json",
+      "bytes": 4425,
+      "sha256": "b4eef3387531aa25e742dd53389e1f0b975778adbf7662ad1256a892bf58f3e6"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/HELDOUT_dynamic_eager.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/HELDOUT_dynamic_eager.json",
+      "bytes": 521,
+      "sha256": "becbb10e1bdc58a21cd5d7a7cf471f727e37c9cee2e094dc33f7450a57a2bb25"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/COMPLETE.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/COMPLETE.json",
+      "bytes": 775,
+      "sha256": "5d3e18f8463f149313a949d7560b6b642adceeeab34efdef6bbf4dad378330d5"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/heldout_clear_condition.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/heldout_clear_condition.json",
+      "bytes": 36119,
+      "sha256": "c19d680271a03a72bc1c9e132e02b378258f93f1ccb0a23ee0548798128e8839"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run04_content_grouped/review/file_io_timings/summary.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run04/review/file_io_timings/summary.json",
+      "bytes": 3999,
+      "sha256": "af04da21f441706c8583a1c222cb1a6e99152377928f8960d430d482348425f0"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run03_native_official/status.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run03_rejected/status.json",
+      "bytes": 179,
+      "sha256": "c8cc8b30e5bbe6edecf7708a3b1d708b2d91e0372abd0f1853937804687adce2"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run03_native_official/cross_split_overlap_audit.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run03_rejected/cross_split_overlap_audit.json",
+      "bytes": 279725,
+      "sha256": "6796c8b05dc10a698915d051c57f8a4daac46f0bfc48795bc6f1de6411bb9790"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run03_native_official/archive_identity.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run03_rejected/archive_identity.json",
+      "bytes": 217,
+      "sha256": "55c71d2cc4098c79f76437b8849f9be880386c9b6e5808232af1da709edf5eff"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-runs/20261110_run03_native_official/failed_source_manifest.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run03_rejected/failed_source_manifest.json",
+      "bytes": 441,
+      "sha256": "17a794126521aa74e6db370ac3f726e15c5453a06113a1084ab49eb3d7f61a2e"
+    },
+    {
+      "source": "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-official-20261110/configs/rshaze_official_20261110.json",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/run03_rejected/config.json",
+      "bytes": 1252,
+      "sha256": "220d28d6c944c1b00bc40f5c34fe8801caea4cce1a8ab98a8259962b7ae69550"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-run03-native-official-20261110.log",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/logs/dehaze-run03-native-official-20261110.log",
+      "bytes": 1271,
+      "sha256": "1f75c9f13b5a0b2f3711da32703315563be29fe2886af747c0cfe45f5b1baeed"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-run04-content-grouped-20261110.log",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/logs/dehaze-run04-content-grouped-20261110.log",
+      "bytes": 14270,
+      "sha256": "c6b854c87b462f7f53a9866183097d4df0a7e812eaf099c8f47a01ba5c7ba143"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-run04-review-20261110.log",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/logs/dehaze-run04-review-20261110.log",
+      "bytes": 4104,
+      "sha256": "0172198af8747d15a1b9dd66ab39e294599847cc474e9c59381e2b78d85c305d"
+    },
+    {
+      "source": "/root/gpufree-data/dehaze-run04-filecost-20261110.log",
+      "archive": "experiments/rshaze_grouped_delivery_20261110/logs/dehaze-run04-filecost-20261110.log",
+      "bytes": 3545,
+      "sha256": "4e2eebe5cc901b4f89eb0c2a444a3c6b6c8a026a52f637c79f0173d101cb7b21"
+    }
+  ],
+  "excluded": [
+    "weights",
+    "cache",
+    "PNGs",
+    "duplicate source snapshots",
+    "machine SSH helpers"
+  ],
+  "source_sha256": {
+    "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+    "scripts/dehazing/contracts.py": "c0ee92d3c5c1202be44cfa9b632c1a569b1a1ad348418b511549fb5a44249d6e",
+    "scripts/dehazing/data.py": "66be7e0369d55621b14244e8b6197d18791b56e8f10d898f89eb3031a56201a8",
+    "scripts/dehazing/evaluate.py": "f5876b635650e1b13149fdd067dddbcf4818f3b09a1f3b88648c4a2a9a6912d3",
+    "scripts/dehazing/fit_guidance.py": "7b783b32755be9c86b967386401d28236aaa16e39d4a0ac7a2b0dcaf8ab2789f",
+    "scripts/dehazing/guide.py": "1ec4c85cf04bfb165c4a5736d0704aa8348dc9f7139c5fec298cab37a1d763fd",
+    "scripts/dehazing/predict.py": "c070b4aaa1c0b7d01b8d85c7ce545f2455fb3a6f6b4abdb624d804269befb217",
+    "scripts/dehazing/prepare.py": "af574e9bbcfbc4453dfcb8cfeb61156df07558bd719bb326f7ed70619c890363",
+    "scripts/dehazing/report.py": "78be6e118304373f7364d5bd1a7ea26f1a5e8a86126e81d66c4007d77c24e20c",
+    "scripts/dehazing/run.py": "40f89883f4a5a54983a2624d0756991c7104c11799af8b63151ffce91f3d40e1",
+    "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+    "src/models/dehazing/__init__.py": "cbe4e5580d189983cbf25f9e11401f2b996aa2f39fd5833ac30785fe8dca1494",
+    "src/models/dehazing/compact.py": "ff5611c6ae0491a2dd4fa7e5d0958fd443c28b03c9ec1ce33bc4e646f8adc3ee",
+    "src/models/haze_density/__init__.py": "fefb238da0193dfd6557a8fad729c53d25e6845a6220a10f7cd370221f90c8db",
+    "src/models/haze_density/approximate_inference.py": "2cccdf087f2a0e4a520d45b92af707066bcd020ed106521c950fff1db6e54647",
+    "src/models/haze_density/basic_blocks.py": "d512f111d3248d577430f0b58f63860fadf7b591b5ab6775067d7d277a796c66",
+    "src/models/haze_density/calibrated_prior.py": "f21505fe5a040978f98f1574fd7cd663bf3bdadef4c938d246b063ea8f0af5ff",
+    "src/models/haze_density/captured_inference.py": "01c4703dd005c895c3c0c0b4632e97d4507797449063c9a9b56e7ff5dab94429",
+    "src/models/haze_density/content_calibration.py": "d82d155b366b4a6f3ea55399b98702413750c5dfd97dcc0a93c76243609980ec",
+    "src/models/haze_density/decoder.py": "462400cdc247a8dc737392429b591cb560ecdec950a2e15b551938b15ceecd5f",
+    "src/models/haze_density/dynamic_prior.py": "c09340b9e33d5550c468c3cdbb42d9e9ce51756aeab576989d6815ccb240ca5f",
+    "src/models/haze_density/eca.py": "b14312bfaae56c9ccace456936bacbe0f631535863bb01635098c3f46d3f9e54",
+    "src/models/haze_density/encoder.py": "8d2e236c34ea55a12ef1d0f07d38d1c858987a7cfc03d967638452509a9f9f2c",
+    "src/models/haze_density/fast_candidates.py": "d18cddadfeb814b2aa101f42a9d0439310a8082435aedfc24af3383975b01fdc",
+    "src/models/haze_density/fusion.py": "668c724ecc7b1c1250cfc8975f64914ded9e3d5f4a24f854f3c0b81cf485a7ec",
+    "src/models/haze_density/guided_filter.py": "cb91992f5e9729bf0e5b9b7f2e1e5cd7327f593e1f1858054c3ee308efc276cd",
+    "src/models/haze_density/haze_density_net.py": "42f953fa6035b28d705fbb357791e35b29f475fd3d433cd17858be7a2f322e07",
+    "src/models/haze_density/joint_correction.py": "e2f77da8dae4938e3e1f876bcc4d600222581a64ff2e21ae463e151c11003b4e",
+    "src/models/haze_density/learned_correction.py": "4d3b623c2f7c3429bbb4cfac8cb8e21b7ee74e0d3d5e5fa75fbfd2eeac364946",
+    "src/models/haze_density/matched_fusion.py": "b16c9d87312931a578b556efe4016083cecb3543cab3cfa14f7c2cc084471337",
+    "src/models/haze_density/multiscale.py": "d22ee816746f2b57b2c9e7f7bf591a7fcf1ac2ea84b3b7f612757afa027258aa",
+    "src/models/haze_density/physical_prior.py": "d9ab2afa31fe96e0083872ca99a25dc53d3843e453dbe2d64316b2d701ab49eb",
+    "src/models/haze_density/residual_blocks.py": "ae21c346aad165d3e964bc80f84e601ac24ed53b923ff678f5dfdf90119f5283",
+    "src/models/haze_density/semantic_prior.py": "9eeab78a2a1ff09768ef77a31939e1a49e98d8fac2b2f28bfa222047151a0ad5",
+    "src/models/haze_density/student_weight_gate.py": "8db52511daaf5bb981cefce185647cf0c0935c3c4c54cf109882146ad9e0944e",
+    "scripts/dehazing_grouped/run.py": "7ab687430c1270b34a7deb8cbebb77bfd394a9baf2a80e523d5de702e9e922ff",
+    "scripts/dehazing_grouped/fit_guidance.py": "dc778017d357b7dccfdce2e327120e9611ff43afdc7e0d044a7c86939c547aa7",
+    "scripts/dehazing_grouped/data.py": "6aa457ead0852e32ca8854c6d021548fafb3013218c124efbca724588d9100f5",
+    "scripts/dehazing_runtime/predict.py": "75042394f299ee996f1893799f456702cb03e8f56b712b9d4b85db1377e314a6",
+    "scripts/dehazing_runtime/inference.py": "4a3d4cf414568be0d85b0d4c33fddbc1ef5b97ddd833090897bb3356087a65aa",
+    "scripts/dehazing_runtime/verify.py": "ddd63afc815159394137dffebe87b97fa22cc4a75cc7f8b546d28f8a5c1e5e16"
+  },
+  "extra_source_sha256": {
+    "scripts/dehazing_tools/predict.py": "1d1c4a6cb733937d62e1acb5bd3fa1b2c38f43ade394b27b341b2e4a4c6e0398",
+    "scripts/dehazing_tools/check_grouped_data.py": "290d0ebac439dbd2c4aaffe1ac97c55b78255420b12ea8b5e1778b2258992943",
+    "scripts/dehazing_tools/run_grouped.py": "d0629a00f568989a2e1b273866611bc2b32dd430ff38a3819cc768435e8c264c",
+    "scripts/dehazing_tools/archive_grouped.py": "8835b0c4bdc9a33b65abde57add352ef3f76d6244709e7c61b6a745e42fe4db8",
+    "scripts/dehazing_tools/file_cost.py": "1a8f2164a60b77c1c46179ac1fd5836357b67d68a87801fd67ca74a7ec05153e",
+    "scripts/dehazing_tools/build_native_cache.py": "9fe1be51c6c9f3f83d023b5882a8ed79f0edd186f9486b0695b0aaf9d6cef85d",
+    "scripts/dehazing_grouped_review/review.py": "f8d0a825f4a46895ad964a64837b186c176dcf35bcab4e5eca82d02632c3d519",
+    "scripts/dehazing_official/data.py": "6f89621e4a9edbab035e4983349dfedce29e055a5d7b47f587b44c292b0adb13"
+  }
+}

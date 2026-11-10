@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-20261110/scripts/dehazing_refine/analyze.py", line 60, in <module>
+    p=argparse.ArgumentParser();p.add_argument("--config",required=True);a=p.parse_args();main(read(a.config))
+                                                                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-20261110/scripts/dehazing_refine/analyze.py", line 54, in main
+    write(out/"summary.json",summary);write(out/"paired_group_error_changes.json",changes)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-20261110/scripts/dehazing/common.py", line 12, in write
+    tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/conda/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/conda/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/conda/lib/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/conda/lib/python3.11/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable
+Traceback (most recent call last):
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-20261110/scripts/dehazing_refine/run.py", line 87, in <module>
+    p=argparse.ArgumentParser();p.add_argument("--config",required=True);a=p.parse_args();main(a.config)
+                                                                                          ^^^^^^^^^^^^^^
+  File "/root/gpufree-data/CrossModal-Defog-OVOD-dehaze-refine-20261110/scripts/dehazing_refine/run.py", line 78, in main
+    subprocess.run([sys.executable,"-u","scripts/dehazing_refine/analyze.py","--config",config],cwd=ROOT,check=True)
+  File "/opt/conda/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/conda/bin/python', '-u', 'scripts/dehazing_refine/analyze.py', '--config', 'configs/rshaze_refine_20261110.json']' returned non-zero exit status 1.

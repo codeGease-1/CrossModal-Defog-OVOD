@@ -1,0 +1,14 @@
+{
+  "mode": "prior",
+  "steps": 4000,
+  "best_development_group_macro_psnr": 26.87134058493298,
+  "trainable_parameters": 7395,
+  "all_parameters": 1162831,
+  "frozen_state_unchanged": {
+    "rgb": "253def400dcedc01e63da20a8a26c8e8aed266268e923a877ac273b64f7cc9e8",
+    "guide": "1b4bf14f45d4fb4ba68399f9a1a55b8683e220e2f60f45489898b6fd923c98d3"
+  },
+  "stream_digest": "d510ebe4a4db72ffc0a4174f3a2975d5f1efa31e9e7c69d758da5b766e323ae8",
+  "best_sha256": "b7025c7d6692307865b30cd0c60d73efa066452b59e4505c664674d43c39e55e",
+  "seconds": 710.8822995200753
+}

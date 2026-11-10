@@ -1,0 +1,8 @@
+{
+  "best_development_H_mae": 0.0858408900288244,
+  "steps": 2000,
+  "parameters": 217985,
+  "portable_sha256": "bd1f5743fbc2963171deb473c88f012f78b77c3a970c04e5a13cd6d8ad66c379",
+  "seconds": 68.32545343413949,
+  "control_limit": "same generated pairs and steps, different auxiliary loss; not identical optimization objectives"
+}

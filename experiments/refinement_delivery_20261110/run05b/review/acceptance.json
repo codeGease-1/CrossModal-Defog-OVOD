@@ -1,0 +1,14 @@
+{
+  "prior_vs_rgb_head_psnr": false,
+  "prior_vs_baseline_psnr": true,
+  "subgroup_nonregression": true,
+  "ssim_nonregression": true,
+  "clear_preservation": true,
+  "rgb_head_useful": false,
+  "adopt_prior": false,
+  "deltas": {
+    "rgb_head_minus_baseline_db": 0.013254544912317812,
+    "prior_minus_baseline_db": 0.0199429127351749,
+    "prior_minus_rgb_head_db": 0.006688367822857089
+  }
+}

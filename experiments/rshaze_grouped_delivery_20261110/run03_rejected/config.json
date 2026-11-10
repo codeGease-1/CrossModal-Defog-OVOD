@@ -1,0 +1,22 @@
+{
+  "dataset": "/root/gpufree-data/datasets_20261110/RSHaze+",
+  "output": "/root/gpufree-data/dehaze-runs/20261110_run03_native_official",
+  "guidance_parent": "/root/gpufree-data/dehaze-runs/20261110_run01",
+  "reference_run01": "/root/gpufree-data/dehaze-runs/20261110_run01",
+  "reference_run02": "/root/gpufree-data/dehaze-runs/20261110_run02_clear",
+  "seed": 42,
+  "base": 24,
+  "patch": 256,
+  "batch_size": 8,
+  "steps": 8000,
+  "save_every": 1000,
+  "lr": 0.0003,
+  "edge_weight": 0.05,
+  "clear_fraction": 0.1,
+  "sampling": "strict round-robin G/L/S groups with replacement within each group; paired geometric augmentation",
+  "selection": "predetermined final update; never select on official test; no early stopping",
+  "test_policy": "all provided official test pairs; native512 FP32; after all model+metric hashes freeze; no later claim as unseen confirmation",
+  "grouping_limit": "Original parent-scene/crop mapping absent. Do not make a geographic or scene-independent claim.",
+  "work_location_override": "User authorized rented RTX4090 /root/gpufree-data today",
+  "budget": "Four new restoration modes, one seed, 8000 updates each; frozen old H estimators reused and separately accounted; no automatic search after test scores"
+}

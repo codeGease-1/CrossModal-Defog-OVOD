@@ -1,0 +1,9 @@
+{
+  "initial_head_weights_identical": true,
+  "zero_correction_equals_frozen_baseline": true,
+  "odd_size_and_shape": true,
+  "frozen_body_and_prior_no_grad_and_unchanged": true,
+  "head_disk_optimizer_next_update_equal": true,
+  "guide_matches_reference_max_abs": 0.0,
+  "head_trainable_parameters": 7395
+}

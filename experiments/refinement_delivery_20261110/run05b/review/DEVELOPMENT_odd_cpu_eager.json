@@ -1,0 +1,15 @@
+{
+  "format": "frozen_rgb_refiner_v1",
+  "mode": "prior",
+  "execution": "eager",
+  "shape": [
+    133,
+    129,
+    3
+  ],
+  "device": "cpu",
+  "precision": "FP32",
+  "forward_seconds": 0.1120237372815609,
+  "capture_build_seconds": 0.0,
+  "input": "hazy RGB only"
+}

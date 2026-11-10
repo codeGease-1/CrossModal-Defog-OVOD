@@ -1,0 +1,11 @@
+{
+  "best": 26.93066918416649,
+  "best_sha256": "bc535824f2623aaedff6de65e448ae35371e07d0b1b19676516deadfd0bb58bb",
+  "latest_sha256": "70590c102e9b6ca7038dc1a4674d70120c6d582b3da94d4e6a7e2b91489b082b",
+  "stream_digest": "d510ebe4a4db72ffc0a4174f3a2975d5f1efa31e9e7c69d758da5b766e323ae8",
+  "H_unchanged": true,
+  "body_updated": true,
+  "seconds": 516.1740478836,
+  "all_parameters": 1156004,
+  "trained_parameters": 934843
+}

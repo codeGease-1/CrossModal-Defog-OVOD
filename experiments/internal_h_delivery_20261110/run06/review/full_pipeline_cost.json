@@ -1,0 +1,62 @@
+[
+  {
+    "model": "baseline",
+    "size": 256,
+    "precision": "FP32",
+    "all_parameters": 934275,
+    "scope": "Batch1 validated resident RGB through full eager pipeline and clamp, synchronized wall time; excludes model loading and file I/O",
+    "p50_ms": 35.10363586246967,
+    "p95_ms": 35.27846224606037,
+    "repetitions": 12
+  },
+  {
+    "model": "baseline",
+    "size": 512,
+    "precision": "FP32",
+    "all_parameters": 934275,
+    "scope": "Batch1 validated resident RGB through full eager pipeline and clamp, synchronized wall time; excludes model loading and file I/O",
+    "p50_ms": 4.804776981472969,
+    "p95_ms": 4.823442175984383,
+    "repetitions": 12
+  },
+  {
+    "model": "prior_seed42",
+    "size": 256,
+    "precision": "FP32",
+    "all_parameters": 1156004,
+    "scope": "Batch1 validated resident RGB through full eager pipeline and clamp, synchronized wall time; excludes model loading and file I/O",
+    "p50_ms": 42.83490963280201,
+    "p95_ms": 42.9171284660697,
+    "repetitions": 12
+  },
+  {
+    "model": "prior_seed42",
+    "size": 512,
+    "precision": "FP32",
+    "all_parameters": 1156004,
+    "scope": "Batch1 validated resident RGB through full eager pipeline and clamp, synchronized wall time; excludes model loading and file I/O",
+    "p50_ms": 44.09464634954929,
+    "p95_ms": 45.40469292551279,
+    "repetitions": 12
+  },
+  {
+    "model": "rgb_seed42",
+    "size": 256,
+    "precision": "FP32",
+    "all_parameters": 934843,
+    "scope": "Batch1 validated resident RGB through full eager pipeline and clamp, synchronized wall time; excludes model loading and file I/O",
+    "p50_ms": 35.00173054635525,
+    "p95_ms": 35.10082960128784,
+    "repetitions": 12
+  },
+  {
+    "model": "rgb_seed42",
+    "size": 512,
+    "precision": "FP32",
+    "all_parameters": 934843,
+    "scope": "Batch1 validated resident RGB through full eager pipeline and clamp, synchronized wall time; excludes model loading and file I/O",
+    "p50_ms": 5.151836201548576,
+    "p95_ms": 5.161450617015362,
+    "repetitions": 12
+  }
+]

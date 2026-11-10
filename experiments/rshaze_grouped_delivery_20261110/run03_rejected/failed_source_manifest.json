@@ -1,0 +1,6 @@
+{
+  "scripts/dehazing_official/run.py": "c2ef823c36c3b0c46d7566bb0cc319b4a8fae1090495a19c066e0a83f671a490",
+  "scripts/dehazing_official/data.py": "6f89621e4a9edbab035e4983349dfedce29e055a5d7b47f587b44c292b0adb13",
+  "configs/rshaze_official_20261110.json": "220d28d6c944c1b00bc40f5c34fe8801caea4cce1a8ab98a8259962b7ae69550",
+  "docs/rshaze_official_protocol_20261110.md": "db668be66fa23777c2d26f5fcdb13c35194b944c649bd2ee1eca34c1cd447cb2"
+}
