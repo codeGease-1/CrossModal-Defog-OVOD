@@ -1,3 +1,7 @@
+## 2026-11-10 新入口
+
+RGB 去雾与三先验接入请使用 [分步复现 notebook](../notebooks/reproduce_dehazing.ipynb)。本文下列旧 notebook 面向历史雾遮蔽评分/教师流程，原内容保留供溯源。
+
 # Notebook 使用与迁移说明
 
 更新于 2026-10-25，当前分支为 `v1-nocolab`。

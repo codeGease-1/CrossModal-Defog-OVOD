@@ -1,0 +1,386 @@
+
+CELL 3
+项目: /root/gpufree-data/CrossModal-Defog-OVOD 
+输出: /root/gpufree-data/notebook-validation-20261110/full_not_started 
+原生缓存: /root/gpufree-data/notebook-validation-20261110/full_not_started/native
+Python: /opt/conda/bin/python
+源码状态:  M README.md
+?? docs/PROJECT_LAYOUT.md
+?? docs/guides/reproduce_dehazing.md
+?? docs/history/README_before_reproduction_20261110.md
+?? notebooks/
+?? requirements-reproduce.txt
+?? tools/reproduce_dehazing.py
+
+磁盘空闲GB: 20.0
+
+CELL 5
+执行: /opt/conda/bin/python -u /root/gpufree-data/CrossModal-Defog-OVOD/tools/reproduce_dehazing.py doctor
+{
+  "python": "3.11.13",
+  "torch": "2.7.1+cu128",
+  "cuda_runtime": "12.8",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "numpy": "2.2.6",
+  "Pillow": "11.0.0",
+  "notebook_packages": {
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.2",
+    "ipykernel": "6.30.1"
+  },
+  "reproducer_sha256": "9968379c941617a26c73bf262c0437aac77a2c3652bfe1b3558086e5b80f9199",
+  "git_status": " M README.md\n?? docs/PROJECT_LAYOUT.md\n?? docs/guides/reproduce_dehazing.md\n?? docs/history/README_before_reproduction_20261110.md\n?? notebooks/\n?? requirements-reproduce.txt\n?? tools/reproduce_dehazing.py\n",
+  "git_commit": "8b6c9b015c6593be847b30709c6b30261daa68c9"
+}
+
+CELL 7
+执行: /opt/conda/bin/python -u /root/gpufree-data/CrossModal-Defog-OVOD/tools/reproduce_dehazing.py smoke --work-dir /root/gpufree-data/notebook-validation-20261110/dehaze-smoke-20261110-161342
+GROUPED_DATA_CONTRACTS_PASS
+GUIDANCE dynamic {'step': 1, 'loss': 0.26561683416366577, 'development_H_mae': 0.09609188967280918, 'elapsed_seconds': 0.5364186391234398}
+GUIDANCE dynamic {'step': 2, 'loss': 0.11911190301179886, 'development_H_mae': 0.09607204153305954, 'elapsed_seconds': 0.6209469586610794}
+GUIDANCE rgb {'step': 1, 'loss': 0.18632270395755768, 'development_H_mae': 0.2662804652419355, 'elapsed_seconds': 0.07646354287862778}
+GUIDANCE rgb {'step': 2, 'loss': 0.28398197889328003, 'development_H_mae': 0.26722513511776924, 'elapsed_seconds': 0.14866188168525696}
+GUIDANCE_COMPLETE
+GROUPED_TRAIN rgb {'step': 1, 'training_loss_mean': 0.20648542046546936, 'development_group_macro_psnr': 13.975069681803385, 'development_clear_group_macro_mae': 0.007840666609505812, 'elapsed_seconds': 0.28559862449765205}
+GROUPED_TRAIN rgb {'step': 2, 'training_loss_mean': 0.1974189579486847, 'development_group_macro_psnr': 14.248346328735352, 'development_clear_group_macro_mae': 0.012692251553138098, 'elapsed_seconds': 0.38246380910277367}
+GROUPED_TRAIN rgb_h {'step': 1, 'training_loss_mean': 0.20648542046546936, 'development_group_macro_psnr': 13.975069681803385, 'development_clear_group_macro_mae': 0.007840666609505812, 'elapsed_seconds': 0.08887599781155586}
+GROUPED_TRAIN rgb_h {'step': 2, 'training_loss_mean': 0.1974189579486847, 'development_group_macro_psnr': 14.249296506245932, 'development_clear_group_macro_mae': 0.012713915978868803, 'elapsed_seconds': 0.2161434106528759}
+GROUPED_TRAIN fixed_h {'step': 1, 'training_loss_mean': 0.20648542046546936, 'development_group_macro_psnr': 13.975069681803385, 'development_clear_group_macro_mae': 0.007840666609505812, 'elapsed_seconds': 0.09539341926574707}
+GROUPED_TRAIN fixed_h {'step': 2, 'training_loss_mean': 0.1974189579486847, 'development_group_macro_psnr': 14.248919169108072, 'development_clear_group_macro_mae': 0.012695441643397013, 'elapsed_seconds': 0.2363746017217636}
+GROUPED_TRAIN dynamic_h {'step': 1, 'training_loss_mean': 0.20648542046546936, 'development_group_macro_psnr': 13.975069681803385, 'development_clear_group_macro_mae': 0.007840666609505812, 'elapsed_seconds': 0.09458201006054878}
+GROUPED_TRAIN dynamic_h {'step': 2, 'training_loss_mean': 0.1974189579486847, 'development_group_macro_psnr': 14.248929977416992, 'development_clear_group_macro_mae': 0.01269474004705747, 'elapsed_seconds': 0.24582864344120026}
+DEVELOPMENT_DIAGNOSIS {'rgb_h': {'RSHaze_G': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0009279251098632812, 'group_mean_edge_mae_difference': 1.6763806343078613e-08, 'group_mean_global_color_bias_energy_difference': -8.437782526016235e-06}, 'RSHaze_L': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.000965118408203125, 'group_mean_edge_mae_difference': 1.6763806343078613e-08, 'group_mean_global_color_bias_energy_difference': -8.07642936706543e-06}, 'RSHaze_S': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0009546279907226562, 'group_mean_edge_mae_difference': 2.0489096641540527e-08, 'group_mean_global_color_bias_energy_difference': -8.177012205123901e-06}}, 'fixed_h': {'RSHaze_G': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005502700805664062, 'group_mean_edge_mae_difference': 1.862645149230957e-08, 'group_mean_global_color_bias_energy_difference': -5.0477683544158936e-06}, 'RSHaze_L': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005884170532226562, 'group_mean_edge_mae_difference': 1.862645149230957e-08, 'group_mean_global_color_bias_energy_difference': -4.991888999938965e-06}, 'RSHaze_S': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.000576019287109375, 'group_mean_edge_mae_difference': 1.6763806343078613e-08, 'group_mean_global_color_bias_energy_difference': -4.973262548446655e-06}}, 'dynamic_h': {'RSHaze_G': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005550384521484375, 'group_mean_edge_mae_difference': 1.862645149230957e-08, 'group_mean_global_color_bias_energy_difference': -5.09992241859436e-06}, 'RSHaze_L': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0006046295166015625, 'group_mean_edge_mae_difference': 2.0489096641540527e-08, 'group_mean_global_color_bias_energy_difference': -5.144625902175903e-06}, 'RSHaze_S': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005855560302734375, 'group_mean_edge_mae_difference': 1.5832483768463135e-08, 'group_mean_global_color_bias_energy_difference': -5.085021257400513e-06}}}
+REFINEMENT_CHECKS_PASS {'initial_head_weights_identical': True, 'zero_correction_equals_frozen_baseline': True, 'odd_size_and_shape': True, 'frozen_body_and_prior_no_grad_and_unchanged': True, 'head_disk_optimizer_next_update_equal': True, 'guide_matches_reference_max_abs': 0.0, 'head_trainable_parameters': 7395}
+REFINEMENT rgb {'step': 1, 'loss_mean': 0.18418581783771515, 'development_group_macro_psnr': 14.274681091308594, 'development_clear_group_macro_mae': 0.01316422907014688, 'elapsed_seconds': 0.2772701568901539}
+REFINEMENT rgb {'step': 2, 'loss_mean': 0.10501957684755325, 'development_group_macro_psnr': 14.286213874816895, 'development_clear_group_macro_mae': 0.01335959198574225, 'elapsed_seconds': 0.41633250191807747}
+REFINEMENT prior {'step': 1, 'loss_mean': 0.18418581783771515, 'development_group_macro_psnr': 14.272180239359537, 'development_clear_group_macro_mae': 0.013097261699537436, 'elapsed_seconds': 0.35608377680182457}
+REFINEMENT prior {'step': 2, 'loss_mean': 0.10501543432474136, 'development_group_macro_psnr': 14.282808939615885, 'development_clear_group_macro_mae': 0.013266190886497498, 'elapsed_seconds': 0.7540479265153408}
+REFINEMENT_TRAINING_COMPLETE
+DEVELOPMENT_DIAGNOSIS {'rgb_h': {'RSHaze_G': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0009298324584960938, 'group_mean_edge_mae_difference': 1.862645149230957e-08, 'group_mean_global_color_bias_energy_difference': -8.448958396911621e-06}, 'RSHaze_L': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0009660720825195312, 'group_mean_edge_mae_difference': 1.955777406692505e-08, 'group_mean_global_color_bias_energy_difference': -8.07642936706543e-06}, 'RSHaze_S': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0009546279907226562, 'group_mean_edge_mae_difference': 1.862645149230957e-08, 'group_mean_global_color_bias_energy_difference': -8.191913366317749e-06}}, 'fixed_h': {'RSHaze_G': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005512237548828125, 'group_mean_edge_mae_difference': 1.862645149230957e-08, 'group_mean_global_color_bias_energy_difference': -5.0477683544158936e-06}, 'RSHaze_L': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005893707275390625, 'group_mean_edge_mae_difference': 1.955777406692505e-08, 'group_mean_global_color_bias_energy_difference': -4.991888999938965e-06}, 'RSHaze_S': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005779266357421875, 'group_mean_edge_mae_difference': 1.6763806343078613e-08, 'group_mean_global_color_bias_energy_difference': -5.0067901611328125e-06}}, 'dynamic_h': {'RSHaze_G': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.0005559921264648438, 'group_mean_edge_mae_difference': 1.862645149230957e-08, 'group_mean_global_color_bias_energy_difference': -5.103647708892822e-06}, 'RSHaze_L': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.000606536865234375, 'group_mean_edge_mae_difference': 1.955777406692505e-08, 'group_mean_global_color_bias_energy_difference': -5.144625902175903e-06}, 'RSHaze_S': {'groups': 1, 'improved_groups': 1, 'worse_groups': 0, 'group_mean_psnr_difference': 0.00058746337890625, 'group_mean_edge_mae_difference': 1.6763806343078613e-08, 'group_mean_global_color_bias_energy_difference': -5.11854887008667e-06}}}
+REFINEMENT_RUNTIME {'mode': 'baseline', 'size': 256, 'precision': 'FP32', 'all_parameters': 934275, 'trainable_head_parameters': 0, 'eager': {'p50_ms': 34.964174032211304, 'p95_ms': 35.37504952400923}, 'captured': {'p50_ms': 34.60736945271492, 'p95_ms': 34.85781867057085}, 'max_output_difference': 0.0, 'checked_images': 3, 'capture_build_seconds': 0.2371840849518776, 'scope': 'Full frozen RGB, optional priors/calibration/context/H and refiner, validation and owned output; synchronized resident-input wall time; batch1'}
+REFINEMENT_RUNTIME {'mode': 'baseline', 'size': 512, 'precision': 'FP32', 'all_parameters': 934275, 'trainable_head_parameters': 0, 'eager': {'p50_ms': 4.771772772073746, 'p95_ms': 4.805740900337696}, 'captured': {'p50_ms': 4.582323133945465, 'p95_ms': 4.615574702620506}, 'max_output_difference': 0.0, 'checked_images': 3, 'capture_build_seconds': 0.0958414115011692, 'scope': 'Full frozen RGB, optional priors/calibration/context/H and refiner, validation and owned output; synchronized resident-input wall time; batch1'}
+REFINEMENT_RUNTIME {'mode': 'rgb', 'size': 256, 'precision': 'FP32', 'all_parameters': 941670, 'trainable_head_parameters': 7395, 'eager': {'p50_ms': 36.059316247701645, 'p95_ms': 36.25841587781906}, 'captured': {'p50_ms': 35.84452159702778, 'p95_ms': 36.008680425584316}, 'max_output_difference': 0.0, 'checked_images': 3, 'capture_build_seconds': 0.19939498975872993, 'scope': 'Full frozen RGB, optional priors/calibration/context/H and refiner, validation and owned output; synchronized resident-input wall time; batch1'}
+REFINEMENT_RUNTIME {'mode': 'rgb', 'size': 512, 'precision': 'FP32', 'all_parameters': 941670, 'trainable_head_parameters': 7395, 'eager': {'p50_ms': 13.769052922725677, 'p95_ms': 13.924646563827991}, 'captured': {'p50_ms': 13.492599129676819, 'p95_ms': 13.647186383605003}, 'max_output_difference': 0.0, 'checked_images': 3, 'capture_build_seconds': 0.1380814127624035, 'scope': 'Full frozen RGB, optional priors/calibration/context/H and refiner, validation and owned output; synchronized resident-input wall time; batch1'}
+REFINEMENT_RUNTIME {'mode': 'prior', 'size': 256, 'precision': 'FP32', 'all_parameters': 1162831, 'trainable_head_parameters': 7395, 'eager': {'p50_ms': 43.671710416674614, 'p95_ms': 44.025418907403946}, 'captured': {'p50_ms': 42.47274622321129, 'p95_ms': 42.71202404052019}, 'max_output_difference': 0.0, 'checked_images': 3, 'capture_build_seconds': 0.2638704553246498, 'scope': 'Full frozen RGB, optional priors/calibration/context/H and refiner, validation and owned output; synchronized resident-input wall time; batch1'}
+REFINEMENT_RUNTIME {'mode': 'prior', 'size': 512, 'precision': 'FP32', 'all_parameters': 1162831, 'trainable_head_parameters': 7395, 'eager': {'p50_ms': 52.33307369053364, 'p95_ms': 52.72795595228672}, 'captured': {'p50_ms': 51.73620022833347, 'p95_ms': 52.15832442045212}, 'max_output_difference': 0.0, 'checked_images': 3, 'capture_build_seconds': 0.2877530865371227, 'scope': 'Full frozen RGB, optional priors/calibration/context/H and refiner, validation and owned output; synchronized resident-input wall time; batch1'}
+/root/gpufree-data/notebook-validation-20261110/dehaze-smoke-20261110-161342/refinement/review/DEVELOPMENT_odd_cpu_eager.png
+/root/gpufree-data/notebook-validation-20261110/dehaze-smoke-20261110-161342/refinement/review/DEVELOPMENT_odd_cuda_eager.png
+/root/gpufree-data/notebook-validation-20261110/dehaze-smoke-20261110-161342/refinement/review/DEVELOPMENT_odd_cuda_captured.png
+REFINEMENT_REVIEW_COMPLETE {'prior_vs_rgb_head_psnr': False, 'prior_vs_baseline_psnr': True, 'subgroup_nonregression': True, 'ssim_nonregression': True, 'clear_preservation': True, 'rgb_head_useful': False, 'adopt_prior': False, 'deltas': {'rgb_head_minus_baseline_db': 0.03786754608154297, 'prior_minus_baseline_db': 0.03446261088053326, 'prior_minus_rgb_head_db': -0.0034049352010097067}}
+DIAGNOSIS {'subsets': {'RSHaze_G': {'groups': 1, 'raw_error_correlation': -0.7047180533409119, 'remaining_error_correlation': -0.7100366950035095, 'high_H_remaining_mse': 0.03268607705831528, 'all_remaining_mse': 0.03939531370997429}, 'RSHaze_L': {'groups': 1, 'raw_error_correlation': -0.7608708739280701, 'remaining_error_correlation': -0.7678098082542419, 'high_H_remaining_mse': 0.027926303446292877, 'all_remaining_mse': 0.036268383264541626}, 'RSHaze_S': {'groups': 1, 'raw_error_correlation': -0.6745961308479309, 'remaining_error_correlation': -0.6794399619102478, 'high_H_remaining_mse': 0.030628129839897156, 'all_remaining_mse': 0.03719832003116608}}, 'pilot_eligible': False, 'threshold_registered_before_diagnosis': True, 'scope': '16x16 pooled cells within each image; equal clean-group weighting. Pearson association, not H truth, causality or confidence. Constant/shift replacements are out-of-distribution diagnostic interventions.', 'previous_head_ablation': {'actual': {'RSHaze_G': {'images': 1, 'clear_groups': 1, 'psnr': 14.07898998260498, 'group_psnr': 14.07898998260498, 'ssim': 0.8619630932807922, 'group_ssim': 0.8619630932807922, 'mae': 0.19154372811317444, 'group_mae': 0.19154372811317444}, 'RSHaze_L': {'images': 1, 'clear_groups': 1, 'psnr': 14.440035820007324, 'group_psnr': 14.440035820007324, 'ssim': 0.8780102729797363, 'group_ssim': 0.8780102729797363, 'mae': 0.18271753191947937, 'group_mae': 0.18271753191947937}, 'RSHaze_S': {'images': 1, 'clear_groups': 1, 'psnr': 14.329401016235352, 'group_psnr': 14.329401016235352, 'ssim': 0.8715246915817261, 'group_ssim': 0.8715246915817261, 'mae': 0.1851993054151535, 'group_mae': 0.1851993054151535}, 'all_weighted': {'images': 3, 'clear_groups': 3, 'psnr': 14.282808939615885, 'group_psnr': 14.282808939615885, 'ssim': 0.8704993526140848, 'group_ssim': 0.8704993526140848, 'mae': 0.1864868551492691, 'group_mae': 0.1864868551492691}, 'subset_macro': {'psnr': 14.282808939615885, 'ssim': 0.8704993526140848, 'mae': 0.1864868551492691, 'group_psnr': 14.282808939615885, 'group_ssim': 0.8704993526140848, 'group_mae': 0.1864868551492691}}, 'constant': {'RSHaze_G': {'images': 1, 'clear_groups': 1, 'psnr': 14.079028129577637, 'group_psnr': 14.079028129577637, 'ssim': 0.8619666695594788, 'group_ssim': 0.8619666695594788, 'mae': 0.1915437877178192, 'group_mae': 0.1915437877178192}, 'RSHaze_L': {'images': 1, 'clear_groups': 1, 'psnr': 14.440103530883789, 'group_psnr': 14.440103530883789, 'ssim': 0.8780136704444885, 'group_ssim': 0.8780136704444885, 'mae': 0.18271774053573608, 'group_mae': 0.18271774053573608}, 'RSHaze_S': {'images': 1, 'clear_groups': 1, 'psnr': 14.329456329345703, 'group_psnr': 14.329456329345703, 'ssim': 0.8715287446975708, 'group_ssim': 0.8715287446975708, 'mae': 0.18519923090934753, 'group_mae': 0.18519923090934753}, 'all_weighted': {'images': 3, 'clear_groups': 3, 'psnr': 14.282862663269043, 'group_psnr': 14.282862663269043, 'ssim': 0.8705030282338461, 'group_ssim': 0.8705030282338461, 'mae': 0.18648691972096762, 'group_mae': 0.18648691972096762}, 'subset_macro': {'psnr': 14.282862663269043, 'ssim': 0.8705030282338461, 'mae': 0.18648691972096762, 'group_psnr': 14.282862663269043, 'group_ssim': 0.8705030282338461, 'group_mae': 0.18648691972096762}}, 'shifted': {'RSHaze_G': {'images': 1, 'clear_groups': 1, 'psnr': 14.079029083251953, 'group_psnr': 14.079029083251953, 'ssim': 0.8619658946990967, 'group_ssim': 0.8619658946990967, 'mae': 0.19154372811317444, 'group_mae': 0.19154372811317444}, 'RSHaze_L': {'images': 1, 'clear_groups': 1, 'psnr': 14.44009017944336, 'group_psnr': 14.44009017944336, 'ssim': 0.8780122995376587, 'group_ssim': 0.8780122995376587, 'mae': 0.1827176809310913, 'group_mae': 0.1827176809310913}, 'RSHaze_S': {'images': 1, 'clear_groups': 1, 'psnr': 14.329471588134766, 'group_psnr': 14.329471588134766, 'ssim': 0.8715293407440186, 'group_ssim': 0.8715293407440186, 'mae': 0.1851990818977356, 'group_mae': 0.1851990818977356}, 'all_weighted': {'images': 3, 'clear_groups': 3, 'psnr': 14.28286361694336, 'group_psnr': 14.28286361694336, 'ssim': 0.8705025116602579, 'group_ssim': 0.8705025116602579, 'mae': 0.18648683031400046, 'group_mae': 0.18648683031400046}, 'subset_macro': {'psnr': 14.28286361694336, 'ssim': 0.8705025116602579, 'mae': 0.18648683031400046, 'group_psnr': 14.28286361694336, 'group_ssim': 0.8705025116602579, 'group_mae': 0.18648683031400046}}}}
+EXPERIMENT_COMPLETE
+AUDIT_COMPLETE {'baseline': {'development': {'RSHaze_G': {'images': 1, 'clear_groups': 1, 'psnr': 14.045554161071777, 'group_psnr': 14.045554161071777, 'ssim': 0.8615131378173828, 'group_ssim': 0.8615131378173828, 'mae': 0.19233596324920654, 'group_mae': 0.19233596324920654}, 'RSHaze_L': {'images': 1, 'clear_groups': 1, 'psnr': 14.404718399047852, 'group_psnr': 14.404718399047852, 'ssim': 0.8775976896286011, 'group_ssim': 0.8775976896286011, 'mae': 0.18351984024047852, 'group_mae': 0.18351984024047852}, 'RSHaze_S': {'images': 1, 'clear_groups': 1, 'psnr': 14.294766426086426, 'group_psnr': 14.294766426086426, 'ssim': 0.8710967898368835, 'group_ssim': 0.8710967898368835, 'mae': 0.18599483370780945, 'group_mae': 0.18599483370780945}, 'all_weighted': {'images': 3, 'clear_groups': 3, 'psnr': 14.248346328735352, 'group_psnr': 14.248346328735352, 'ssim': 0.8700692057609558, 'group_ssim': 0.8700692057609558, 'mae': 0.18728354573249817, 'group_mae': 0.18728354573249817}, 'subset_macro': {'psnr': 14.248346328735352, 'ssim': 0.8700692057609558, 'mae': 0.18728354573249817, 'group_psnr': 14.248346328735352, 'group_ssim': 0.8700692057609558, 'group_mae': 0.18728354573249817}}, 'clear': {'RSHaze_G': {'images': 1, 'clear_groups': 1, 'psnr': 38.057334899902344, 'group_psnr': 38.057334899902344, 'ssim': 0.9991020560264587, 'group_ssim': 0.9991020560264587, 'mae': 0.01241222769021988, 'group_mae': 0.01241222769021988}, 'RSHaze_L': {'images': 1, 'clear_groups': 1, 'psnr': 37.71041488647461, 'group_psnr': 37.71041488647461, 'ssim': 0.9993493556976318, 'group_ssim': 0.9993493556976318, 'mae': 0.012881604954600334, 'group_mae': 0.012881604954600334}, 'RSHaze_S': {'images': 1, 'clear_groups': 1, 'psnr': 37.782310485839844, 'group_psnr': 37.782310485839844, 'ssim': 0.9992281794548035, 'group_ssim': 0.9992281794548035, 'mae': 0.012782922014594078, 'group_mae': 0.012782922014594078}, 'all_weighted': {'images': 3, 'clear_groups': 3, 'psnr': 37.85002009073893, 'group_psnr': 37.85002009073893, 'ssim': 0.9992265303929647, 'group_ssim': 0.9992265303929647, 'mae': 0.012692251553138098, 'group_mae': 0.012692251553138098}, 'subset_macro': {'psnr': 37.85002009073893, 'ssim': 0.9992265303929647, 'mae': 0.012692251553138098, 'group_psnr': 37.85002009073893, 'group_ssim': 0.9992265303929647, 'group_mae': 0.012692251553138098}}}}
+完整快速检查通过: /root/gpufree-data/notebook-validation-20261110/dehaze-smoke-20261110-161342
+
+CELL 9
+跳过解压与缓存构建；完整训练前确认CACHE下有两个manifest、archive_identity和cache内四个npy。
+
+CELL 11
+未开始正式基线训练。
+
+CELL 13
+未开始成品修正实验。
+
+CELL 15
+未开始内部H接入实验。
+
+CELL 17
+执行: /opt/conda/bin/python -u /root/gpufree-data/CrossModal-Defog-OVOD/tools/reproduce_dehazing.py summary --work-dir /root/gpufree-data/notebook-validation-20261110/dehaze-smoke-20261110-161342
+{
+  "rgb": {
+    "psnr": 14.248346328735352,
+    "ssim": 0.8700692057609558,
+    "mae": 0.18728354573249817,
+    "group_psnr": 14.248346328735352,
+    "group_ssim": 0.8700692057609558,
+    "group_mae": 0.18728354573249817
+  },
+  "rgb_h": {
+    "psnr": 14.249296506245932,
+    "ssim": 0.8700815439224243,
+    "mae": 0.18726166586081186,
+    "group_psnr": 14.249296506245932,
+    "group_ssim": 0.8700815439224243,
+    "group_mae": 0.18726166586081186
+  },
+  "fixed_h": {
+    "psnr": 14.248919169108072,
+    "ssim": 0.8700761795043945,
+    "mae": 0.18727021912733713,
+    "group_psnr": 14.248919169108072,
+    "group_ssim": 0.8700761795043945,
+    "group_mae": 0.18727021912733713
+  },
+  "dynamic_h": {
+    "psnr": 14.248929977416992,
+    "ssim": 0.8700754046440125,
+    "mae": 0.18726995090643564,
+    "group_psnr": 14.248929977416992,
+    "group_ssim": 0.8700754046440125,
+    "group_mae": 0.18726995090643564
+  },
+  "refinement": {
+    "baseline": {
+      "RSHaze_G": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.045554161071777,
+        "group_psnr": 14.045554161071777,
+        "ssim": 0.8615131378173828,
+        "group_ssim": 0.8615131378173828,
+        "mae": 0.19233596324920654,
+        "group_mae": 0.19233596324920654
+      },
+      "RSHaze_L": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.404718399047852,
+        "group_psnr": 14.404718399047852,
+        "ssim": 0.8775976896286011,
+        "group_ssim": 0.8775976896286011,
+        "mae": 0.18351984024047852,
+        "group_mae": 0.18351984024047852
+      },
+      "RSHaze_S": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.294766426086426,
+        "group_psnr": 14.294766426086426,
+        "ssim": 0.8710967898368835,
+        "group_ssim": 0.8710967898368835,
+        "mae": 0.18599483370780945,
+        "group_mae": 0.18599483370780945
+      },
+      "all_weighted": {
+        "images": 3,
+        "clear_groups": 3,
+        "psnr": 14.248346328735352,
+        "group_psnr": 14.248346328735352,
+        "ssim": 0.8700692057609558,
+        "group_ssim": 0.8700692057609558,
+        "mae": 0.18728354573249817,
+        "group_mae": 0.18728354573249817
+      },
+      "subset_macro": {
+        "psnr": 14.248346328735352,
+        "ssim": 0.8700692057609558,
+        "mae": 0.18728354573249817,
+        "group_psnr": 14.248346328735352,
+        "group_ssim": 0.8700692057609558,
+        "group_mae": 0.18728354573249817
+      }
+    },
+    "rgb": {
+      "RSHaze_G": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.082332611083984,
+        "group_psnr": 14.082332611083984,
+        "ssim": 0.8620098233222961,
+        "group_ssim": 0.8620098233222961,
+        "mae": 0.19146445393562317,
+        "group_mae": 0.19146445393562317
+      },
+      "RSHaze_L": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.443456649780273,
+        "group_psnr": 14.443456649780273,
+        "ssim": 0.8780537843704224,
+        "group_ssim": 0.8780537843704224,
+        "mae": 0.18264034390449524,
+        "group_mae": 0.18264034390449524
+      },
+      "RSHaze_S": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.332852363586426,
+        "group_psnr": 14.332852363586426,
+        "ssim": 0.8715723752975464,
+        "group_ssim": 0.8715723752975464,
+        "mae": 0.18512026965618134,
+        "group_mae": 0.18512026965618134
+      },
+      "all_weighted": {
+        "images": 3,
+        "clear_groups": 3,
+        "psnr": 14.286213874816895,
+        "group_psnr": 14.286213874816895,
+        "ssim": 0.8705453276634216,
+        "group_ssim": 0.8705453276634216,
+        "mae": 0.18640835583209991,
+        "group_mae": 0.18640835583209991
+      },
+      "subset_macro": {
+        "psnr": 14.286213874816895,
+        "ssim": 0.8705453276634216,
+        "mae": 0.18640835583209991,
+        "group_psnr": 14.286213874816895,
+        "group_ssim": 0.8705453276634216,
+        "group_mae": 0.18640835583209991
+      }
+    },
+    "prior": {
+      "RSHaze_G": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.07898998260498,
+        "group_psnr": 14.07898998260498,
+        "ssim": 0.8619630932807922,
+        "group_ssim": 0.8619630932807922,
+        "mae": 0.19154372811317444,
+        "group_mae": 0.19154372811317444
+      },
+      "RSHaze_L": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.440035820007324,
+        "group_psnr": 14.440035820007324,
+        "ssim": 0.8780102729797363,
+        "group_ssim": 0.8780102729797363,
+        "mae": 0.18271753191947937,
+        "group_mae": 0.18271753191947937
+      },
+      "RSHaze_S": {
+        "images": 1,
+        "clear_groups": 1,
+        "psnr": 14.329401016235352,
+        "group_psnr": 14.329401016235352,
+        "ssim": 0.8715246915817261,
+        "group_ssim": 0.8715246915817261,
+        "mae": 0.1851993054151535,
+        "group_mae": 0.1851993054151535
+      },
+      "all_weighted": {
+        "images": 3,
+        "clear_groups": 3,
+        "psnr": 14.282808939615885,
+        "group_psnr": 14.282808939615885,
+        "ssim": 0.8704993526140848,
+        "group_ssim": 0.8704993526140848,
+        "mae": 0.1864868551492691,
+        "group_mae": 0.1864868551492691
+      },
+      "subset_macro": {
+        "psnr": 14.282808939615885,
+        "ssim": 0.8704993526140848,
+        "mae": 0.1864868551492691,
+        "group_psnr": 14.282808939615885,
+        "group_ssim": 0.8704993526140848,
+        "group_mae": 0.1864868551492691
+      }
+    }
+  },
+  "inside": {
+    "baseline": {
+      "development": {
+        "RSHaze_G": {
+          "images": 1,
+          "clear_groups": 1,
+          "psnr": 14.045554161071777,
+          "group_psnr": 14.045554161071777,
+          "ssim": 0.8615131378173828,
+          "group_ssim": 0.8615131378173828,
+          "mae": 0.19233596324920654,
+          "group_mae": 0.19233596324920654
+        },
+        "RSHaze_L": {
+          "images": 1,
+          "clear_groups": 1,
+          "psnr": 14.404718399047852,
+          "group_psnr": 14.404718399047852,
+          "ssim": 0.8775976896286011,
+          "group_ssim": 0.8775976896286011,
+          "mae": 0.18351984024047852,
+          "group_mae": 0.18351984024047852
+        },
+        "RSHaze_S": {
+          "images": 1,
+          "clear_groups": 1,
+          "psnr": 14.294766426086426,
+          "group_psnr": 14.294766426086426,
+          "ssim": 0.8710967898368835,
+          "group_ssim": 0.8710967898368835,
+          "mae": 0.18599483370780945,
+          "group_mae": 0.18599483370780945
+        },
+        "all_weighted": {
+          "images": 3,
+          "clear_groups": 3,
+          "psnr": 14.248346328735352,
+          "group_psnr": 14.248346328735352,
+          "ssim": 0.8700692057609558,
+          "group_ssim": 0.8700692057609558,
+          "mae": 0.18728354573249817,
+          "group_mae": 0.18728354573249817
+        },
+        "subset_macro": {
+          "psnr": 14.248346328735352,
+          "ssim": 0.8700692057609558,
+          "mae": 0.18728354573249817,
+          "group_psnr": 14.248346328735352,
+          "group_ssim": 0.8700692057609558,
+          "group_mae": 0.18728354573249817
+        }
+      },
+      "clear": {
+        "RSHaze_G": {
+          "images": 1,
+          "clear_groups": 1,
+          "psnr": 38.057334899902344,
+          "group_psnr": 38.057334899902344,
+          "ssim": 0.9991020560264587,
+          "group_ssim": 0.9991020560264587,
+          "mae": 0.01241222769021988,
+          "group_mae": 0.01241222769021988
+        },
+        "RSHaze_L": {
+          "images": 1,
+          "clear_groups": 1,
+          "psnr": 37.71041488647461,
+          "group_psnr": 37.71041488647461,
+          "ssim": 0.9993493556976318,
+          "group_ssim": 0.9993493556976318,
+          "mae": 0.012881604954600334,
+          "group_mae": 0.012881604954600334
+        },
+        "RSHaze_S": {
+          "images": 1,
+          "clear_groups": 1,
+          "psnr": 37.782310485839844,
+          "group_psnr": 37.782310485839844,
+          "ssim": 0.9992281794548035,
+          "group_ssim": 0.9992281794548035,
+          "mae": 0.012782922014594078,
+          "group_mae": 0.012782922014594078
+        },
+        "all_weighted": {
+          "images": 3,
+          "clear_groups": 3,
+          "psnr": 37.85002009073893,
+          "group_psnr": 37.85002009073893,
+          "ssim": 0.9992265303929647,
+          "group_ssim": 0.9992265303929647,
+          "mae": 0.012692251553138098,
+          "group_mae": 0.012692251553138098
+        },
+        "subset_macro": {
+          "psnr": 37.85002009073893,
+          "ssim": 0.9992265303929647,
+          "mae": 0.012692251553138098,
+          "group_psnr": 37.85002009073893,
+          "group_ssim": 0.9992265303929647,
+          "group_mae": 0.012692251553138098
+        }
+      }
+    }
+  }
+}
+
+CELL 19
+<IPython.core.display.Markdown object>
+预设采纳门槛: {'delta_db': 0.0017126259556228263, 'checks': {'gain_at_least_0.10dB': False, 'beats_frozen_baseline': True, 'all_subsets_within_0.10dB': True, 'ssim_within_0.002': True, 'clear_within_0.002': True}, 'passed': False}
+
+CELL 21
+填写INPUT_IMAGE/WEIGHTS后才运行；本格示例对应inside权重。

@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "tools/reproduce_dehazing.py": "9968379c941617a26c73bf262c0437aac77a2c3652bfe1b3558086e5b80f9199",
+    "notebooks/reproduce_dehazing.ipynb": "3dab84f2a5b8fa0a20e37fc3460b83758ad4c86271d3a64b032820849f10427a",
+    "requirements-reproduce.txt": "10a024e6a6034ee9646339b75c3831286e3959d31b79a1f8dcabe06c2903dd65"
+  },
+  "historical_training_source_hash_checks": 136,
+  "historical_archives_unchanged": true,
+  "notebook_source_has_no_outputs": true,
+  "full_dataset_training_rerun": false,
+  "test_evaluated": false,
+  "executed_notebook_cloud_path": "/root/gpufree-data/notebook-validation-20261110/executed.ipynb"
+}

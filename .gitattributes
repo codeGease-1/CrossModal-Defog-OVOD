@@ -55,3 +55,13 @@
 /configs/*20261110.json -text
 /docs/*20261110.* -text
 /docs/guides/github_sync.md -text
+
+# Preserve the portable reproduction entry and notebook source bytes.
+/notebooks/** -text
+/tools/reproduce_dehazing.py -text
+/requirements-reproduce.txt -text
+/docs/INDEX.md -text
+/docs/notebook_update_guide.md -text
+/docs/PROJECT_LAYOUT.md -text
+/docs/guides/reproduce_dehazing.md -text
+/docs/history/README_before_reproduction_20261110.md -text

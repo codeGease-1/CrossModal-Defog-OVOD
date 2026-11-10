@@ -1,0 +1,6 @@
+# Install an appropriate CUDA PyTorch build separately. Tested torch 2.7.1+cu128, Python 3.11.13.
+numpy==2.2.6
+Pillow==11.0.0
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.30.1

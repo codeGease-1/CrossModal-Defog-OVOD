@@ -1,0 +1,105 @@
+{
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "071f5ee2028faf14993c085e968a24cde24cc9bbca6f5db2c6b82e9193e527dc",
+      "bytes": 2606
+    },
+    {
+      "path": "README.md",
+      "sha256": "cc26dfa1bca010cf6a99de395c0f79d7412a950ade5701943e32152400b973e4",
+      "bytes": 4641
+    },
+    {
+      "path": "docs/INDEX.md",
+      "sha256": "64226e1e1dd67cfc25344c23ca5e7009dd4074b0cfe6ad2929793964f2b0f0e6",
+      "bytes": 6407
+    },
+    {
+      "path": "docs/notebook_update_guide.md",
+      "sha256": "2d49216104d1e7a88c27767f598edf6d96e373268e7b65ca36dc79e998521fc4",
+      "bytes": 4348
+    },
+    {
+      "path": "docs/PROJECT_LAYOUT.md",
+      "sha256": "cce81ef932aa1d850b8bc6616b26fd441dd3fff3ece3ee2528c486d18ea7f01a",
+      "bytes": 2008
+    },
+    {
+      "path": "docs/commit_message_reproduction_20261110.txt",
+      "sha256": "c4639dd3a3bbb3e0b0ae44616ff9bbe64893ab5875900dccd96d5b950e353dd7",
+      "bytes": 422
+    },
+    {
+      "path": "docs/guides/reproduce_dehazing.md",
+      "sha256": "c306328da4b113fa2f9ac8d37a332494b372ccbdef31a54333594dab405fd1f5",
+      "bytes": 4681
+    },
+    {
+      "path": "docs/history/README_before_reproduction_20261110.md",
+      "sha256": "a9205eb153aca769c394e92a209150a0246a57a971702bc92ba29fbdecd17926",
+      "bytes": 9933
+    },
+    {
+      "path": "notebooks/reproduce_dehazing.ipynb",
+      "sha256": "3dab84f2a5b8fa0a20e37fc3460b83758ad4c86271d3a64b032820849f10427a",
+      "bytes": 14028
+    },
+    {
+      "path": "requirements-reproduce.txt",
+      "sha256": "10a024e6a6034ee9646339b75c3831286e3959d31b79a1f8dcabe06c2903dd65",
+      "bytes": 178
+    },
+    {
+      "path": "tools/reproduce_dehazing.py",
+      "sha256": "9968379c941617a26c73bf262c0437aac77a2c3652bfe1b3558086e5b80f9199",
+      "bytes": 7402
+    },
+    {
+      "path": "experiments/reproduction_validation_20261110/standalone_smoke.log",
+      "sha256": "9b2148b29b363f22e9e7f9debe75fdee4d2e3517d21c9a54895a743a72ef8bd3",
+      "bytes": 18848
+    },
+    {
+      "path": "experiments/reproduction_validation_20261110/notebook_execution.log",
+      "sha256": "82687eab3f983cb23b53345346f5a39f35db6d472fe6f49c23e078798cfca548",
+      "bytes": 30185
+    },
+    {
+      "path": "experiments/reproduction_validation_20261110/validation.json",
+      "sha256": "4547ccca068010ba6641a5c7a2e21fd926507af67528fb79204ef3a76d2c23c0",
+      "bytes": 151
+    },
+    {
+      "path": "experiments/reproduction_validation_20261110/README.md",
+      "sha256": "62c0576e87f978b3499219958a7758f5675da05ba183feca111ee0998789a62b",
+      "bytes": 386
+    },
+    {
+      "path": "experiments/reproduction_validation_20261110/checks.json",
+      "sha256": "e4923e7e44dc2ef00a4513e4819771df6ba26a03b6c4e36f640d1f2608c97d5b",
+      "bytes": 642
+    }
+  ],
+  "expected_before": {
+    ".gitattributes": "8409cf41bb5387ff7369724e0aac6d9f773056526e8e06a6b4499b3244a5fcba",
+    "README.md": "a9205eb153aca769c394e92a209150a0246a57a971702bc92ba29fbdecd17926",
+    "docs/INDEX.md": "300e3faf78ff93af41838e04b4b7509523ac7913ddbb10743a913c1d5b09c55d",
+    "docs/notebook_update_guide.md": "a30c129be1ab5010705e53b612983eb1d8a19bf09209868d3da1d40ce6ce2db0"
+  },
+  "cloud_commit": "8b6c9b015c6593be847b30709c6b30261daa68c9",
+  "bytecode_caches_removed": [
+    "src/models/haze_density/__pycache__",
+    "src/models/dehazing/__pycache__",
+    "scripts/dehazing_runtime/__pycache__",
+    "scripts/dehazing_refine_tools/__pycache__",
+    "scripts/dehazing_refine/__pycache__",
+    "scripts/dehazing_inside/__pycache__",
+    "scripts/dehazing_grouped/__pycache__",
+    "scripts/dehazing/__pycache__",
+    "src/models/__pycache__",
+    "tools/__pycache__",
+    "src/__pycache__"
+  ],
+  "layout": "One project; frozen historical paths retained; new notebook is canonical tutorial."
+}
