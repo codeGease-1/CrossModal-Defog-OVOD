@@ -13,6 +13,8 @@
 - privileged_ablation/ 保存特权蒸馏消融、延迟审计和失败记录。
 - strong_teacher/ 保存高容量教师结果、逐图及分组评价、开发曲线、导出摘要和失败日志。
 
+- [strong_attribution/](strong_attribution/README.md) 保存强 RGB 教师的均匀与 H 加权归因对照、逐次评价、训练曲线和预检记录。
+
 ## 完整产物保管位置
 
 训练权重、latest 恢复点、数据缓存、逐步 trace、源快照和 RGB-only TorchScript 保留在 /root/gpufree-share。完整路径和关键文件 SHA256 见 artifact_manifest.json。RSHaze+ 使用训练 6088 对和开发 983 对。已曝光的历史测试 989 对没有用于训练、选模或评价。

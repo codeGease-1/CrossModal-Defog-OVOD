@@ -1,0 +1,32 @@
+{
+  "step": 1,
+  "pixel_loss": 0.03752100095152855,
+  "feature_loss_unscaled": 0.051591381430625916,
+  "output_loss_unscaled": 0.034714847803115845,
+  "pixel_backbone_gradient_l2": 0.6775530701786792,
+  "feature_backbone_gradient_l2_unscaled": 0.012599959802017339,
+  "output_backbone_gradient_l2_unscaled": 0.6743718482890473,
+  "lambda_feature": 8.066133711833727,
+  "lambda_feature_gradient_ratio": 0.14999999999999997,
+  "lambda_out": 0.2,
+  "lambda_out_gradient_ratio": 0.19906096746376106,
+  "reliable_pixel_fraction": 0.6209602355957031,
+  "clear_count": 3,
+  "H_range": [
+    0.0001149633972090669,
+    0.4348055422306061
+  ],
+  "feature_weight_quantiles": [
+    0.9530724883079529,
+    0.9756613373756409,
+    0.9971441626548767,
+    1.0072156190872192,
+    1.0897287130355835
+  ],
+  "reused_from": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/lambda_calibration.json",
+  "shared_across_groups": [
+    "D_rgb_strong",
+    "D_rgb_hweight"
+  ],
+  "calibration_recomputed": false
+}

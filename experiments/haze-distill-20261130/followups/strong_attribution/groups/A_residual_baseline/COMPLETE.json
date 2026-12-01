@@ -1,0 +1,9 @@
+{
+  "group": "A_residual",
+  "source_checkpoint": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/best.pth",
+  "source_checkpoint_sha256": "312143130a9ac40dc0510625fbab4520df723c19c98bf085ab7d2d1d7884e1a3",
+  "source_macro_psnr_recorded": 26.631212263203405,
+  "re_evaluated_macro_psnr": 26.631249979082185,
+  "protocol_sha256": "873cd9344ffba11d09cb5b4d514ab70495c301f65bd374c54ef995ff4d2c9fb3",
+  "historical_test_data_read": false
+}

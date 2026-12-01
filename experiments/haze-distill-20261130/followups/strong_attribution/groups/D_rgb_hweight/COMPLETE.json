@@ -1,0 +1,16 @@
+{
+  "group": "D_rgb_hweight",
+  "status": "complete",
+  "steps": 8000,
+  "best_step": 8000,
+  "best_macro_psnr": 27.357726294168334,
+  "last_macro_psnr": 27.357726294168334,
+  "seconds": 576.0729909278452,
+  "peak_memory_bytes": 1618409472,
+  "model_parameters": 934275,
+  "lambda_feature": 8.066133711833727,
+  "lambda_out": 0.2,
+  "protocol_sha256": "873cd9344ffba11d09cb5b4d514ab70495c301f65bd374c54ef995ff4d2c9fb3",
+  "trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+  "historical_test_data_read": false
+}

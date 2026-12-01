@@ -1,0 +1,62 @@
+{
+  "D_rgb_hweight_minus_D_rgb_strong": {
+    "best": {
+      "macro_psnr_db": -0.0007807277794675826,
+      "macro_ssim": 0.00011562988257862727,
+      "clear_input_mae": 0.00012334138063000918,
+      "high_H_region_mse": 2.9833631423870598e-05,
+      "low_H_region_mse": -1.2713903165333888e-06,
+      "subsets": {
+        "G": {
+          "psnr_db": 0.005193051164951612,
+          "ssim": 0.00021159990544472596
+        },
+        "L": {
+          "psnr_db": 0.0014339885005263397,
+          "ssim": 0.00016322837935556223
+        },
+        "S": {
+          "psnr_db": -0.008969223003891358,
+          "ssim": -2.7938637064406358e-05
+        }
+      }
+    },
+    "last": {
+      "macro_psnr_db": -0.0007807277794675826,
+      "macro_ssim": 0.00011562988257862727,
+      "clear_input_mae": 0.00012334138063000918,
+      "high_H_region_mse": 2.9833631423870598e-05,
+      "low_H_region_mse": -1.2713903165333888e-06,
+      "subsets": {
+        "G": {
+          "psnr_db": 0.005193051164951612,
+          "ssim": 0.00021159990544472596
+        },
+        "L": {
+          "psnr_db": 0.0014339885005263397,
+          "ssim": 0.00016322837935556223
+        },
+        "S": {
+          "psnr_db": -0.008969223003891358,
+          "ssim": -2.7938637064406358e-05
+        }
+      }
+    }
+  },
+  "D_priv_strong_minus_D_rgb_strong_best_db": -0.19921055467932902,
+  "D_priv_strong_minus_D_rgb_hweight_best_db": -0.19842982689986144,
+  "D_priv_strong_minus_D_rgb_strong_best_by_subset_db": {
+    "G": -0.05395902956604104,
+    "L": -0.1464154179890933,
+    "S": -0.3972572164828563
+  },
+  "D_priv_strong_minus_D_rgb_strong_high_H_mse": 0.0009288547517979761,
+  "T_priv_strong_minus_T_rgb_strong_best_db": -0.1613070441619051,
+  "T_priv_strong_minus_T_rgb_strong_best_by_subset_db": {
+    "G": 0.17257757439184473,
+    "L": -0.5402474269160535,
+    "S": -0.11625127996150653
+  },
+  "D_rgb_strong_minus_A_best_db": 0.7272570428656167,
+  "D_rgb_hweight_minus_A_best_db": 0.7264763150861491
+}

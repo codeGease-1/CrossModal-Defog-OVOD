@@ -1,0 +1,206 @@
+{
+  "feature_weight_formula": "w=(1+H)/mean_xy(1+H), alpha=1",
+  "clear_identity_auxiliary_weight": 0,
+  "quantile_order": [
+    "q05",
+    "q25",
+    "q50",
+    "q75",
+    "q95"
+  ],
+  "groups": {
+    "D_rgb_strong": {
+      "1": {
+        "feature_weight_quantiles": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "H_range": null,
+        "clear_count": 3,
+        "reliable_pixel_fraction": 0.6213512420654297
+      },
+      "100": {
+        "feature_weight_quantiles": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "H_range": null,
+        "clear_count": 0,
+        "reliable_pixel_fraction": 0.8861713409423828
+      },
+      "1000": {
+        "feature_weight_quantiles": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "H_range": null,
+        "clear_count": 1,
+        "reliable_pixel_fraction": 0.8132190704345703
+      },
+      "3000": {
+        "feature_weight_quantiles": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "H_range": null,
+        "clear_count": 0,
+        "reliable_pixel_fraction": 0.6501941680908203
+      },
+      "5000": {
+        "feature_weight_quantiles": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "H_range": null,
+        "clear_count": 0,
+        "reliable_pixel_fraction": 0.6455669403076172
+      },
+      "7000": {
+        "feature_weight_quantiles": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "H_range": null,
+        "clear_count": 1,
+        "reliable_pixel_fraction": 0.6156711578369141
+      },
+      "8000": {
+        "feature_weight_quantiles": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "H_range": null,
+        "clear_count": 1,
+        "reliable_pixel_fraction": 0.5803470611572266
+      }
+    },
+    "D_rgb_hweight": {
+      "1": {
+        "feature_weight_quantiles": [
+          0.9530724883079529,
+          0.9756613373756409,
+          0.9971441626548767,
+          1.0072156190872192,
+          1.0897287130355835
+        ],
+        "H_range": [
+          0.0001149633972090669,
+          0.4348055422306061
+        ],
+        "clear_count": 3,
+        "reliable_pixel_fraction": 0.6213512420654297
+      },
+      "100": {
+        "feature_weight_quantiles": [
+          0.9058986306190491,
+          0.937096893787384,
+          0.9863549470901489,
+          1.0378791093826294,
+          1.1481140851974487
+        ],
+        "H_range": [
+          0.00014458152872975916,
+          0.8036560416221619
+        ],
+        "clear_count": 0,
+        "reliable_pixel_fraction": 0.8867568969726562
+      },
+      "1000": {
+        "feature_weight_quantiles": [
+          0.8364894986152649,
+          0.9641106724739075,
+          1.0014867782592773,
+          1.039571762084961,
+          1.1645050048828125
+        ],
+        "H_range": [
+          0.00011862170504173264,
+          0.8278428912162781
+        ],
+        "clear_count": 1,
+        "reliable_pixel_fraction": 0.7646732330322266
+      },
+      "3000": {
+        "feature_weight_quantiles": [
+          0.9071015119552612,
+          0.9568243026733398,
+          0.9965866804122925,
+          1.0261389017105103,
+          1.1383408308029175
+        ],
+        "H_range": [
+          0.00017206395568791777,
+          0.8518487811088562
+        ],
+        "clear_count": 0,
+        "reliable_pixel_fraction": 0.6969928741455078
+      },
+      "5000": {
+        "feature_weight_quantiles": [
+          0.9058665633201599,
+          0.9472732543945312,
+          0.9889456033706665,
+          1.054690957069397,
+          1.1195937395095825
+        ],
+        "H_range": [
+          0.00038789291284047067,
+          0.8530614376068115
+        ],
+        "clear_count": 0,
+        "reliable_pixel_fraction": 0.7062435150146484
+      },
+      "7000": {
+        "feature_weight_quantiles": [
+          0.8954201936721802,
+          0.9608093500137329,
+          0.9906826615333557,
+          1.0346184968948364,
+          1.1292896270751953
+        ],
+        "H_range": [
+          0.00014687515795230865,
+          0.6276719570159912
+        ],
+        "clear_count": 1,
+        "reliable_pixel_fraction": 0.6326484680175781
+      },
+      "8000": {
+        "feature_weight_quantiles": [
+          0.8937309384346008,
+          0.9707870483398438,
+          0.993725597858429,
+          1.0213489532470703,
+          1.1134355068206787
+        ],
+        "H_range": [
+          0.00020708651572931558,
+          0.8246718645095825
+        ],
+        "clear_count": 1,
+        "reliable_pixel_fraction": 0.5924472808837891
+      }
+    }
+  }
+}

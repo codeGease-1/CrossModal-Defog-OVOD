@@ -65,3 +65,6 @@
 /docs/PROJECT_LAYOUT.md -text
 /docs/guides/reproduce_dehazing.md -text
 /docs/history/README_before_reproduction_20261110.md -text
+
+# Preserve frozen strong-teacher attribution source and configuration bytes.
+/scripts/haze_distill/*strong_attribution_seed42.* -text
