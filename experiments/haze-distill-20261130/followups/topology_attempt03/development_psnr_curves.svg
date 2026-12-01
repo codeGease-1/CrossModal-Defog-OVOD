@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="92" y="36" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#172033">Development content-group macro PSNR</text>
+<text x="92" y="61" font-family="Arial, sans-serif" font-size="14" fill="#5b6472">RSHaze+ development · seed 42 · evaluation every 1,000 updates</text>
+<line x1="92" y1="536.00" x2="960" y2="536.00" stroke="#e5e7eb"/>
+<text x="78" y="541.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">20</text>
+<line x1="92" y1="476.00" x2="960" y2="476.00" stroke="#e5e7eb"/>
+<text x="78" y="481.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">21</text>
+<line x1="92" y1="416.00" x2="960" y2="416.00" stroke="#e5e7eb"/>
+<text x="78" y="421.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">22</text>
+<line x1="92" y1="356.00" x2="960" y2="356.00" stroke="#e5e7eb"/>
+<text x="78" y="361.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">23</text>
+<line x1="92" y1="296.00" x2="960" y2="296.00" stroke="#e5e7eb"/>
+<text x="78" y="301.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">24</text>
+<line x1="92" y1="236.00" x2="960" y2="236.00" stroke="#e5e7eb"/>
+<text x="78" y="241.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">25</text>
+<line x1="92" y1="176.00" x2="960" y2="176.00" stroke="#e5e7eb"/>
+<text x="78" y="181.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">26</text>
+<line x1="92" y1="116.00" x2="960" y2="116.00" stroke="#e5e7eb"/>
+<text x="78" y="121.00" text-anchor="end" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">27</text>
+<line x1="92.00" y1="86" x2="92.00" y2="536" stroke="#f1f3f5"/>
+<text x="92.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">1,000</text>
+<line x1="216.00" y1="86" x2="216.00" y2="536" stroke="#f1f3f5"/>
+<text x="216.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">2,000</text>
+<line x1="340.00" y1="86" x2="340.00" y2="536" stroke="#f1f3f5"/>
+<text x="340.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">3,000</text>
+<line x1="464.00" y1="86" x2="464.00" y2="536" stroke="#f1f3f5"/>
+<text x="464.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">4,000</text>
+<line x1="588.00" y1="86" x2="588.00" y2="536" stroke="#f1f3f5"/>
+<text x="588.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">5,000</text>
+<line x1="712.00" y1="86" x2="712.00" y2="536" stroke="#f1f3f5"/>
+<text x="712.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">6,000</text>
+<line x1="836.00" y1="86" x2="836.00" y2="536" stroke="#f1f3f5"/>
+<text x="836.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">7,000</text>
+<line x1="960.00" y1="86" x2="960.00" y2="536" stroke="#f1f3f5"/>
+<text x="960.00" y="562" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#4b5563">8,000</text>
+<line x1="92" y1="536" x2="960" y2="536" stroke="#374151" stroke-width="1.5"/>
+<line x1="92" y1="86" x2="92" y2="536" stroke="#374151" stroke-width="1.5"/>
+<text x="526.0" y="596" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#374151">Optimization step</text>
+<text transform="translate(27 311.0) rotate(-90)" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#374151">PSNR (dB)</text>
+<polyline points="92.00,430.86 216.00,315.18 340.00,282.00 464.00,259.66 588.00,205.91 712.00,190.91 836.00,165.02 960.00,159.85" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92.00" cy="430.86" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<circle cx="216.00" cy="315.18" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<circle cx="340.00" cy="282.00" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<circle cx="464.00" cy="259.66" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<circle cx="588.00" cy="205.91" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<circle cx="712.00" cy="190.91" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<circle cx="836.00" cy="165.02" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<circle cx="960.00" cy="159.85" r="4" fill="#2563eb" stroke="white" stroke-width="1.5"/>
+<polyline points="92.00,432.59 216.00,334.63 340.00,300.39 464.00,269.23 588.00,230.04 712.00,204.64 836.00,185.31 960.00,180.52" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92.00" cy="432.59" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<circle cx="216.00" cy="334.63" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<circle cx="340.00" cy="300.39" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<circle cx="464.00" cy="269.23" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<circle cx="588.00" cy="230.04" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<circle cx="712.00" cy="204.64" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<circle cx="836.00" cy="185.31" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<circle cx="960.00" cy="180.52" r="4" fill="#dc2626" stroke="white" stroke-width="1.5"/>
+<polyline points="92.00,363.95 216.00,335.62 340.00,253.97 464.00,253.50 588.00,172.38 712.00,162.44 836.00,134.00 960.00,127.80" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92.00" cy="363.95" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<circle cx="216.00" cy="335.62" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<circle cx="340.00" cy="253.97" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<circle cx="464.00" cy="253.50" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<circle cx="588.00" cy="172.38" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<circle cx="712.00" cy="162.44" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<circle cx="836.00" cy="134.00" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<circle cx="960.00" cy="127.80" r="4" fill="#059669" stroke="white" stroke-width="1.5"/>
+<polyline points="92.00,400.52 216.00,255.38 340.00,213.58 464.00,179.14 588.00,172.28 712.00,154.70 836.00,145.74 960.00,145.24" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92.00" cy="400.52" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<circle cx="216.00" cy="255.38" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<circle cx="340.00" cy="213.58" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<circle cx="464.00" cy="179.14" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<circle cx="588.00" cy="172.28" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<circle cx="712.00" cy="154.70" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<circle cx="836.00" cy="145.74" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<circle cx="960.00" cy="145.24" r="4" fill="#7c3aed" stroke="white" stroke-width="1.5"/>
+<line x1="540" y1="82" x2="560" y2="82" stroke="#2563eb" stroke-width="3"/>
+<text x="567" y="87" font-family="Arial, sans-serif" font-size="13" fill="#374151">A_direct</text>
+<line x1="645" y1="82" x2="665" y2="82" stroke="#dc2626" stroke-width="3"/>
+<text x="672" y="87" font-family="Arial, sans-serif" font-size="13" fill="#374151">D_direct</text>
+<line x1="750" y1="82" x2="770" y2="82" stroke="#059669" stroke-width="3"/>
+<text x="777" y="87" font-family="Arial, sans-serif" font-size="13" fill="#374151">T_priv</text>
+<line x1="855" y1="82" x2="875" y2="82" stroke="#7c3aed" stroke-width="3"/>
+<text x="882" y="87" font-family="Arial, sans-serif" font-size="13" fill="#374151">D_priv</text>
+</svg>

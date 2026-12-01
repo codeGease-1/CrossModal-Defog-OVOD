@@ -1,0 +1,13 @@
+[
+  {
+    "time_utc": "2026-12-01 15:01:05",
+    "exception_type": "ValueError",
+    "message": "attempt_03 three-layer adapter initialization hash mismatch",
+    "arguments": [
+      "--config",
+      "scripts/haze_distill/config_priv_ablation_seed42.json",
+      "--prepare",
+      "--preflight"
+    ]
+  }
+]

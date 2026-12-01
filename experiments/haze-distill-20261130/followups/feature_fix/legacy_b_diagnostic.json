@@ -1,0 +1,42 @@
+{
+  "trace_file_sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+  "old_lambda_feature": 0.1,
+  "exact_step_1": {
+    "pixel_loss": 0.006604426074773073,
+    "feature_loss_unweighted": 0.8857671022415161,
+    "weighted_feature_to_pixel_loss_ratio": 13.411719537975916,
+    "combined_student_gradient_l2": 0.14348174021208707,
+    "separate_loss_gradient_norms": null
+  },
+  "requested_steps": {
+    "100": {
+      "status": "not recorded"
+    },
+    "1000": {
+      "status": "interval mean through checkpoint",
+      "pixel_loss_interval_mean": 0.004372934365295805,
+      "feature_loss_interval_mean_unweighted": 0.05021739357896149,
+      "weighted_feature_to_pixel_interval_mean_ratio": 1.148368335401818,
+      "separate_loss_gradient_norms": null
+    },
+    "3000": {
+      "status": "interval mean through checkpoint",
+      "pixel_loss_interval_mean": 0.004444819810800254,
+      "feature_loss_interval_mean_unweighted": 0.017348444192670287,
+      "weighted_feature_to_pixel_interval_mean_ratio": 0.3903070300063939,
+      "separate_loss_gradient_norms": null
+    },
+    "7000": {
+      "status": "interval mean through checkpoint",
+      "pixel_loss_interval_mean": 0.0037265751538798214,
+      "feature_loss_interval_mean_unweighted": 0.010386112569831312,
+      "weighted_feature_to_pixel_interval_mean_ratio": 0.2787039611697646,
+      "separate_loss_gradient_norms": null
+    }
+  },
+  "limits": [
+    "Step 100 was not recorded.",
+    "Steps 1000, 3000, and 7000 are interval means, not point values.",
+    "No separate pixel and feature backbone gradient norms were saved."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "manifest_sha256": "2e705fb4d294c0f276eca0c793b293fe2e7d50ddfd93573fbbaa75475db3b00d",
+  "source_split_membership_within_grouped_manifest": {
+    "train": {
+      "train": 5356,
+      "test": 732
+    },
+    "development": {
+      "train": 885,
+      "test": 98
+    }
+  },
+  "splits": {
+    "train": {
+      "pairs": 6088,
+      "pixel_hashes_checked": {
+        "hazy": 6088,
+        "clean": 6088
+      }
+    },
+    "development": {
+      "pairs": 983,
+      "pixel_hashes_checked": {
+        "hazy": 983,
+        "clean": 983
+      }
+    }
+  },
+  "historical_top_level_test_read": false
+}

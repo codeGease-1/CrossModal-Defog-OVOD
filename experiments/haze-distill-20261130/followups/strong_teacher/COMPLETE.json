@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "groups": [
+    "A_residual",
+    "T_rgb_strong",
+    "T_priv_strong",
+    "D_priv_strong"
+  ],
+  "steps_per_trained_group": 8000,
+  "protocol_sha256": "d4ff4764dd460caa9ec65fb10e8f8e4e862c09189c81a354a5e4ab06f89679b8",
+  "report_json": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/comparison_report.json",
+  "report_markdown": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/comparison_report.md",
+  "export_summary": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/export_summary.json",
+  "export_postprocess": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/export_postprocess.json",
+  "historical_test_data_read": false,
+  "scope": "seed42 development-set screening"
+}

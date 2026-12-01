@@ -1,0 +1,53 @@
+{
+  "seed": 42,
+  "base": 24,
+  "steps": 8000,
+  "batch_size": 8,
+  "patch": 256,
+  "clear_fraction": 0.1,
+  "edge_weight": 0.05,
+  "student_lr": 0.0003,
+  "min_lr": 1e-06,
+  "weight_decay": 0.0001,
+  "amp": true,
+  "grad_clip_norm": 1.0,
+  "eval_every": 1000,
+  "target_feature_gradient_ratio": 0.15,
+  "lambda_feature_unweighted": 2.335417294456208,
+  "lambda_out": 0.2,
+  "feature_layers_unweighted": [
+    "encoder_half",
+    "bottleneck_quarter",
+    "decoder_half"
+  ],
+  "feature_layers_bottleneck_out": [
+    "bottleneck_quarter"
+  ],
+  "persistent_root": "/root/gpufree-share",
+  "dataset_root": "/root/gpufree-share/datasets/RSHaze+",
+  "train_dev_manifest": "/root/gpufree-share/datasets/RSHaze+/train_dev_manifest.json",
+  "cache_dir": "/root/gpufree-share/caches/haze-distill-topology-fix-seed42-attempt-03/abcd_dataset_cache",
+  "cache_mirror_record": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/durable_cache_mirror.json",
+  "attempt03_root": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03",
+  "experiment_root": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42",
+  "h_estimator_checkpoint": "/root/gpufree-share/experiments/haze-distill-20261130/shared_h_estimator/attempt_02/portable.pth",
+  "expected_h_sha256": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce25bd800",
+  "privileged_teacher_checkpoint": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/T_priv/best.pth",
+  "expected_privileged_teacher_sha256": "7a3db04dd4e6bab4ca18c129d0eff22d23c1815d4398d7316ae60a41399eb547",
+  "expected_privileged_teacher_macro_psnr": 26.80335400544753,
+  "expected_manifest_sha256": "2e705fb4d294c0f276eca0c793b293fe2e7d50ddfd93573fbbaa75475db3b00d",
+  "expected_trace_stream_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+  "expected_student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+  "expected_three_layer_adapter_initial_sha256": "03f4bcca688fcd749061a1016b9e63e290cbece746083c508578304e1d1b6239",
+  "data_seed_offset": 501,
+  "model_seed_offset": 601,
+  "projection_seed_offset": 701,
+  "cache_file_sha256": {
+    "development_clean.npy": "faebba77bb42c953feaba692c784e67ac773d842de3d33522eff8249b5073364",
+    "development_hazy.npy": "74f209af2c6ede3e6972343ef5eb464315433fb88a6a79e4751bed22efa53c02",
+    "train_clean.npy": "21adc3b816ef71d4b55b4353f48b9f134ab3d0b7c33dbb5b60c1a3874501bda0",
+    "train_hazy.npy": "2b9d13b271cb19f9d7e523ed1b9558cf0816cce01eb9ac7dea2ed79277c92229"
+  },
+  "historical_test_policy": "Previously exposed 989 pairs remain sealed and unread",
+  "selection": "Best development content-group macro PSNR, with fixed step 8000 reported separately"
+}

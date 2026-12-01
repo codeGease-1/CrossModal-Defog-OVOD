@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "cache_dir": "/root/gpufree-share/caches/haze-distill-topology-fix-seed42-attempt-03/abcd_dataset_cache",
+  "manifest_sha256": "2e705fb4d294c0f276eca0c793b293fe2e7d50ddfd93573fbbaa75475db3b00d",
+  "pairs": {
+    "train": 6088,
+    "development": 983
+  },
+  "cache_file_sha256": {
+    "development_clean.npy": "faebba77bb42c953feaba692c784e67ac773d842de3d33522eff8249b5073364",
+    "development_hazy.npy": "74f209af2c6ede3e6972343ef5eb464315433fb88a6a79e4751bed22efa53c02",
+    "train_clean.npy": "21adc3b816ef71d4b55b4353f48b9f134ab3d0b7c33dbb5b60c1a3874501bda0",
+    "train_hazy.npy": "2b9d13b271cb19f9d7e523ed1b9558cf0816cce01eb9ac7dea2ed79277c92229"
+  },
+  "development_H_source": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/evaluation/development_H.npy",
+  "development_H_sha256": "a9f2b6be9754f037ff16494ae78f1b63772a2d81d3636fb487064eec2c248b1d",
+  "development_H_range": [
+    0.00010658097016857937,
+    0.8566928505897522
+  ],
+  "historical_top_level_test_read": false
+}

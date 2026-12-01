@@ -1,0 +1,19 @@
+{
+  "trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+  "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+  "adapter_initial_sha256": "a5e3165a237ea38e21e45bda7423558284af93e621b0d8a367e14ca7c7e1c7a3",
+  "target_gradient_ratio": 0.15,
+  "method": "B_fixed step-1 batch with uniform spatial weights",
+  "lambda_feature": 0.5397037087683696,
+  "pixel_loss": 0.006604426074773073,
+  "feature_loss_unscaled": 0.1905008852481842,
+  "feature_loss_by_layer_unscaled": {
+    "encoder_half": 0.1133151575922966,
+    "bottleneck_quarter": 0.0771857276558876
+  },
+  "pixel_gradient_l2_student": 0.13697976333128017,
+  "feature_gradient_l2_student_unscaled": 0.038070823242221566,
+  "weighted_feature_gradient_l2_student": 0.020546964499692025,
+  "weighted_feature_to_pixel_gradient_ratio": 0.15,
+  "clear_sample_count": 3
+}

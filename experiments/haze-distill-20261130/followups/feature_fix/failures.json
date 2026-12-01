@@ -1,0 +1,45 @@
+[
+  {
+    "time_utc": "2026-12-01 07:41:03",
+    "exception_type": "NameError",
+    "message": "name 'previous' is not defined",
+    "arguments": [
+      "--config",
+      "scripts/haze_distill/config_stage1_fix_seed42.json",
+      "--prepare",
+      "--preflight"
+    ]
+  },
+  {
+    "time_utc": "2026-12-01 07:45:02",
+    "exception_type": "ValueError",
+    "message": "Frozen H estimator hash does not match the recorded value",
+    "arguments": [
+      "--config",
+      "scripts/haze_distill/config_stage1_fix_seed42.json",
+      "--prepare",
+      "--preflight"
+    ]
+  },
+  {
+    "time_utc": "2026-12-01 08:22:35",
+    "exception_type": "ValueError",
+    "message": "Cached development H differs from frozen estimator: max_abs=1.8358230590820312e-05",
+    "arguments": [
+      "--config",
+      "scripts/haze_distill/config_stage1_fix_seed42.json",
+      "--prepare",
+      "--preflight"
+    ]
+  },
+  {
+    "time_utc": "2026-12-01 08:31:56",
+    "exception_type": "ValueError",
+    "message": "not enough values to unpack (expected 6, got 5)",
+    "arguments": [
+      "--config",
+      "scripts/haze_distill/config_stage1_fix_seed42.json",
+      "--run"
+    ]
+  }
+]

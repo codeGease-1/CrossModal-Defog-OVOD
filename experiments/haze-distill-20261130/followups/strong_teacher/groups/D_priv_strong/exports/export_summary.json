@@ -1,0 +1,36 @@
+{
+  "best": {
+    "checkpoint_step": 8000,
+    "input_signature": "forward(__torch__.RGBOnlyExport self, Tensor rgb) -> Tensor",
+    "input_layout": "NCHW contiguous",
+    "parameters": 934275,
+    "torchscript_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/best/rgb_student.ts",
+    "torchscript_sha256": "716e609df395a780c9a5987eea6876cf81df3f0fd260cea08803fa249d418033",
+    "state_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/best/rgb_student.pth",
+    "state_sha256": "362d4d12a1e9af7c90a4112c0e32dbda03020616597f6daec543bbd98c5e117e",
+    "parity_max_abs": 1.1920928955078125e-06,
+    "latency_ms_batch1_256": 0.8450176753103733,
+    "warmup_iterations": 50,
+    "timed_iterations": 200,
+    "input_transfer_included": false,
+    "torch_jit_freeze_applied": false,
+    "historical_test_data_read": false
+  },
+  "last": {
+    "checkpoint_step": 8000,
+    "input_signature": "forward(__torch__.___torch_mangle_212.RGBOnlyExport self, Tensor rgb) -> Tensor",
+    "input_layout": "NCHW contiguous",
+    "parameters": 934275,
+    "torchscript_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/last/rgb_student.ts",
+    "torchscript_sha256": "94b5a2d5cd646c163cee84b578ab298226e19e2ee56115dba07db4231ab0b832",
+    "state_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/last/rgb_student.pth",
+    "state_sha256": "362d4d12a1e9af7c90a4112c0e32dbda03020616597f6daec543bbd98c5e117e",
+    "parity_max_abs": 1.1920928955078125e-06,
+    "latency_ms_batch1_256": 0.7781925797462463,
+    "warmup_iterations": 50,
+    "timed_iterations": 200,
+    "input_transfer_included": false,
+    "torch_jit_freeze_applied": false,
+    "historical_test_data_read": false
+  }
+}

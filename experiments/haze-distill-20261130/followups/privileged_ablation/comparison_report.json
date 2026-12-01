@@ -1,0 +1,985 @@
+{
+  "status": "complete",
+  "screening_scope": "single seed 42, development-set screening",
+  "cache_dir": "/root/gpufree-share/caches/haze-distill-topology-fix-seed42-attempt-03/abcd_dataset_cache",
+  "cache_sha256": {
+    "development_clean.npy": "faebba77bb42c953feaba692c784e67ac773d842de3d33522eff8249b5073364",
+    "development_hazy.npy": "74f209af2c6ede3e6972343ef5eb464315433fb88a6a79e4751bed22efa53c02",
+    "train_clean.npy": "21adc3b816ef71d4b55b4353f48b9f134ab3d0b7c33dbb5b60c1a3874501bda0",
+    "train_hazy.npy": "2b9d13b271cb19f9d7e523ed1b9558cf0816cce01eb9ac7dea2ed79277c92229"
+  },
+  "frozen_H_sha256": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce25bd800",
+  "frozen_T_priv_sha256": "7a3db04dd4e6bab4ca18c129d0eff22d23c1815d4398d7316ae60a41399eb547",
+  "protocol_sha256": "1edd74b283a9d3e0d4e1e2e5910653b80816cd5166217b82fa4593a03364706b",
+  "trace_stream_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+  "groups": {
+    "best": {
+      "T_priv": {
+        "group": "T_priv",
+        "step": 8000,
+        "macro_psnr_db": 26.80335400544753,
+        "macro_ssim": 0.9055066192911815,
+        "clear_input_mae": 0.01724175785403745,
+        "high_h_mse": 0.008088644609902093,
+        "low_h_mse": 0.0014921150461052748,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 25.00278909614267,
+            "ssim": 0.9312027848192622,
+            "mae": 0.04446136239830674
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.20327066068296,
+            "ssim": 0.8426538342899746,
+            "mae": 0.04381477900815231
+          },
+          "RSHaze_S": {
+            "psnr_db": 29.204002259516958,
+            "ssim": 0.9426632387643079,
+            "mae": 0.03024778044451644
+          }
+        },
+        "training_seconds": 559.901641882956,
+        "peak_memory_bytes": 1109719040,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/T_priv/best.pth"
+      },
+      "D_priv": {
+        "group": "D_priv",
+        "step": 8000,
+        "macro_psnr_db": 26.512646143502575,
+        "macro_ssim": 0.9005837123891941,
+        "clear_input_mae": 0.01587151304680716,
+        "high_h_mse": 0.009128613616307417,
+        "low_h_mse": 0.0016178400695904902,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.35654427731899,
+            "ssim": 0.9233595512951913,
+            "mae": 0.04738232327150461
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.6042408074273,
+            "ssim": 0.8426548472157231,
+            "mae": 0.041688799034390184
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.57715334576143,
+            "ssim": 0.9357367386566678,
+            "mae": 0.03385287568442793
+          }
+        },
+        "training_seconds": 571.3290585391223,
+        "peak_memory_bytes": 1361539072,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/best.pth"
+      },
+      "A_residual": {
+        "group": "A_residual",
+        "step": 8000,
+        "macro_psnr_db": 26.631212263203405,
+        "macro_ssim": 0.9087691344604689,
+        "clear_input_mae": 0.019372055163538012,
+        "high_h_mse": 0.008695800962205659,
+        "low_h_mse": 0.001623451869708522,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.57243497367469,
+            "ssim": 0.9385458579165386,
+            "mae": 0.046176139793212556
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.87472472861961,
+            "ssim": 0.8458671026318162,
+            "mae": 0.04146913784107676
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.446477087315916,
+            "ssim": 0.9418944428330519,
+            "mae": 0.035381621546237266
+          }
+        },
+        "training_seconds": 415.9606891311705,
+        "peak_memory_bytes": 1084213760,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/best.pth"
+      },
+      "D_priv_unweighted": {
+        "group": "D_priv_unweighted",
+        "step": 8000,
+        "macro_psnr_db": 26.531590567294568,
+        "macro_ssim": 0.9009195334153132,
+        "clear_input_mae": 0.015619709630623277,
+        "high_h_mse": 0.00908243389909074,
+        "low_h_mse": 0.0016094564335323118,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.349812377361186,
+            "ssim": 0.9233891123869642,
+            "mae": 0.04753405648198248
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.575389720775462,
+            "ssim": 0.8427561200106586,
+            "mae": 0.04174978307413834
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.66956960374705,
+            "ssim": 0.9366133678483166,
+            "mae": 0.03344823036202461
+          }
+        },
+        "training_seconds": 565.0957606695592,
+        "peak_memory_bytes": 1314982400,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_unweighted/best.pth"
+      },
+      "D_priv_bottleneck_out": {
+        "group": "D_priv_bottleneck_out",
+        "step": 8000,
+        "macro_psnr_db": 26.656161777411906,
+        "macro_ssim": 0.9071267235609753,
+        "clear_input_mae": 0.015596274406775648,
+        "high_h_mse": 0.009029889598439691,
+        "low_h_mse": 0.0015606053275492972,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.570694560937362,
+            "ssim": 0.932816816869026,
+            "mae": 0.04612629594350302
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.640518006218805,
+            "ssim": 0.8463263222023293,
+            "mae": 0.04188544056343812
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.757272765079552,
+            "ssim": 0.9422370316115706,
+            "mae": 0.03356821209972907
+          }
+        },
+        "training_seconds": 536.3843641318381,
+        "peak_memory_bytes": 1170479616,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_bottleneck_out/best.pth"
+      }
+    },
+    "last": {
+      "T_priv": {
+        "group": "T_priv",
+        "step": 8000,
+        "macro_psnr_db": 26.80335400544753,
+        "macro_ssim": 0.9055066192911815,
+        "clear_input_mae": 0.01724175785403745,
+        "high_h_mse": 0.008088644609902093,
+        "low_h_mse": 0.0014921150461052748,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 25.00278909614267,
+            "ssim": 0.9312027848192622,
+            "mae": 0.04446136239830674
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.20327066068296,
+            "ssim": 0.8426538342899746,
+            "mae": 0.04381477900815231
+          },
+          "RSHaze_S": {
+            "psnr_db": 29.204002259516958,
+            "ssim": 0.9426632387643079,
+            "mae": 0.03024778044451644
+          }
+        },
+        "training_seconds": 559.901641882956,
+        "peak_memory_bytes": 1109719040,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/T_priv/last.pth"
+      },
+      "D_priv": {
+        "group": "D_priv",
+        "step": 8000,
+        "macro_psnr_db": 26.512646143502575,
+        "macro_ssim": 0.9005837123891941,
+        "clear_input_mae": 0.01587151304680716,
+        "high_h_mse": 0.009128613616307417,
+        "low_h_mse": 0.0016178400695904902,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.35654427731899,
+            "ssim": 0.9233595512951913,
+            "mae": 0.04738232327150461
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.6042408074273,
+            "ssim": 0.8426548472157231,
+            "mae": 0.041688799034390184
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.57715334576143,
+            "ssim": 0.9357367386566678,
+            "mae": 0.03385287568442793
+          }
+        },
+        "training_seconds": 571.3290585391223,
+        "peak_memory_bytes": 1361539072,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/last.pth"
+      },
+      "A_residual": {
+        "group": "A_residual",
+        "step": 8000,
+        "macro_psnr_db": 26.631212263203405,
+        "macro_ssim": 0.9087691344604689,
+        "clear_input_mae": 0.019372055163538012,
+        "high_h_mse": 0.008695800962205659,
+        "low_h_mse": 0.001623451869708522,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.57243497367469,
+            "ssim": 0.9385458579165386,
+            "mae": 0.046176139793212556
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.87472472861961,
+            "ssim": 0.8458671026318162,
+            "mae": 0.04146913784107676
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.446477087315916,
+            "ssim": 0.9418944428330519,
+            "mae": 0.035381621546237266
+          }
+        },
+        "training_seconds": 415.9606891311705,
+        "peak_memory_bytes": 1084213760,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/last.pth"
+      },
+      "D_priv_unweighted": {
+        "group": "D_priv_unweighted",
+        "step": 8000,
+        "macro_psnr_db": 26.531590567294568,
+        "macro_ssim": 0.9009195334153132,
+        "clear_input_mae": 0.015619709630623277,
+        "high_h_mse": 0.00908243389909074,
+        "low_h_mse": 0.0016094564335323118,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.349812377361186,
+            "ssim": 0.9233891123869642,
+            "mae": 0.04753405648198248
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.575389720775462,
+            "ssim": 0.8427561200106586,
+            "mae": 0.04174978307413834
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.66956960374705,
+            "ssim": 0.9366133678483166,
+            "mae": 0.03344823036202461
+          }
+        },
+        "training_seconds": 565.0957606695592,
+        "peak_memory_bytes": 1314982400,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_unweighted/last.pth"
+      },
+      "D_priv_bottleneck_out": {
+        "group": "D_priv_bottleneck_out",
+        "step": 8000,
+        "macro_psnr_db": 26.656161777411906,
+        "macro_ssim": 0.9071267235609753,
+        "clear_input_mae": 0.015596274406775648,
+        "high_h_mse": 0.009029889598439691,
+        "low_h_mse": 0.0015606053275492972,
+        "subset": {
+          "RSHaze_G": {
+            "psnr_db": 24.570694560937362,
+            "ssim": 0.932816816869026,
+            "mae": 0.04612629594350302
+          },
+          "RSHaze_L": {
+            "psnr_db": 26.640518006218805,
+            "ssim": 0.8463263222023293,
+            "mae": 0.04188544056343812
+          },
+          "RSHaze_S": {
+            "psnr_db": 28.757272765079552,
+            "ssim": 0.9422370316115706,
+            "mae": 0.03356821209972907
+          }
+        },
+        "training_seconds": 536.3843641318381,
+        "peak_memory_bytes": 1170479616,
+        "checkpoint_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_bottleneck_out/last.pth"
+      }
+    }
+  },
+  "comparisons_to_existing_D_priv": {
+    "A_residual_minus_D_priv_best": {
+      "macro_psnr_db": 0.11856611970083009,
+      "macro_ssim": 0.008185422071274817,
+      "clear_input_mae": 0.003500542116730853,
+      "high_h_mse": -0.0004328126541017583,
+      "low_h_mse": 5.6118001180317095e-06,
+      "subset_psnr_db": {
+        "RSHaze_G": 0.21589069635570013,
+        "RSHaze_L": 0.27048392119231224,
+        "RSHaze_S": -0.130676258445515
+      }
+    },
+    "D_priv_unweighted_minus_D_priv_best": {
+      "macro_psnr_db": 0.018944423791992904,
+      "macro_ssim": 0.0003358210261190653,
+      "clear_input_mae": -0.0002518034161838826,
+      "high_h_mse": -4.617971721667703e-05,
+      "low_h_mse": -8.383636058178394e-06,
+      "subset_psnr_db": {
+        "RSHaze_G": -0.006731899957802767,
+        "RSHaze_L": -0.02885108665183722,
+        "RSHaze_S": 0.0924162579856187
+      }
+    },
+    "D_priv_bottleneck_out_minus_D_priv_best": {
+      "macro_psnr_db": 0.1435156339093311,
+      "macro_ssim": 0.006543011171781243,
+      "clear_input_mae": -0.000275238640031511,
+      "high_h_mse": -9.872401786772608e-05,
+      "low_h_mse": -5.7234742041193006e-05,
+      "subset_psnr_db": {
+        "RSHaze_G": 0.2141502836183733,
+        "RSHaze_L": 0.03627719879150604,
+        "RSHaze_S": 0.18011941931812103
+      }
+    },
+    "A_residual_minus_D_priv_last": {
+      "macro_psnr_db": 0.11856611970083009,
+      "macro_ssim": 0.008185422071274817,
+      "clear_input_mae": 0.003500542116730853,
+      "high_h_mse": -0.0004328126541017583,
+      "low_h_mse": 5.6118001180317095e-06,
+      "subset_psnr_db": {
+        "RSHaze_G": 0.21589069635570013,
+        "RSHaze_L": 0.27048392119231224,
+        "RSHaze_S": -0.130676258445515
+      }
+    },
+    "D_priv_unweighted_minus_D_priv_last": {
+      "macro_psnr_db": 0.018944423791992904,
+      "macro_ssim": 0.0003358210261190653,
+      "clear_input_mae": -0.0002518034161838826,
+      "high_h_mse": -4.617971721667703e-05,
+      "low_h_mse": -8.383636058178394e-06,
+      "subset_psnr_db": {
+        "RSHaze_G": -0.006731899957802767,
+        "RSHaze_L": -0.02885108665183722,
+        "RSHaze_S": 0.0924162579856187
+      }
+    },
+    "D_priv_bottleneck_out_minus_D_priv_last": {
+      "macro_psnr_db": 0.1435156339093311,
+      "macro_ssim": 0.006543011171781243,
+      "clear_input_mae": -0.000275238640031511,
+      "high_h_mse": -9.872401786772608e-05,
+      "low_h_mse": -5.7234742041193006e-05,
+      "subset_psnr_db": {
+        "RSHaze_G": 0.2141502836183733,
+        "RSHaze_L": 0.03627719879150604,
+        "RSHaze_S": 0.18011941931812103
+      }
+    }
+  },
+  "deployment_benchmarks": {
+    "A_residual/best": {
+      "warmup_calls": 50,
+      "timed_calls": 200,
+      "synchronize_after_each_forward": true,
+      "inference_mode": true,
+      "input_device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "input_memory_format": "contiguous NCHW",
+      "cpu_to_gpu_transfer_included": false,
+      "gpu_event_mean_ms": 0.8918756732344627,
+      "gpu_event_median_ms": 0.8913599848747253,
+      "gpu_event_p95_ms": 0.896051225066185,
+      "host_synchronized_mean_ms": 0.9097792766988277,
+      "host_synchronized_p95_ms": 0.9144624695181847,
+      "group": "A_residual",
+      "checkpoint_name": "best",
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "eager_to_torchscript_max_abs": 2.0191073417663574e-06,
+      "channels_last_source_export_max_abs": 2.9325485229492188e-05,
+      "source_checkpoint_sha256": "312143130a9ac40dc0510625fbab4520df723c19c98bf085ab7d2d1d7884e1a3",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/A_residual/best/rgb_student_nchw.pth",
+      "state_sha256": "f59fa054596c199e52cb71a79d13d915438a9f4e2c18d5d00de7aed3129bebef",
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/A_residual/best/rgb_student_nchw.ts",
+      "torchscript_sha256": "3f27990bc3c5ddb8dc1c6ef7b140a839d20db30a2dfdd650cbfdac0a0fdfcd20",
+      "contains_teacher": false,
+      "contains_H_estimator": false,
+      "contains_training_projection": false,
+      "parameter_memory_format": "contiguous NCHW"
+    },
+    "A_residual/last": {
+      "warmup_calls": 50,
+      "timed_calls": 200,
+      "synchronize_after_each_forward": true,
+      "inference_mode": true,
+      "input_device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "input_memory_format": "contiguous NCHW",
+      "cpu_to_gpu_transfer_included": false,
+      "gpu_event_mean_ms": 0.8766091218590737,
+      "gpu_event_median_ms": 0.8580960035324097,
+      "gpu_event_p95_ms": 0.8756223917007446,
+      "host_synchronized_mean_ms": 0.8947714418172836,
+      "host_synchronized_p95_ms": 0.8937222883105277,
+      "group": "A_residual",
+      "checkpoint_name": "last",
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_210.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "eager_to_torchscript_max_abs": 2.0191073417663574e-06,
+      "channels_last_source_export_max_abs": 2.9325485229492188e-05,
+      "source_checkpoint_sha256": "36e469aa91922c14f6c7371eb3a3e64dfee5997ab3bc3e93fe696cdbacf5db97",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/A_residual/last/rgb_student_nchw.pth",
+      "state_sha256": "cb6b8c4ba3a1333d37e10cdbd687647716048a2355281e3b9f667039d3bfc70c",
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/A_residual/last/rgb_student_nchw.ts",
+      "torchscript_sha256": "6249ca6131c98b9c38710db90ffb67a26d3d8a2f325470c1f857fe2ac2827b0b",
+      "contains_teacher": false,
+      "contains_H_estimator": false,
+      "contains_training_projection": false,
+      "parameter_memory_format": "contiguous NCHW"
+    },
+    "D_priv_unweighted/best": {
+      "warmup_calls": 50,
+      "timed_calls": 200,
+      "synchronize_after_each_forward": true,
+      "inference_mode": true,
+      "input_device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "input_memory_format": "contiguous NCHW",
+      "cpu_to_gpu_transfer_included": false,
+      "gpu_event_mean_ms": 0.8571004834771156,
+      "gpu_event_median_ms": 0.8560640215873718,
+      "gpu_event_p95_ms": 0.8663551807403564,
+      "host_synchronized_mean_ms": 0.8743312954902649,
+      "host_synchronized_p95_ms": 0.8837863802909851,
+      "group": "D_priv_unweighted",
+      "checkpoint_name": "best",
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_354.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "eager_to_torchscript_max_abs": 2.7567148208618164e-06,
+      "channels_last_source_export_max_abs": 6.444379687309265e-05,
+      "source_checkpoint_sha256": "1c286ad4b426ef7a1f21a01d090f3e8ff1fc01df5bed2f4af73ae1655180827b",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_unweighted/best/rgb_student_nchw.pth",
+      "state_sha256": "995d70b7749cda22683f8f0f4a43b394d2f68892a6d78816ab70f4b74c68da57",
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_unweighted/best/rgb_student_nchw.ts",
+      "torchscript_sha256": "478f3b2638cf6aab943d90ecf60acacdbfb0751dd4a102940d223470c51c5061",
+      "contains_teacher": false,
+      "contains_H_estimator": false,
+      "contains_training_projection": false,
+      "parameter_memory_format": "contiguous NCHW"
+    },
+    "D_priv_unweighted/last": {
+      "warmup_calls": 50,
+      "timed_calls": 200,
+      "synchronize_after_each_forward": true,
+      "inference_mode": true,
+      "input_device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "input_memory_format": "contiguous NCHW",
+      "cpu_to_gpu_transfer_included": false,
+      "gpu_event_mean_ms": 0.8615732842683792,
+      "gpu_event_median_ms": 0.8601439893245697,
+      "gpu_event_p95_ms": 0.8744959831237793,
+      "host_synchronized_mean_ms": 0.8791749738156796,
+      "host_synchronized_p95_ms": 0.8927460759878159,
+      "group": "D_priv_unweighted",
+      "checkpoint_name": "last",
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_498.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "eager_to_torchscript_max_abs": 2.7567148208618164e-06,
+      "channels_last_source_export_max_abs": 6.444379687309265e-05,
+      "source_checkpoint_sha256": "8c80749f44e39c6df928995103ce4d8a5f9140c48ab9b18838300d7304625d49",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_unweighted/last/rgb_student_nchw.pth",
+      "state_sha256": "ccb9ae27ae330c8e6231ce1387db7f239b9a980228dee72eb78196f006ae92dc",
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_unweighted/last/rgb_student_nchw.ts",
+      "torchscript_sha256": "d897bf7a1a65b229084c1d84247b089ed667e2b54817f56628d45991ddbc2d3d",
+      "contains_teacher": false,
+      "contains_H_estimator": false,
+      "contains_training_projection": false,
+      "parameter_memory_format": "contiguous NCHW"
+    },
+    "D_priv_bottleneck_out/best": {
+      "warmup_calls": 50,
+      "timed_calls": 200,
+      "synchronize_after_each_forward": true,
+      "inference_mode": true,
+      "input_device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "input_memory_format": "contiguous NCHW",
+      "cpu_to_gpu_transfer_included": false,
+      "gpu_event_mean_ms": 0.8597316810488701,
+      "gpu_event_median_ms": 0.8581119775772095,
+      "gpu_event_p95_ms": 0.8683519959449768,
+      "host_synchronized_mean_ms": 0.8770998753607273,
+      "host_synchronized_p95_ms": 0.8851191028952599,
+      "group": "D_priv_bottleneck_out",
+      "checkpoint_name": "best",
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_642.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "eager_to_torchscript_max_abs": 6.096437573432922e-06,
+      "channels_last_source_export_max_abs": 4.038773477077484e-05,
+      "source_checkpoint_sha256": "a482fbb0eca210d90aa49d5d396f1b2093126c5ea0be8e077b54a6406a4db1b4",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_bottleneck_out/best/rgb_student_nchw.pth",
+      "state_sha256": "7a08f86ede32005eaf842c7942c3eac9d378a19091dd32760327ac8e8f503d66",
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_bottleneck_out/best/rgb_student_nchw.ts",
+      "torchscript_sha256": "38e2f48724268a04dad7438c377e5ba8c8cfa21ef940e7999bc470074ed1550f",
+      "contains_teacher": false,
+      "contains_H_estimator": false,
+      "contains_training_projection": false,
+      "parameter_memory_format": "contiguous NCHW"
+    },
+    "D_priv_bottleneck_out/last": {
+      "warmup_calls": 50,
+      "timed_calls": 200,
+      "synchronize_after_each_forward": true,
+      "inference_mode": true,
+      "input_device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "input_memory_format": "contiguous NCHW",
+      "cpu_to_gpu_transfer_included": false,
+      "gpu_event_mean_ms": 0.8605555215477944,
+      "gpu_event_median_ms": 0.8591359853744507,
+      "gpu_event_p95_ms": 0.869376003742218,
+      "host_synchronized_mean_ms": 0.8781991899013519,
+      "host_synchronized_p95_ms": 0.8862951770424843,
+      "group": "D_priv_bottleneck_out",
+      "checkpoint_name": "last",
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_786.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "eager_to_torchscript_max_abs": 6.096437573432922e-06,
+      "channels_last_source_export_max_abs": 4.038773477077484e-05,
+      "source_checkpoint_sha256": "3a0047059a3e7aa52671b3aa4ff007c78700d6513e05916029a0144775c202b8",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_bottleneck_out/last/rgb_student_nchw.pth",
+      "state_sha256": "a4e3a5fd2d3f560cf2caa43ca72eebb41cd9e964be91ff27069cb835de02f678",
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_bottleneck_out/last/rgb_student_nchw.ts",
+      "torchscript_sha256": "a7f96923d927f0c94ac1a1319062f67c1172bf40411f15613fd61d06a86f9c98",
+      "contains_teacher": false,
+      "contains_H_estimator": false,
+      "contains_training_projection": false,
+      "parameter_memory_format": "contiguous NCHW"
+    },
+    "D_priv_attempt_03/best": {
+      "warmup_calls": 50,
+      "timed_calls": 200,
+      "synchronize_after_each_forward": true,
+      "inference_mode": true,
+      "input_device": "cuda",
+      "input_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "input_memory_format": "contiguous NCHW",
+      "cpu_to_gpu_transfer_included": false,
+      "gpu_event_mean_ms": 0.8583096027374267,
+      "gpu_event_median_ms": 0.857088029384613,
+      "gpu_event_p95_ms": 0.8653311729431152,
+      "host_synchronized_mean_ms": 0.8758781477808952,
+      "host_synchronized_p95_ms": 0.8846042677760124,
+      "group": "D_priv_attempt_03",
+      "checkpoint_name": "best",
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_930.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "eager_to_torchscript_max_abs": 2.6561319828033447e-06,
+      "channels_last_source_export_max_abs": 5.8059580624103546e-05,
+      "source_checkpoint_sha256": "ad368943848432b9e32fa066459902996072cefe57b5edc4e4316d532d41a975",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_attempt_03/best/rgb_student_nchw.pth",
+      "state_sha256": "4b0e33fa5268696adb1676a53a19975da48031efe38cec3150dbdd0d4dd83700",
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_exports/D_priv_attempt_03/best/rgb_student_nchw.ts",
+      "torchscript_sha256": "cbd73e7278f825065a69ac901d5f9a7f163827f088aa32763055cdbe455bd2e3",
+      "contains_teacher": false,
+      "contains_H_estimator": false,
+      "contains_training_projection": false,
+      "parameter_memory_format": "contiguous NCHW"
+    }
+  },
+  "historical_test_data_read": false,
+  "historical_test_policy": "Previously exposed 989 pairs remain sealed and unread",
+  "latency_measurement": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "protocol": "NCHW-contiguous weights and input, 50 warmups, 200 CUDA-event forward intervals, synchronize after every forward, inference_mode",
+    "cpu_to_gpu_transfer_included": false,
+    "historical_test_data_read": false
+  },
+  "previous_channels_last_benchmarks": {
+    "A_residual/best": {
+      "channels_last": {
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/exports/best/rgb_student.ts",
+        "input_signature": "forward(__torch__.src.models.dehazing.compact.CompactDehazer self, Tensor rgb) -> Tensor",
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_device": "cuda",
+        "input_memory_format": "channels_last",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.56985803604126,
+        "gpu_event_median_ms": 34.565120697021484,
+        "gpu_event_p95_ms": 34.61744785308838,
+        "host_synchronized_mean_ms": 34.601132683455944,
+        "host_synchronized_median_ms": 34.59233231842518,
+        "host_synchronized_p95_ms": 34.65700913220644,
+        "parameter_count": 934275,
+        "torchscript_sha256": "4d08e62dc3ad7b696cd8edc1b4cf937bd463f2018dd7681d5a6ad9b580b641fb"
+      },
+      "nchw": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_memory_format": "contiguous NCHW",
+        "input_device": "cuda",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.570253162384034,
+        "gpu_event_p95_ms": 34.61028003692627,
+        "host_synchronized_mean_ms": 34.60266975685954,
+        "parameter_count": 934275,
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/exports/best/rgb_student.ts",
+        "torchscript_sha256": "4d08e62dc3ad7b696cd8edc1b4cf937bd463f2018dd7681d5a6ad9b580b641fb"
+      },
+      "torchscript_parity_max_abs": 1.1920928955078125e-07
+    },
+    "A_residual/last": {
+      "channels_last": {
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/exports/last/rgb_student.ts",
+        "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_210.CompactDehazer self, Tensor rgb) -> Tensor",
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_device": "cuda",
+        "input_memory_format": "channels_last",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.582986965179444,
+        "gpu_event_median_ms": 34.574337005615234,
+        "gpu_event_p95_ms": 34.625896263122556,
+        "host_synchronized_mean_ms": 34.614946488291025,
+        "host_synchronized_median_ms": 34.60812568664551,
+        "host_synchronized_p95_ms": 34.660160169005394,
+        "parameter_count": 934275,
+        "torchscript_sha256": "4cebb133e45e3330789380a17b27d4aa2ac59ee42d20ce0a0fe67c7a53e2146c"
+      },
+      "nchw": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_memory_format": "contiguous NCHW",
+        "input_device": "cuda",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.57655031204224,
+        "gpu_event_p95_ms": 34.625588989257814,
+        "host_synchronized_mean_ms": 34.60783984512091,
+        "parameter_count": 934275,
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/exports/last/rgb_student.ts",
+        "torchscript_sha256": "4cebb133e45e3330789380a17b27d4aa2ac59ee42d20ce0a0fe67c7a53e2146c"
+      },
+      "torchscript_parity_max_abs": 1.1920928955078125e-07
+    },
+    "D_priv_unweighted/best": {
+      "channels_last": {
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_unweighted/exports/best/rgb_student.ts",
+        "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_354.CompactDehazer self, Tensor rgb) -> Tensor",
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_device": "cuda",
+        "input_memory_format": "channels_last",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.57204261779785,
+        "gpu_event_median_ms": 34.56819152832031,
+        "gpu_event_p95_ms": 34.61017608642578,
+        "host_synchronized_mean_ms": 34.601017851382494,
+        "host_synchronized_median_ms": 34.59656238555908,
+        "host_synchronized_p95_ms": 34.646169655025005,
+        "parameter_count": 934275,
+        "torchscript_sha256": "07584cbc82d6de893cc578a93c9efe5fe7bbdd94c850514c6efe7603b41f4fba"
+      },
+      "nchw": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_memory_format": "contiguous NCHW",
+        "input_device": "cuda",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.56638156890869,
+        "gpu_event_p95_ms": 34.59798812866211,
+        "host_synchronized_mean_ms": 34.59564760327339,
+        "parameter_count": 934275,
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_unweighted/exports/best/rgb_student.ts",
+        "torchscript_sha256": "07584cbc82d6de893cc578a93c9efe5fe7bbdd94c850514c6efe7603b41f4fba"
+      },
+      "torchscript_parity_max_abs": 1.7881393432617188e-07
+    },
+    "D_priv_unweighted/last": {
+      "channels_last": {
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_unweighted/exports/last/rgb_student.ts",
+        "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_498.CompactDehazer self, Tensor rgb) -> Tensor",
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_device": "cuda",
+        "input_memory_format": "channels_last",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.58796310424805,
+        "gpu_event_median_ms": 34.57024002075195,
+        "gpu_event_p95_ms": 34.623548698425296,
+        "host_synchronized_mean_ms": 34.62086886167526,
+        "host_synchronized_median_ms": 34.601589664816856,
+        "host_synchronized_p95_ms": 34.66782532632351,
+        "parameter_count": 934275,
+        "torchscript_sha256": "2ddee62a723af36492b1f1165148b2b237106cfa0c1c758e3b8b3bb966965503"
+      },
+      "nchw": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_memory_format": "contiguous NCHW",
+        "input_device": "cuda",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.57543395996094,
+        "gpu_event_p95_ms": 34.60613040924072,
+        "host_synchronized_mean_ms": 34.60585689172149,
+        "parameter_count": 934275,
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_unweighted/exports/last/rgb_student.ts",
+        "torchscript_sha256": "2ddee62a723af36492b1f1165148b2b237106cfa0c1c758e3b8b3bb966965503"
+      },
+      "torchscript_parity_max_abs": 1.7881393432617188e-07
+    },
+    "D_priv_bottleneck_out/best": {
+      "channels_last": {
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_bottleneck_out/exports/best/rgb_student.ts",
+        "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_642.CompactDehazer self, Tensor rgb) -> Tensor",
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_device": "cuda",
+        "input_memory_format": "channels_last",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.60943626403809,
+        "gpu_event_median_ms": 34.579471588134766,
+        "gpu_event_p95_ms": 34.70305213928223,
+        "host_synchronized_mean_ms": 34.643514808267355,
+        "host_synchronized_median_ms": 34.60836783051491,
+        "host_synchronized_p95_ms": 34.78002492338419,
+        "parameter_count": 934275,
+        "torchscript_sha256": "03ca133f701bec0f1d8862f52eee7ab159d61d59690aae3208b8a67506b8b00d"
+      },
+      "nchw": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_memory_format": "contiguous NCHW",
+        "input_device": "cuda",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.581384868621825,
+        "gpu_event_p95_ms": 34.60915679931641,
+        "host_synchronized_mean_ms": 34.61129752919078,
+        "parameter_count": 934275,
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_bottleneck_out/exports/best/rgb_student.ts",
+        "torchscript_sha256": "03ca133f701bec0f1d8862f52eee7ab159d61d59690aae3208b8a67506b8b00d"
+      },
+      "torchscript_parity_max_abs": 1.341104507446289e-07
+    },
+    "D_priv_bottleneck_out/last": {
+      "channels_last": {
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_bottleneck_out/exports/last/rgb_student.ts",
+        "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_786.CompactDehazer self, Tensor rgb) -> Tensor",
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_device": "cuda",
+        "input_memory_format": "channels_last",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.5813684463501,
+        "gpu_event_median_ms": 34.57331085205078,
+        "gpu_event_p95_ms": 34.618706130981444,
+        "host_synchronized_mean_ms": 34.61141040548682,
+        "host_synchronized_median_ms": 34.60053540766239,
+        "host_synchronized_p95_ms": 34.65580493211746,
+        "parameter_count": 934275,
+        "torchscript_sha256": "99032bc88c575c882b3a4d2fdb0dc7c5edf47eabfab6ebe8ee9ff15d4bd2149d"
+      },
+      "nchw": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_memory_format": "contiguous NCHW",
+        "input_device": "cuda",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.56816888809204,
+        "gpu_event_p95_ms": 34.60095977783203,
+        "host_synchronized_mean_ms": 34.596371445804834,
+        "parameter_count": 934275,
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_bottleneck_out/exports/last/rgb_student.ts",
+        "torchscript_sha256": "99032bc88c575c882b3a4d2fdb0dc7c5edf47eabfab6ebe8ee9ff15d4bd2149d"
+      },
+      "torchscript_parity_max_abs": 1.7881393432617188e-07
+    },
+    "D_priv_attempt_03/best": {
+      "channels_last": {
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/exports/best/rgb_student.ts",
+        "input_signature": "forward(__torch__.src.models.dehazing.compact.CompactDehazer self, Tensor rgb) -> Tensor",
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_device": "cuda",
+        "input_memory_format": "channels_last",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.582492122650144,
+        "gpu_event_median_ms": 34.57535934448242,
+        "gpu_event_p95_ms": 34.61360530853271,
+        "host_synchronized_mean_ms": 34.612328447401524,
+        "host_synchronized_median_ms": 34.6026998013258,
+        "host_synchronized_p95_ms": 34.64550506323576,
+        "parameter_count": 934275,
+        "torchscript_sha256": "813c1daf1267b680328f9d223142fd371f41ce47325ffabdcb3ed665f9589c97"
+      },
+      "nchw": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "input_memory_format": "contiguous NCHW",
+        "input_device": "cuda",
+        "warmup_calls": 50,
+        "timed_calls": 200,
+        "inference_mode": true,
+        "synchronize_after_each_forward": true,
+        "cpu_to_gpu_transfer_included": false,
+        "gpu_event_mean_ms": 34.57640714645386,
+        "gpu_event_p95_ms": 34.61432418823242,
+        "host_synchronized_mean_ms": 34.60209645330906,
+        "parameter_count": 934275,
+        "torchscript_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/exports/best/rgb_student.ts",
+        "torchscript_sha256": "813c1daf1267b680328f9d223142fd371f41ce47325ffabdcb3ed665f9589c97"
+      },
+      "torchscript_parity_max_abs": 1.7881393432617188e-07
+    }
+  }
+}

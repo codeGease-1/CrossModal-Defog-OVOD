@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "groups": [
+    "A_direct",
+    "D_direct",
+    "T_priv",
+    "D_priv"
+  ],
+  "steps_per_group": 8000,
+  "historical_test_data_read": false,
+  "protocol_sha256": "eb30e9d44f29f483108bc668abc4fcf86c96dbe86b37be9fb0ff53a92244e87c",
+  "report_json": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/comparison_report.json",
+  "report_markdown": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/comparison_report.md",
+  "D_priv_exports": {
+    "best": {
+      "checkpoint_step": 8000,
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/exports/best/rgb_student.ts",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/exports/best/rgb_student.pth",
+      "torchscript_sha256": "813c1daf1267b680328f9d223142fd371f41ce47325ffabdcb3ed665f9589c97",
+      "state_sha256": "5d992ad5febda4df8bb55bc82d3392c12d54d1c227f431e2e64eac18e49b0137",
+      "torchscript_parity_max_abs": 1.7881393432617188e-07,
+      "latency_ms_batch1_256": 34.551455564796925,
+      "latency_repeats": 100,
+      "historical_test_data_read": false
+    },
+    "last": {
+      "checkpoint_step": 8000,
+      "input_signature": "forward(__torch__.src.models.dehazing.compact.___torch_mangle_210.CompactDehazer self, Tensor rgb) -> Tensor",
+      "parameter_count": 934275,
+      "torchscript_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/exports/last/rgb_student.ts",
+      "state_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/groups/D_priv/exports/last/rgb_student.pth",
+      "torchscript_sha256": "d15695649fec6c854c7af08974ef73073cc6d7b05705f1fad1b418a98e35db1c",
+      "state_sha256": "a6f29ed4482f7435ea4a576710483d5d2f641a44f29aa1b3e8aabaf507605459",
+      "torchscript_parity_max_abs": 1.7881393432617188e-07,
+      "latency_ms_batch1_256": 34.542167857289314,
+      "latency_repeats": 100,
+      "historical_test_data_read": false
+    }
+  },
+  "durable_cache_mirror": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/durable_cache_mirror.json"
+}

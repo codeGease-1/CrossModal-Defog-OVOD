@@ -1,0 +1,439 @@
+{
+  "format": "haze_distill_archive_manifest_v1",
+  "generated_for_commit_base": "d3b057966e5d59a0e6947a3b489c1e1f82c11d5b",
+  "branch": "codex/haze-distill",
+  "persistent_volume": "/root/gpufree-share",
+  "archived_files": [
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/initial_abcd/comparison_report.md",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/comparison_report.md",
+      "size_bytes": 3346,
+      "sha256": "bb1b045c3dbcb1ea9ae67a8f082e0a329c48485bc6679ebd842446b05b03294c"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/initial_abcd/comparison_report.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/comparison_report.json",
+      "size_bytes": 2628293,
+      "sha256": "42131953d5522cc08cba1929cbe1c887f14062a0542f1e47d4c42e439413275d"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/initial_abcd/protocol.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/protocol.json",
+      "size_bytes": 5010,
+      "sha256": "4b79e54bd5c6d020bbbd74a4487bc3f11072ef68aedfdcd3b85f8f678fdd5fab"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/initial_abcd/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/COMPLETE.json",
+      "size_bytes": 238,
+      "sha256": "438b3b683fbdcf5cd883ace297c4f32e28f277befeda7e5ff07329ff3327596a"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/initial_abcd/final_verification.md",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/final_verification.md",
+      "size_bytes": 2280,
+      "sha256": "333a73de1a16f87a8e2efebe83e5cff9b3584167fa19ac60c081336785608513"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/initial_abcd/results.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/results.json",
+      "size_bytes": 50242,
+      "sha256": "a8d78785e97f7af66cfbc4cd1b9a081f1ac7de22cd8c3c36c1f2890f00db9544"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/initial_abcd/run.log",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/run.log",
+      "size_bytes": 110730,
+      "sha256": "ba97b5c0716a9f70aeb3728b0e7a42d1ed946dc167b02d9c72b36dceb8c23b0c"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/comparison_report.md",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/comparison_report.md",
+      "size_bytes": 3216,
+      "sha256": "4a57f34373ccfff5ec3331dda4fe0635924a377b52340fe350ead4625340a13e"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/comparison_report.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/comparison_report.json",
+      "size_bytes": 234079,
+      "sha256": "2885b12a04c0f714ac185f4ab6f6d3452ef467ed7185fc90fb21a0af2bb1b0a8"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/protocol.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/protocol.json",
+      "size_bytes": 2723,
+      "sha256": "1f26bc51a4d89d93b5c30d1ed79047301a956dd568be94884a123662ce3db92d"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/COMPLETE.json",
+      "size_bytes": 344,
+      "sha256": "334a9af8d2dd6795b9194f23d18b6360590554add50bbec7e184f7adf01c5dd3"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/failures.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/failures.json",
+      "size_bytes": 1172,
+      "sha256": "eba41cd2934f540e9464f15ac366b88ae24d5c5d5a05ba86f891d7966ca28ff2"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/lambda_calibration.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/lambda_calibration.json",
+      "size_bytes": 890,
+      "sha256": "f634a23495ecb9097982cd64e9faec167a4b624df50ba872808c4f6956b550f6"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/legacy_b_diagnostic.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/legacy_b_diagnostic.json",
+      "size_bytes": 1622,
+      "sha256": "1e9ae92dec4b401e5a8d727ab2b6dc0045241eee1e5910943c114cbed9ee0087"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/feature_fix/results.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/results.json",
+      "size_bytes": 38724,
+      "sha256": "635ab7de03d8a539d0b1138a84256bf4f1d4c7bc4bd9ae42d49814d5363d92c9"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/comparison_report.md",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/comparison_report.md",
+      "size_bytes": 5457,
+      "sha256": "01bec46c17c21d0dad321d0a518481bd1317667ccf1c6789cc8ee8f8f4fba6a6"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/comparison_report.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/comparison_report.json",
+      "size_bytes": 2953899,
+      "sha256": "fb466b635ba0fa6bd8a8acddc08702e4bc78d90535125ee5ac65223dc0443ac9"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/protocol.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/protocol.json",
+      "size_bytes": 3009,
+      "sha256": "eb30e9d44f29f483108bc668abc4fcf86c96dbe86b37be9fb0ff53a92244e87c"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/COMPLETE.json",
+      "size_bytes": 2394,
+      "sha256": "4815f6cd50f0d09dcb6c241e8a2e48986d6717cdc3d818e50ba4c8b1b5e697ca"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/cache_integrity.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/cache_integrity.json",
+      "size_bytes": 616,
+      "sha256": "6ca22d801e19734014734da8b1409b7dbba22cfa624a313f641f0f8c6779beb7"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/development_curve.csv",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/development_curve.csv",
+      "size_bytes": 3737,
+      "sha256": "91c2192f77f1fecc3651fcf56632126029332625de2b6cd217585d67aba451bf"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/development_psnr_curves.svg",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/development_psnr_curves.svg",
+      "size_bytes": 8256,
+      "sha256": "55f3a9c2bf21a935dfbefa93f9751027795526ca8b9636bc33dd14f6a3d34b18"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/training_curve.csv",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/training_curve.csv",
+      "size_bytes": 6715368,
+      "sha256": "54294f3c40a09a9495fbec93ecea224df4ee59b981509924c97a7b19e699515d"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/training_curve_plot.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/training_curve_plot.json",
+      "size_bytes": 147,
+      "sha256": "da037a8afc2c51a9fb14fcb668dc04a806e5ebacd6e9838e77d75610866dacf3"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/source_sha256.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/source_sha256.json",
+      "size_bytes": 1122,
+      "sha256": "c19e92fe999d08499abd2ce54bf340cc8ba77a259218fab6032a60f638cf6df6"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/topology_attempt03/run.log",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/run.log",
+      "size_bytes": 3829,
+      "sha256": "02fd2f5cc64179d7dc7eac060d53ac87da8fc797748fa54c954aff6423f55955"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/comparison_report.md",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/comparison_report.md",
+      "size_bytes": 4839,
+      "sha256": "bc17bc1d006c9d11265761b761c1e4b0d433561f6d6522c8ec35801617482cc3"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/comparison_report.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/comparison_report.json",
+      "size_bytes": 40883,
+      "sha256": "6759406ba54efa9ce63d837b566586d691c12e5697e6386c718a6559bb4d971d"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/protocol.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/protocol.json",
+      "size_bytes": 4265,
+      "sha256": "1edd74b283a9d3e0d4e1e2e5910653b80816cd5166217b82fa4593a03364706b"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/COMPLETE.json",
+      "size_bytes": 612,
+      "sha256": "74316c2fd1e086a8e068400b741357709c876e29dc105eb0fce2cd01dfdb36cb"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/failures.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/failures.json",
+      "size_bytes": 309,
+      "sha256": "e668645b6fdf6f255843ef1d579e67d5825fc0bb3023a95322d8af0f74bc3eea"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/cache_integrity.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/cache_integrity.json",
+      "size_bytes": 1038,
+      "sha256": "4c3d1f58fb7e728fb3131af0d44c320e70b26a87670828f8eed70ace4efc93c8"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/latency_audit.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/latency_audit.json",
+      "size_bytes": 8155,
+      "sha256": "fe5da825e554a13e99adeffcb9d34ab7e76df2fba258ad84d8016bed55a40b9e"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/latency_deployment_audit.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/latency_deployment_audit.json",
+      "size_bytes": 27020,
+      "sha256": "8e4ac6847b1a66c663ac4d01e9b14c08e955d693fa147afb64ceff5280019bc0"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/latency_layout_audit.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/latency_layout_audit.json",
+      "size_bytes": 14717,
+      "sha256": "c53dd34142039967b00cf77872e6e4bd11e8260c07e851eae99d3d31487e82bf"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/deployment_latency_nchw.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_latency_nchw.json",
+      "size_bytes": 11730,
+      "sha256": "c50bb9cb4a684f72722d4b71f88bfac25a0987af99e084e01d810ff797f0ba15"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/privileged_ablation/run.log",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/run.log",
+      "size_bytes": 3434,
+      "sha256": "6035c36f95ebc1c90bee34bb57463adb78723130c8da8c1f5c1682b2d63c86fd"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/comparison_report.md",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/comparison_report.md",
+      "size_bytes": 3077,
+      "sha256": "39214f5f26d0bff44dd5660082b4e157f9a4c8ba4397b70ddb807831b61307e2"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/comparison_report.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/comparison_report.json",
+      "size_bytes": 37406,
+      "sha256": "d84c6063015f8de5d8f8e21ad84906ab8ef3ceb112f93b58e2ec84e16d16bc16"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/protocol.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/protocol.json",
+      "size_bytes": 5918,
+      "sha256": "fdb06ea57438b39fc34d6c12f4bf254807f3608fdebf3011398c15b63567ef92"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/COMPLETE.json",
+      "size_bytes": 813,
+      "sha256": "b2db09bf8f598ec2db4d1b4925dc8070fd978e4a00b5b62a8f1bbbb3ff779cf3"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/failures.jsonl",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/failures.jsonl",
+      "size_bytes": 5712,
+      "sha256": "624228ddd081192a51611d657236590433dc880c5b7447b04e7f300102f8ff7c"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/export_postprocess.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/export_postprocess.json",
+      "size_bytes": 2588,
+      "sha256": "28b71ce9eb8108ccec7ae08a9b59d2c9a9e7c57302d627d6f09a6f5f5ca24418"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/run.log",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/run.log",
+      "size_bytes": 23993,
+      "sha256": "171e9e42cffa700220a3a173431115b95096c22357765705b767c23608d1e203"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/groups/D_priv_strong/exports/export_summary.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/export_summary.json",
+      "size_bytes": 1881,
+      "sha256": "062b6c8a3eae8c0fc8d2d4e859de708bf94baaceb74da25761ef433ef9a1aaf5"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/groups/T_rgb_strong/evaluation_history.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/T_rgb_strong/evaluation_history.json",
+      "size_bytes": 32741,
+      "sha256": "1fc0336de88f3e05998a46d5d41a03377a7fd97e765bef23d1d45a958a943bb9"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/groups/T_priv_strong/evaluation_history.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/T_priv_strong/evaluation_history.json",
+      "size_bytes": 32729,
+      "sha256": "36ee460956e96bcbc4900edd6de1879d670c3097c2dec56c023db74d1e2cb746"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/groups/D_priv_strong/evaluation_history.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/evaluation_history.json",
+      "size_bytes": 32773,
+      "sha256": "0a3a2ffafac59f5d3c053f162fd2377118bc791d516a2981d27712e38958fdeb"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/groups/T_rgb_strong/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/T_rgb_strong/COMPLETE.json",
+      "size_bytes": 531,
+      "sha256": "7afa009860475ea87b7dfadb450f6832d53ec5923abed6119cdcd23d90b8f813"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/groups/T_priv_strong/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/T_priv_strong/COMPLETE.json",
+      "size_bytes": 533,
+      "sha256": "ea458915f6fc65a158ae3e53d1bc88a2fe9eb1a9b95fd8070251326685260300"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/strong_teacher/groups/D_priv_strong/COMPLETE.json",
+      "source_path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/COMPLETE.json",
+      "size_bytes": 545,
+      "sha256": "ff79354c6ae15dd37fcb2ecb814ee5b6cc51966c2740246149ea4913aa7970b6"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/README.md",
+      "source_path": "created in this archival pass",
+      "size_bytes": 1573,
+      "sha256": "1822273b80ec67444c0e36b848047882116ba8d2a22ddc4bbe5521143113ae39"
+    },
+    {
+      "archive_path": "experiments/haze-distill-20261130/followups/seed42_research_summary.md",
+      "source_path": "created in this archival pass",
+      "size_bytes": 5257,
+      "sha256": "0918f6140c57f11b6b2081213338f3caf27baa9fcb474c2fb4dd3cd149cdf33c"
+    },
+    {
+      "archive_path": "scripts/haze_distill/README.md",
+      "source_path": "created in this archival pass",
+      "size_bytes": 1106,
+      "sha256": "5928ea0c7f246f3dfb1b600465e9bb0311a0ec03ef30604b99c5f930b68fb82b"
+    }
+  ],
+  "omitted_optional_sources": [],
+  "volume_only_key_artifacts": [
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-20261130/shared_h_estimator/attempt_02/portable.pth",
+      "size_bytes": 908255,
+      "sha256": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce25bd800",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-20261130/clean_teacher/frozen.pth",
+      "size_bytes": 3759733,
+      "sha256": "3441b670738e862348f7c5657fc2cd5b67f3cbb373936fdeabe4b9e61b34495b",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/training_trace.json",
+      "size_bytes": 20987024,
+      "sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/training_trace.json",
+      "size_bytes": 20987024,
+      "sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/training_trace.json",
+      "size_bytes": 20987024,
+      "sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/training_trace.json",
+      "size_bytes": 20987024,
+      "sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/training_trace.json",
+      "size_bytes": 20987024,
+      "sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/best.pth",
+      "size_bytes": 3757809,
+      "sha256": "312143130a9ac40dc0510625fbab4520df723c19c98bf085ab7d2d1d7884e1a3",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/D_priv_bottleneck_out/best.pth",
+      "size_bytes": 3833577,
+      "sha256": "a482fbb0eca210d90aa49d5d396f1b2093126c5ea0be8e077b54a6406a4db1b4",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/T_rgb_strong/best.pth",
+      "size_bytes": 14946033,
+      "sha256": "10ab6f0b667bc023766943f3d241975c234ecbc188b58ce5bb5e12da30efef7d",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/T_priv_strong/best.pth",
+      "size_bytes": 14970921,
+      "sha256": "d8e5c89bfd39891c22f5a4ff30846dbd5b84de39f5cebdfe0114a2556f7da66b",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/best.pth",
+      "size_bytes": 3981289,
+      "sha256": "7cb2adff13945393ee0628a13d28b27a099ffa87261dc053ac5a3849a27f3409",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/last.pth",
+      "size_bytes": 3981289,
+      "sha256": "7960c2e8fbbd2310310bc4191ca27d073085e00747a2aed97d137d8bf3ce4c84",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/latest.pth",
+      "size_bytes": 11981331,
+      "sha256": "30634bc804a8ce33558273d159d023a12e21dddbcc46f35e3beaf659b425ad57",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/best/rgb_student.ts",
+      "size_bytes": 3861028,
+      "sha256": "716e609df395a780c9a5987eea6876cf81df3f0fd260cea08803fa249d418033",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42/groups/D_priv_strong/exports/last/rgb_student.ts",
+      "size_bytes": 3863302,
+      "sha256": "94b5a2d5cd646c163cee84b578ab298226e19e2ee56115dba07db4231ab0b832",
+      "stored_in_git": false
+    },
+    {
+      "path": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/cache_integrity.json",
+      "size_bytes": 616,
+      "sha256": "6ca22d801e19734014734da8b1409b7dbba22cfa624a313f641f0f8c6779beb7",
+      "stored_in_git": false
+    }
+  ],
+  "large_training_traces_and_model_weights_remain_on_volume": true,
+  "historical_test_pairs_read": false
+}

@@ -1,0 +1,80 @@
+{
+  "format": "privileged_residual_ablation_seed42_v1",
+  "base_commit": "d3b057966e5d59a0e6947a3b489c1e1f82c11d5b",
+  "branch": "codex/haze-distill",
+  "persistent_mount": "JuiceFS:/root/gpufree-share",
+  "output_root": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42",
+  "config_sha256": "6921a7d0fe34d43c6b9aede1542e6e1a89512935ec56f4ac169515eb9b925454",
+  "source_sha256": {
+    "scripts/haze_distill/run_priv_ablation_seed42.py": "06947bf25d2cff4e9c0ec549915d3da161702ee17cd922e0602f11b3ef6c5c14",
+    "scripts/haze_distill/config_priv_ablation_seed42.json": "6921a7d0fe34d43c6b9aede1542e6e1a89512935ec56f4ac169515eb9b925454",
+    "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+    "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+    "scripts/haze_distill/data.py": "62cd6dbceb597238bc505b48b10245f7b19afc009e47f7646c40951389399323",
+    "scripts/haze_distill/run_abcd_seed42.py": "3e2ce577f98304178bc79ddcc3df9689a3632e06a5368a4ce955a2eedbd9397a",
+    "scripts/haze_distill/run_topology_fix_seed42.py": "59a873601165beaa32d656a541f30d85a71d79be5c45f51ed5e842bc5e603bf8",
+    "src/models/dehazing/compact.py": "0e21d86109d542871d2df63673650a00f25d2966ce46b1e4b5bddce07f7c2abb"
+  },
+  "manifest_sha256": "2e705fb4d294c0f276eca0c793b293fe2e7d50ddfd93573fbbaa75475db3b00d",
+  "cache_dir": "/root/gpufree-share/caches/haze-distill-topology-fix-seed42-attempt-03/abcd_dataset_cache",
+  "cache_file_sha256": {
+    "development_clean.npy": "faebba77bb42c953feaba692c784e67ac773d842de3d33522eff8249b5073364",
+    "development_hazy.npy": "74f209af2c6ede3e6972343ef5eb464315433fb88a6a79e4751bed22efa53c02",
+    "train_clean.npy": "21adc3b816ef71d4b55b4353f48b9f134ab3d0b7c33dbb5b60c1a3874501bda0",
+    "train_hazy.npy": "2b9d13b271cb19f9d7e523ed1b9558cf0816cce01eb9ac7dea2ed79277c92229"
+  },
+  "cache_pairs": {
+    "train": 6088,
+    "development": 983
+  },
+  "trace_sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+  "trace_stream_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+  "seed": 42,
+  "steps_per_group": 8000,
+  "batch_size": 8,
+  "crop": 256,
+  "clear_identity_fraction": 0.1,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "scheduler": "CosineAnnealingLR(T_max=8000, eta_min=1e-6)",
+  "amp": "bfloat16 autocast, as attempt_03",
+  "uniform_pixel_loss": "Charbonnier + 0.05 * edge_loss over all pixels",
+  "groups": {
+    "A_residual": "RGB residual CompactDehazer, uniform paired reconstruction only",
+    "D_priv_unweighted": {
+      "teacher": "frozen T_priv(I,H)",
+      "layers": [
+        "encoder_half",
+        "bottleneck_quarter",
+        "decoder_half"
+      ],
+      "distance": "channel-L2-normalized L1",
+      "spatial_weight": "ones (alpha=0)",
+      "lambda_feature": 2.335417294456208,
+      "clear_identity_feature_weight": 0
+    },
+    "D_priv_bottleneck_out": {
+      "teacher": "frozen T_priv(I,H)",
+      "feature_layers": [
+        "bottleneck_quarter"
+      ],
+      "feature_distance": "channel-L2-normalized L1",
+      "feature_spatial_weight": "stopgrad((1+H)/mean_xy(1+H)), alpha=1",
+      "lambda_feature": "calibrated once to 0.15 of step-1 pixel backbone gradient",
+      "output_loss": "H-normalized spatially weighted Charbonnier against detached T_priv output",
+      "lambda_out": 0.2,
+      "clear_identity_auxiliary_weights": 0
+    }
+  },
+  "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+  "unweighted_adapter_initial_sha256": "03f4bcca688fcd749061a1016b9e63e290cbece746083c508578304e1d1b6239",
+  "frozen_H_checkpoint_sha256": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce25bd800",
+  "frozen_T_priv_checkpoint_sha256": "7a3db04dd4e6bab4ca18c129d0eff22d23c1815d4398d7316ae60a41399eb547",
+  "frozen_H_used_for_training": "H(I) only, no clear target or synthetic t/A",
+  "historical_test_data_read": false,
+  "historical_test_policy": "Previously exposed 989 pairs remain sealed and unread",
+  "selection": "Best development content-group macro PSNR, with fixed step 8000 reported separately",
+  "evaluation_every_steps": 1000,
+  "development_pairs": 983
+}

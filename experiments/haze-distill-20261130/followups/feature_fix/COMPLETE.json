@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "methods": [
+    "B_fixed",
+    "C_fixed",
+    "D_fixed"
+  ],
+  "steps_per_method": 8000,
+  "historical_test_data_read": false,
+  "protocol_sha256": "1f26bc51a4d89d93b5c30d1ed79047301a956dd568be94884a123662ce3db92d",
+  "report": "/root/gpufree-share/experiments/haze-distill-stage1-fix-seed42/comparison_report.md"
+}

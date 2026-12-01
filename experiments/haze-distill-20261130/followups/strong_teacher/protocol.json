@@ -1,0 +1,102 @@
+{
+  "format": "strong_teacher_seed42_v1",
+  "created_utc": "2026-12-01T17:26:40.440574+00:00",
+  "git_head": "d3b057966e5d59a0e6947a3b489c1e1f82c11d5b",
+  "git_branch": "codex/haze-distill",
+  "working_tree_status": [
+    "M src/models/dehazing/compact.py",
+    "?? docs/haze_distill_stage1_smoke.md",
+    "?? scripts/haze_distill/",
+    "?? src/models/dehazing/clean_teacher.py",
+    "?? src/models/dehazing/haze_distill.py",
+    "?? src/models/dehazing/haze_distill_fixed.py"
+  ],
+  "persistent_mount": "JuiceFS:/root/gpufree-share",
+  "output_root": "/root/gpufree-share/experiments/haze-distill-strong-teacher-seed42",
+  "config_sha256": "721dc7937f1d34502135e38b44726c6812d71364ba840c65aee68f85d4ca276c",
+  "source_sha256": {
+    "scripts/haze_distill/run_strong_teacher_seed42.py": "da16ff380e297dd4f3333d0ab743898d867c3286fa6c9a65b740417e121a4c2b",
+    "scripts/haze_distill/config_strong_teacher_seed42.json": "721dc7937f1d34502135e38b44726c6812d71364ba840c65aee68f85d4ca276c",
+    "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+    "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+    "scripts/haze_distill/data.py": "62cd6dbceb597238bc505b48b10245f7b19afc009e47f7646c40951389399323",
+    "scripts/haze_distill/run_abcd_seed42.py": "3e2ce577f98304178bc79ddcc3df9689a3632e06a5368a4ce955a2eedbd9397a",
+    "scripts/haze_distill/run_topology_fix_seed42.py": "59a873601165beaa32d656a541f30d85a71d79be5c45f51ed5e842bc5e603bf8",
+    "src/models/dehazing/compact.py": "0e21d86109d542871d2df63673650a00f25d2966ce46b1e4b5bddce07f7c2abb",
+    "src/models/haze_density/fast_candidates.py": "d18cddadfeb814b2aa101f42a9d0439310a8082435aedfc24af3383975b01fdc",
+    "src/models/haze_density/joint_correction.py": "e2f77da8dae4938e3e1f876bcc4d600222581a64ff2e21ae463e151c11003b4e"
+  },
+  "cache_dir": "/root/gpufree-share/caches/haze-distill-topology-fix-seed42-attempt-03/abcd_dataset_cache",
+  "cache_sha256": {
+    "development_clean": "faebba77bb42c953feaba692c784e67ac773d842de3d33522eff8249b5073364",
+    "development_hazy": "74f209af2c6ede3e6972343ef5eb464315433fb88a6a79e4751bed22efa53c02",
+    "train_clean": "21adc3b816ef71d4b55b4353f48b9f134ab3d0b7c33dbb5b60c1a3874501bda0",
+    "train_hazy": "2b9d13b271cb19f9d7e523ed1b9558cf0816cce01eb9ac7dea2ed79277c92229"
+  },
+  "cache_manifest_sha256": "2e705fb4d294c0f276eca0c793b293fe2e7d50ddfd93573fbbaa75475db3b00d",
+  "cache_counts": {
+    "train": 6088,
+    "development": 983
+  },
+  "training_trace_stream_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+  "training_trace_file_sha256": "9d4d93a49483613bfa16ac37c4ab932747fca0da66327d88f5b173779d1c1eba",
+  "development_H_sha256": "a9f2b6be9754f037ff16494ae78f1b63772a2d81d3636fb487064eec2c248b1d",
+  "H_checkpoint_sha256": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce25bd800",
+  "H_state_sha256": "a2bb6f70d05c2019e5d528550014f95eafc25a5db71f347574647c6c497cce15",
+  "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+  "teacher_initial_sha256": "011142d8d8a2079eade7221b53fcd908b37544872e22c18bfa07b6a1722ba4e3",
+  "projection_initial_sha256": "6598f597c7943231832d66439175f2112bc89e333a60507a8997e6ebeccfd600",
+  "existing_A_residual": {
+    "checkpoint": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/groups/A_residual/best.pth",
+    "checkpoint_sha256": "312143130a9ac40dc0510625fbab4520df723c19c98bf085ab7d2d1d7884e1a3",
+    "complete": {
+      "group": "A_residual",
+      "steps": 8000,
+      "best_step": 8000,
+      "best_macro_psnr": 26.631212263203405,
+      "last_macro_psnr": 26.631212263203405,
+      "seconds": 415.9606891311705,
+      "peak_memory_bytes": 1084213760,
+      "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+      "lambda_feature": 0.0,
+      "lambda_out": 0.0,
+      "protocol_sha256": "1edd74b283a9d3e0d4e1e2e5910653b80816cd5166217b82fa4593a03364706b",
+      "trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+      "loss_trace_sha256": "9430305253c769235049c135ac0ab8cbd1ea62743ae8013ed6d90d55db2e3fac",
+      "historical_test_data_read": false
+    }
+  },
+  "protocol": {
+    "seed": 42,
+    "steps_per_group": 8000,
+    "batch_size": 8,
+    "patch": 256,
+    "clear_identity_fraction": 0.1,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "scheduler": "CosineAnnealingLR(T_max=8000, eta_min=1e-6)",
+    "gradient_clip_norm": 1,
+    "amp": "bfloat16",
+    "pixel_loss": "full-image Charbonnier + 0.05 * edge_loss",
+    "training_order_and_augmentation": "attempt_03 fixed trace, shared by all groups",
+    "T_rgb_strong": "CompactDehazer(base=48,guided=False), RGB only",
+    "T_priv_strong": "same base-48 RGB backbone plus zero-init residual SFT gates at encoder_half and bottleneck_quarter",
+    "D_priv_strong": {
+      "student": "CompactDehazer(base=24,guided=False), RGB only",
+      "feature_layer": "bottleneck_quarter only",
+      "feature_distance": "L1 between channel-L2-normalized projected student and frozen teacher features",
+      "projection": "Conv2d(96,192,1) -> GELU -> Conv2d(192,192,1)",
+      "feature_weight": "stopgrad((1+H)/mean_xy(1+H)), alpha=1",
+      "clear_identity_auxiliary_weight": 0,
+      "output_distillation": "H-weighted Charbonnier to detached teacher output with reliability mask |T-J|_1 <= |S-J|_1",
+      "lambda_out": 0.2,
+      "lambda_feature_policy": "calibrate once on shared step-1 batch to 0.15 feature/pixel backbone gradient ratio, then freeze"
+    },
+    "selection": "development content-group macro PSNR",
+    "evaluation_every": 1000,
+    "historical_test_pairs": 989,
+    "historical_test_data_read": false
+  },
+  "protocol_sha256": "d4ff4764dd460caa9ec65fb10e8f8e4e862c09189c81a354a5e4ab06f89679b8"
+}

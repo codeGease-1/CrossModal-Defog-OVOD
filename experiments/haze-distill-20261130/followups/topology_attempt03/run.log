@@ -1,0 +1,49 @@
+nohup: ignoring input
+START A_direct
+/root/gpufree-share/worktrees/CrossModal-Defog-OVOD-haze-distill/scripts/haze_distill/run_abcd_seed42.py:432: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  x = torch.from_numpy(np.asarray(dev_hazy[start:stop])).to(device)
+EVAL A_direct step=1000 macro_psnr=21.75239 clear_mae=0.06026 elapsed=40.4s
+EVAL A_direct step=2000 macro_psnr=23.68030 clear_mae=0.03059 elapsed=96.3s
+EVAL A_direct step=3000 macro_psnr=24.23338 clear_mae=0.02832 elapsed=151.6s
+EVAL A_direct step=4000 macro_psnr=24.60568 clear_mae=0.02382 elapsed=206.7s
+EVAL A_direct step=5000 macro_psnr=25.50146 clear_mae=0.01890 elapsed=261.5s
+EVAL A_direct step=6000 macro_psnr=25.75153 clear_mae=0.02188 elapsed=315.6s
+EVAL A_direct step=7000 macro_psnr=26.18295 clear_mae=0.01996 elapsed=370.2s
+EVAL A_direct step=8000 macro_psnr=26.26922 clear_mae=0.01984 elapsed=424.5s
+COMPLETE A_direct seconds=424.5 peak_gib=1.01
+START D_direct
+EVAL D_direct step=1000 macro_psnr=21.72349 clear_mae=0.06606 elapsed=58.9s
+EVAL D_direct step=2000 macro_psnr=23.35619 clear_mae=0.03863 elapsed=132.6s
+EVAL D_direct step=3000 macro_psnr=23.92676 clear_mae=0.03226 elapsed=205.7s
+EVAL D_direct step=4000 macro_psnr=24.44625 clear_mae=0.02560 elapsed=279.3s
+EVAL D_direct step=5000 macro_psnr=25.09930 clear_mae=0.02009 elapsed=352.8s
+EVAL D_direct step=6000 macro_psnr=25.52266 clear_mae=0.02434 elapsed=425.5s
+EVAL D_direct step=7000 macro_psnr=25.84476 clear_mae=0.02147 elapsed=501.5s
+EVAL D_direct step=8000 macro_psnr=25.92474 clear_mae=0.02057 elapsed=575.2s
+COMPLETE D_direct seconds=575.2 peak_gib=1.27
+START T_priv
+EVAL T_priv step=1000 macro_psnr=22.86757 clear_mae=0.02961 elapsed=47.6s
+EVAL T_priv step=2000 macro_psnr=23.33959 clear_mae=0.03280 elapsed=120.5s
+EVAL T_priv step=3000 macro_psnr=24.70046 clear_mae=0.02372 elapsed=193.3s
+EVAL T_priv step=4000 macro_psnr=24.70840 clear_mae=0.02134 elapsed=266.5s
+EVAL T_priv step=5000 macro_psnr=26.06027 clear_mae=0.01857 elapsed=339.4s
+EVAL T_priv step=6000 macro_psnr=26.22602 clear_mae=0.01750 elapsed=412.5s
+EVAL T_priv step=7000 macro_psnr=26.70005 clear_mae=0.01601 elapsed=485.8s
+EVAL T_priv step=8000 macro_psnr=26.80335 clear_mae=0.01724 elapsed=559.9s
+COMPLETE T_priv seconds=559.9 peak_gib=1.03
+START D_priv
+EVAL D_priv step=1000 macro_psnr=22.25801 clear_mae=0.03777 elapsed=58.3s
+EVAL D_priv step=2000 macro_psnr=24.67702 clear_mae=0.02292 elapsed=131.7s
+EVAL D_priv step=3000 macro_psnr=25.37368 clear_mae=0.01890 elapsed=205.0s
+EVAL D_priv step=4000 macro_psnr=25.94762 clear_mae=0.01750 elapsed=277.9s
+EVAL D_priv step=5000 macro_psnr=26.06202 clear_mae=0.01679 elapsed=351.0s
+EVAL D_priv step=6000 macro_psnr=26.35502 clear_mae=0.01639 elapsed=424.1s
+EVAL D_priv step=7000 macro_psnr=26.50441 clear_mae=0.01528 elapsed=497.6s
+EVAL D_priv step=8000 macro_psnr=26.51265 clear_mae=0.01587 elapsed=571.3s
+COMPLETE D_priv seconds=571.3 peak_gib=1.27
+/root/gpufree-share/worktrees/CrossModal-Defog-OVOD-haze-distill/src/models/dehazing/compact.py:45: TracerWarning: Converting a tensor to a Python boolean might cause the trace to be incorrect. We can't record the data flow of Python values, so this value will be treated as a constant in the future. This means that the trace might not generalize to other inputs!
+  if rgb.ndim != 4 or rgb.shape[1] != 3:
+{
+  "status": "complete",
+  "report": "/root/gpufree-share/experiments/haze-distill-topology-fix-seed42/attempt_03/comparison_report.md"
+}

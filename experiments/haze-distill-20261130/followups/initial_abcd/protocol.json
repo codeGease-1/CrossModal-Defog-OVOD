@@ -1,0 +1,101 @@
+{
+  "format": "haze_distill_abcd_seed42_protocol_v1",
+  "base_commit": "d3b057966e5d59a0e6947a3b489c1e1f82c11d5b",
+  "branch": "codex/haze-distill",
+  "config_sha256": "52e9d0d68d877f294edb6b522fa8dfc839845decdebaa0037460574abd1e0c40",
+  "manifest_sha256": "2e705fb4d294c0f276eca0c793b293fe2e7d50ddfd93573fbbaa75475db3b00d",
+  "counts": {
+    "train": 6088,
+    "development": 983
+  },
+  "historical_test_data_read": false,
+  "test_policy": "Exposed historical 989 test pairs sealed",
+  "weight_info": {
+    "h_estimator": "/root/gpufree-share/experiments/haze-distill-20261130/shared_h_estimator/attempt_02/portable.pth",
+    "h_estimator_sha256": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce25bd800",
+    "clean_teacher": "/root/gpufree-share/experiments/haze-distill-20261130/clean_teacher/frozen.pth",
+    "clean_teacher_sha256": "3441b670738e862348f7c5657fc2cd5b67f3cbb373936fdeabe4b9e61b34495b"
+  },
+  "source_sha256": {
+    "scripts/haze_distill/run_abcd_seed42.py": "3e2ce577f98304178bc79ddcc3df9689a3632e06a5368a4ce955a2eedbd9397a",
+    "scripts/haze_distill/config_abcd_seed42.json": "52e9d0d68d877f294edb6b522fa8dfc839845decdebaa0037460574abd1e0c40",
+    "scripts/haze_distill/data.py": "62cd6dbceb597238bc505b48b10245f7b19afc009e47f7646c40951389399323",
+    "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+    "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+    "src/models/dehazing/compact.py": "0e21d86109d542871d2df63673650a00f25d2966ce46b1e4b5bddce07f7c2abb",
+    "src/models/dehazing/clean_teacher.py": "79536dba5918b18b25877022ca1ffcdb15535c9247ba25fbe757c63877b313f2",
+    "src/models/dehazing/haze_distill.py": "6810db1de8af608bd7ccdac8eac222fa90e25913237fdf6425f0fcaad13a6ae5",
+    "src/models/haze_density/fast_candidates.py": "d18cddadfeb814b2aa101f42a9d0439310a8082435aedfc24af3383975b01fdc",
+    "src/models/haze_density/joint_correction.py": "e2f77da8dae4938e3e1f876bcc4d600222581a64ff2e21ae463e151c11003b4e",
+    "src/models/haze_density/learned_correction.py": "4d3b623c2f7c3429bbb4cfac8cb8e21b7ee74e0d3d5e5fa75fbfd2eeac364946"
+  },
+  "training_trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+  "training_protocol": {
+    "seed": 42,
+    "base": 24,
+    "steps": 8000,
+    "batch_size": 8,
+    "patch": 256,
+    "clear_fraction": 0.1,
+    "edge_weight": 0.05,
+    "lambda_feature": 0.1,
+    "feature_layer_weights": {
+      "encoder_half": 1.0,
+      "bottleneck_quarter": 1.0,
+      "decoder_half": 1.0
+    },
+    "feature_layers": [
+      "encoder_half",
+      "bottleneck_quarter",
+      "decoder_half"
+    ],
+    "h_alpha": 1.0,
+    "gray_transform": "gray=0.299*R+0.587*G+0.114*B, input/output range [0,1]",
+    "student_lr": 0.0003,
+    "min_lr": 1e-06,
+    "weight_decay": 0.0001,
+    "amp": true,
+    "grad_clip_norm": 1.0,
+    "eval_every": 1000,
+    "dataset_root": "/root/gpufree-share/datasets/RSHaze+",
+    "train_dev_manifest": "/root/gpufree-share/datasets/RSHaze+/train_dev_manifest.json",
+    "persistent_root": "/root/gpufree-share",
+    "experiment_root": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201",
+    "cache_dir": "/root/gpufree-data/rshaze-haze-distill-abcd-seed42-20261201",
+    "h_estimator_checkpoint": "/root/gpufree-share/experiments/haze-distill-20261130/shared_h_estimator/attempt_02/portable.pth",
+    "h_estimator_complete": "/root/gpufree-share/experiments/haze-distill-20261130/shared_h_estimator/attempt_02/COMPLETE.json",
+    "clean_teacher_checkpoint": "/root/gpufree-share/experiments/haze-distill-20261130/clean_teacher/frozen.pth",
+    "clean_teacher_complete": "/root/gpufree-share/experiments/haze-distill-20261130/clean_teacher/COMPLETE.json",
+    "expected_h_sha256": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce25bd800",
+    "expected_teacher_sha256": "3441b670738e862348f7c5657fc2cd5b67f3cbb373936fdeabe4b9e61b34495b",
+    "data_seed_offset": 501,
+    "model_seed_offset": 601,
+    "projection_seed_offset": 701,
+    "metadata": {
+      "test_policy": "Historical 989 exposed test pairs are sealed and never read",
+      "selection": "Development subset/content-group macro PSNR, evaluated every 1000 steps",
+      "scope": "Single seed42 development screening result"
+    },
+    "recorded_h_sha256_from_request": "a94bd3c8db28358bc4743081fcc6bf4fd7ae263fa1fb68f380c777cce225bd800",
+    "cache_persistent_root": "/root"
+  },
+  "model_initialization": {
+    "student_seed": 643,
+    "projection_seed": 743,
+    "same_student_initialization": true,
+    "same_projection_initialization_BCD": true
+  },
+  "evaluation": {
+    "every_steps": 1000,
+    "selection": "development subset/content-group macro PSNR",
+    "best_and_step_8000": true,
+    "metrics": [
+      "PSNR",
+      "SSIM",
+      "MAE",
+      "high_H_MSE",
+      "low_H_MSE"
+    ],
+    "region_definition": "16x16 pooled H and residual cells, per-image quartiles, content-group macro"
+  }
+}

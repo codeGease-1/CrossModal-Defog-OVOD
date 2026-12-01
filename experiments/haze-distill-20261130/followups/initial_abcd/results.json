@@ -1,0 +1,1378 @@
+{
+  "results": {
+    "A": {
+      "training": {
+        "method": "A",
+        "method_name": "RGB uniform reconstruction",
+        "steps": 8000,
+        "best_step": 7000,
+        "best_score": 19.48036460007359,
+        "seconds": 517.1306469999254,
+        "peak_memory_bytes": 879496704,
+        "trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+        "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+        "projection_initial_sha256": "4eeb973c5995a1a92ba68e3d4b6ab9a6b8bf7a1e7442d610d72b7887b773d2e9",
+        "scheduler_T_max": 8000,
+        "last_learning_rate": 1e-06,
+        "source_sha256": {
+          "scripts/haze_distill/run_abcd_seed42.py": "3e2ce577f98304178bc79ddcc3df9689a3632e06a5368a4ce955a2eedbd9397a",
+          "scripts/haze_distill/config_abcd_seed42.json": "52e9d0d68d877f294edb6b522fa8dfc839845decdebaa0037460574abd1e0c40",
+          "scripts/haze_distill/data.py": "62cd6dbceb597238bc505b48b10245f7b19afc009e47f7646c40951389399323",
+          "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+          "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+          "src/models/dehazing/compact.py": "0e21d86109d542871d2df63673650a00f25d2966ce46b1e4b5bddce07f7c2abb",
+          "src/models/dehazing/clean_teacher.py": "79536dba5918b18b25877022ca1ffcdb15535c9247ba25fbe757c63877b313f2",
+          "src/models/dehazing/haze_distill.py": "6810db1de8af608bd7ccdac8eac222fa90e25913237fdf6425f0fcaad13a6ae5",
+          "src/models/haze_density/fast_candidates.py": "d18cddadfeb814b2aa101f42a9d0439310a8082435aedfc24af3383975b01fdc",
+          "src/models/haze_density/joint_correction.py": "e2f77da8dae4938e3e1f876bcc4d600222581a64ff2e21ae463e151c11003b4e",
+          "src/models/haze_density/learned_correction.py": "4d3b623c2f7c3429bbb4cfac8cb8e21b7ee74e0d3d5e5fa75fbfd2eeac364946"
+        },
+        "best_sha256": "2bc1634392b9c94d324ff55d166d558fd82d0e576610862feb1023a6bfb5629f",
+        "last_sha256": "c35ab1b36cd5e01f4c07539ec75685d15648f4dc682913164a7af72b2da18a1a",
+        "first_step_diagnostics": {
+          "step": 1,
+          "pixel_loss": 0.006604426074773073,
+          "feature_loss": 0.0,
+          "total_loss": 0.006604426074773073,
+          "student_gradient_l2": 0.13697976333128017,
+          "projection_gradient_l2": 0.0
+        }
+      },
+      "best": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 23.952080793158952,
+            "group_psnr": 23.920568925110754,
+            "ssim": 0.9117381540379783,
+            "group_ssim": 0.9115679485877775,
+            "mae": 0.05190202983659367,
+            "group_mae": 0.052161852518306816
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 16.83069155799018,
+            "group_psnr": 16.83069155799018,
+            "ssim": 0.761848366966954,
+            "group_ssim": 0.761848366966954,
+            "mae": 0.15058839778657312,
+            "group_mae": 0.15058839778657312
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 17.696076331857864,
+            "group_psnr": 17.689833317119838,
+            "ssim": 0.8400207944422461,
+            "group_ssim": 0.8382136456515983,
+            "mae": 0.12453602920364401,
+            "group_mae": 0.12535984501566214
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 17.922820841671854,
+            "group_psnr": 17.115648064683626,
+            "ssim": 0.7957533995714702,
+            "group_ssim": 0.7690839428163708,
+            "mae": 0.13289367200641886,
+            "group_mae": 0.14635416485239341
+          },
+          "subset_macro": {
+            "psnr": 19.492949561002334,
+            "ssim": 0.8378691051490595,
+            "mae": 0.10900881894227027,
+            "group_psnr": 19.48036460007359,
+            "group_ssim": 0.8372099870687766,
+            "group_mae": 0.10937003177351402
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 30.596383693606356,
+            "group_psnr": 30.833929203174733,
+            "ssim": 0.9926334975301757,
+            "group_ssim": 0.9929592189965425,
+            "mae": 0.02380994964362115,
+            "group_mae": 0.023107841403947935
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 39.17598742732295,
+            "group_psnr": 39.17598742732295,
+            "ssim": 0.9933067516927366,
+            "group_ssim": 0.9933067516927366,
+            "mae": 0.010506062609040075,
+            "group_mae": 0.010506062609040075
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 29.649332920266264,
+            "group_psnr": 29.777270889282228,
+            "ssim": 0.9792790835796121,
+            "group_ssim": 0.979515016078949,
+            "mae": 0.028298954848803622,
+            "group_mae": 0.027980763092637063
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 36.3153159742074,
+            "group_psnr": 38.66522547457175,
+            "ssim": 0.9906640229244562,
+            "group_ssim": 0.9930051346536793,
+            "mae": 0.015491951864766049,
+            "group_mae": 0.01134618608842148
+          },
+          "subset_macro": {
+            "psnr": 33.14056801373186,
+            "ssim": 0.9884064442675081,
+            "mae": 0.02087165570048828,
+            "group_psnr": 33.26239583992663,
+            "group_ssim": 0.988593662256076,
+            "group_mae": 0.020531555701875027
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.01388535803410071,
+            "low_h_mse": 0.002489767595482701,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.08752044113201986,
+            "low_h_mse": 0.008755661392006679,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.044801806586740864,
+            "low_h_mse": 0.010950483223893526,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.08385387661064886,
+            "low_h_mse": 0.008565624007030604,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.04873586858428714,
+            "low_h_mse": 0.007398637403794302
+          }
+        },
+        "step": 7000
+      },
+      "last": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 24.019934949948805,
+            "group_psnr": 23.99210881976644,
+            "ssim": 0.91168470253316,
+            "group_ssim": 0.9115101667387144,
+            "mae": 0.052220346918690576,
+            "group_mae": 0.05241757800837082
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 16.336028698108816,
+            "group_psnr": 16.336028698108816,
+            "ssim": 0.7572489992777507,
+            "group_ssim": 0.7572489992777507,
+            "mae": 0.15902028297108634,
+            "group_mae": 0.15902028297108634
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 17.681179049294755,
+            "group_psnr": 17.671659380762147,
+            "ssim": 0.8398410672915049,
+            "group_ssim": 0.8379696482869368,
+            "mae": 0.12502267854756483,
+            "group_mae": 0.1259069104339222
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 17.589340823591666,
+            "group_psnr": 16.652275034963147,
+            "ssim": 0.7925553938804056,
+            "group_ssim": 0.7647467137220796,
+            "mae": 0.13881401344660066,
+            "group_mae": 0.1543132067897045
+          },
+          "subset_macro": {
+            "psnr": 19.345714232450792,
+            "ssim": 0.8362582563674718,
+            "mae": 0.11208776947911392,
+            "group_psnr": 19.333265632879133,
+            "group_ssim": 0.8355762714344673,
+            "group_mae": 0.11244825713779312
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 30.805605866188227,
+            "group_psnr": 31.00409006189417,
+            "ssim": 0.9931331364683402,
+            "group_ssim": 0.9933831073619701,
+            "mae": 0.023616814047329186,
+            "group_mae": 0.023011831704665114
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 39.49082276520906,
+            "group_psnr": 39.49082276520906,
+            "ssim": 0.9935992467844927,
+            "group_ssim": 0.9935992467844927,
+            "mae": 0.010015145492636495,
+            "group_mae": 0.010015145492636495
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 30.498302438405638,
+            "group_psnr": 30.62948481241862,
+            "ssim": 0.9814584488309296,
+            "group_ssim": 0.9816708962122599,
+            "mae": 0.025168787531929308,
+            "group_mae": 0.02488650232553482
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 36.713555096367244,
+            "group_psnr": 38.98585504933548,
+            "ssim": 0.9913272924971362,
+            "group_ssim": 0.9933415605599578,
+            "mae": 0.014559516976450098,
+            "group_mae": 0.010815676706330006
+          },
+          "subset_macro": {
+            "psnr": 33.598243689934314,
+            "ssim": 0.9893969440279209,
+            "mae": 0.019600249023964997,
+            "group_psnr": 33.70813254650729,
+            "group_ssim": 0.9895510834529077,
+            "group_mae": 0.01930449317427881
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.014486506101267775,
+            "low_h_mse": 0.0025847146145660045,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.09396981525903188,
+            "low_h_mse": 0.009783067598559514,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.04692682575404935,
+            "low_h_mse": 0.01084894326560068,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.08999255697474408,
+            "low_h_mse": 0.009534298567092,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.05179438237144967,
+            "low_h_mse": 0.007738908492908733
+          }
+        },
+        "step": 8000
+      }
+    },
+    "B": {
+      "training": {
+        "method": "B",
+        "method_name": "uniform clean-teacher feature imitation",
+        "steps": 8000,
+        "best_step": 3000,
+        "best_score": 17.935538996028125,
+        "seconds": 566.7903583608568,
+        "peak_memory_bytes": 1185968640,
+        "trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+        "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+        "projection_initial_sha256": "4eeb973c5995a1a92ba68e3d4b6ab9a6b8bf7a1e7442d610d72b7887b773d2e9",
+        "scheduler_T_max": 8000,
+        "last_learning_rate": 1e-06,
+        "source_sha256": {
+          "scripts/haze_distill/run_abcd_seed42.py": "3e2ce577f98304178bc79ddcc3df9689a3632e06a5368a4ce955a2eedbd9397a",
+          "scripts/haze_distill/config_abcd_seed42.json": "52e9d0d68d877f294edb6b522fa8dfc839845decdebaa0037460574abd1e0c40",
+          "scripts/haze_distill/data.py": "62cd6dbceb597238bc505b48b10245f7b19afc009e47f7646c40951389399323",
+          "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+          "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+          "src/models/dehazing/compact.py": "0e21d86109d542871d2df63673650a00f25d2966ce46b1e4b5bddce07f7c2abb",
+          "src/models/dehazing/clean_teacher.py": "79536dba5918b18b25877022ca1ffcdb15535c9247ba25fbe757c63877b313f2",
+          "src/models/dehazing/haze_distill.py": "6810db1de8af608bd7ccdac8eac222fa90e25913237fdf6425f0fcaad13a6ae5",
+          "src/models/haze_density/fast_candidates.py": "d18cddadfeb814b2aa101f42a9d0439310a8082435aedfc24af3383975b01fdc",
+          "src/models/haze_density/joint_correction.py": "e2f77da8dae4938e3e1f876bcc4d600222581a64ff2e21ae463e151c11003b4e",
+          "src/models/haze_density/learned_correction.py": "4d3b623c2f7c3429bbb4cfac8cb8e21b7ee74e0d3d5e5fa75fbfd2eeac364946"
+        },
+        "best_sha256": "0baa6ffae638b7d458d23ab5d9ee8a9aed19beda4f45110566c784d553f0632c",
+        "last_sha256": "11d0da3f9c9257dae7e7cff2a9636223ce95e5b48d3bdb54cf687c50c86db004",
+        "first_step_diagnostics": {
+          "step": 1,
+          "pixel_loss": 0.006604426074773073,
+          "feature_loss": 0.8857671022415161,
+          "total_loss": 0.09518113732337952,
+          "student_gradient_l2": 0.14348174021208707,
+          "projection_gradient_l2": 0.02289780756160419
+        }
+      },
+      "best": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 20.717895271242128,
+            "group_psnr": 20.80460142492197,
+            "ssim": 0.8940849897935409,
+            "group_ssim": 0.8942971013946297,
+            "mae": 0.08046483417409797,
+            "group_mae": 0.07919670879451568
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 14.670634030236139,
+            "group_psnr": 14.670634030236139,
+            "ssim": 0.7276159507256967,
+            "group_ssim": 0.7276159507256967,
+            "mae": 0.18836323347632533,
+            "group_mae": 0.18836323347632533
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 18.41557642068277,
+            "group_psnr": 18.331381532926265,
+            "ssim": 0.8397491502695243,
+            "group_ssim": 0.8369801412685841,
+            "mae": 0.1208755306681025,
+            "group_mae": 0.12277715112500773
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 16.14615934862853,
+            "group_psnr": 14.9782049259082,
+            "ssim": 0.7698808019546866,
+            "group_ssim": 0.7361806005530391,
+            "mae": 0.16191441118470862,
+            "group_mae": 0.18288026638890745
+          },
+          "subset_macro": {
+            "psnr": 17.934701907387012,
+            "ssim": 0.820483363596254,
+            "mae": 0.12990119943950862,
+            "group_psnr": 17.935538996028125,
+            "group_ssim": 0.8196310644629702,
+            "group_mae": 0.13011236446528293
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 25.1766576840896,
+            "group_psnr": 25.176442605477792,
+            "ssim": 0.99000156618828,
+            "group_ssim": 0.990107187518367,
+            "mae": 0.05209411602727203,
+            "group_mae": 0.05203034121681143
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 31.477284356576426,
+            "group_psnr": 31.477284356576426,
+            "ssim": 0.9923075468451888,
+            "group_ssim": 0.9923075468451888,
+            "mae": 0.026537516037071194,
+            "group_mae": 0.026537516037071194
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 35.51560767402862,
+            "group_psnr": 35.71105677286784,
+            "ssim": 0.9920532913181369,
+            "group_ssim": 0.9921592195828756,
+            "mae": 0.014698361905093965,
+            "group_mae": 0.014391515652338665
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 31.385808296630486,
+            "group_psnr": 31.328586809804747,
+            "ssim": 0.9919586320495799,
+            "group_ssim": 0.9922215850449673,
+            "mae": 0.027735474133828042,
+            "group_mae": 0.0272433964751214
+          },
+          "subset_macro": {
+            "psnr": 30.723183238231552,
+            "ssim": 0.9914541347838686,
+            "mae": 0.031109997989812396,
+            "group_psnr": 30.788261244974024,
+            "group_ssim": 0.9915246513154772,
+            "group_mae": 0.030986457635407097
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.027953789929811707,
+            "low_h_mse": 0.005123837033552681,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.10776513822437092,
+            "low_h_mse": 0.01544888520436534,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.06962692697844562,
+            "low_h_mse": 0.00978314254880522,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.10396181943407527,
+            "low_h_mse": 0.014941545677942264,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.06844861837754275,
+            "low_h_mse": 0.010118621595574412
+          }
+        },
+        "step": 3000
+      },
+      "last": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 22.061694537022316,
+            "group_psnr": 22.15419223371637,
+            "ssim": 0.909330275862716,
+            "group_ssim": 0.9095724680094702,
+            "mae": 0.06736506811927917,
+            "group_mae": 0.06623227163012643
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 13.837065992002135,
+            "group_psnr": 13.837065992002135,
+            "ssim": 0.7286369759506649,
+            "group_ssim": 0.7286369759506649,
+            "mae": 0.20624149141212306,
+            "group_mae": 0.20624149141212306
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 15.468432783414531,
+            "group_psnr": 15.414902474748597,
+            "ssim": 0.806962323588366,
+            "group_ssim": 0.8042472993759109,
+            "mae": 0.1633456056760676,
+            "group_mae": 0.16489778378192815
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 15.213456366336237,
+            "group_psnr": 14.183272345931675,
+            "ssim": 0.7666122281539234,
+            "group_ssim": 0.7370322522923197,
+            "mae": 0.18020545666997576,
+            "group_mae": 0.2001042465745124
+          },
+          "subset_macro": {
+            "psnr": 17.122397770812995,
+            "ssim": 0.8149765251339156,
+            "mae": 0.14565072173582327,
+            "group_psnr": 17.135386900155698,
+            "group_ssim": 0.814152247778682,
+            "group_mae": 0.1457905156080592
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 27.073134666265442,
+            "group_psnr": 27.206438135217738,
+            "ssim": 0.9874166901721511,
+            "group_ssim": 0.9878763247419287,
+            "mae": 0.03524791690441527,
+            "group_mae": 0.03450333913443265
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 33.349390027081526,
+            "group_psnr": 33.349390027081526,
+            "ssim": 0.989007257355584,
+            "group_ssim": 0.989007257355584,
+            "mae": 0.022466972329895255,
+            "group_mae": 0.022466972329895255
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 23.44529484370567,
+            "group_psnr": 23.476983896891277,
+            "ssim": 0.9477247069667838,
+            "group_ssim": 0.9474975268046061,
+            "mae": 0.061378674841792887,
+            "group_mae": 0.06132713556289673
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 30.722258817143018,
+            "group_psnr": 32.91152978575213,
+            "ssim": 0.981281153910764,
+            "group_ssim": 0.988096265530154,
+            "mae": 0.03122987833166815,
+            "group_mae": 0.02373319876255569
+          },
+          "subset_macro": {
+            "psnr": 27.955939845684213,
+            "ssim": 0.9747162181648396,
+            "mae": 0.03969785469203447,
+            "group_psnr": 28.010937353063515,
+            "group_ssim": 0.9747937029673729,
+            "group_mae": 0.03943248234240821
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.021759858679541614,
+            "low_h_mse": 0.003684776942283647,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.11914643784191598,
+            "low_h_mse": 0.01852988059300481,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.0703414985263997,
+            "low_h_mse": 0.017197729436785048,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.114458136967276,
+            "low_h_mse": 0.017942990682387278,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.0704159316826191,
+            "low_h_mse": 0.013137462324024502
+          }
+        },
+        "step": 8000
+      }
+    },
+    "C": {
+      "training": {
+        "method": "C",
+        "method_name": "normalized matched grayscale-difference control",
+        "steps": 8000,
+        "best_step": 3000,
+        "best_score": 17.97922166170895,
+        "seconds": 453.5631398446858,
+        "peak_memory_bytes": 1189718016,
+        "trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+        "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+        "projection_initial_sha256": "4eeb973c5995a1a92ba68e3d4b6ab9a6b8bf7a1e7442d610d72b7887b773d2e9",
+        "scheduler_T_max": 8000,
+        "last_learning_rate": 1e-06,
+        "source_sha256": {
+          "scripts/haze_distill/run_abcd_seed42.py": "3e2ce577f98304178bc79ddcc3df9689a3632e06a5368a4ce955a2eedbd9397a",
+          "scripts/haze_distill/config_abcd_seed42.json": "52e9d0d68d877f294edb6b522fa8dfc839845decdebaa0037460574abd1e0c40",
+          "scripts/haze_distill/data.py": "62cd6dbceb597238bc505b48b10245f7b19afc009e47f7646c40951389399323",
+          "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+          "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+          "src/models/dehazing/compact.py": "0e21d86109d542871d2df63673650a00f25d2966ce46b1e4b5bddce07f7c2abb",
+          "src/models/dehazing/clean_teacher.py": "79536dba5918b18b25877022ca1ffcdb15535c9247ba25fbe757c63877b313f2",
+          "src/models/dehazing/haze_distill.py": "6810db1de8af608bd7ccdac8eac222fa90e25913237fdf6425f0fcaad13a6ae5",
+          "src/models/haze_density/fast_candidates.py": "d18cddadfeb814b2aa101f42a9d0439310a8082435aedfc24af3383975b01fdc",
+          "src/models/haze_density/joint_correction.py": "e2f77da8dae4938e3e1f876bcc4d600222581a64ff2e21ae463e151c11003b4e",
+          "src/models/haze_density/learned_correction.py": "4d3b623c2f7c3429bbb4cfac8cb8e21b7ee74e0d3d5e5fa75fbfd2eeac364946"
+        },
+        "best_sha256": "14eaba1259498a9354e4d33bc131984a3303e8a6b407b753f33101d5f323d354",
+        "last_sha256": "c3e597640738d249659128ad926339d09cdf1bdadaadceb4003029088839f7c9",
+        "first_step_diagnostics": {
+          "step": 1,
+          "pixel_loss": 0.006604426074773073,
+          "feature_loss": 0.8857550024986267,
+          "total_loss": 0.09517993032932281,
+          "student_gradient_l2": 0.14348009350265334,
+          "projection_gradient_l2": 0.022898674666581183
+        }
+      },
+      "best": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 20.72216494508492,
+            "group_psnr": 20.81145921577642,
+            "ssim": 0.8947263438572255,
+            "group_ssim": 0.894942530624345,
+            "mae": 0.08032510044096514,
+            "group_mae": 0.0790466192953709
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 14.740439062471744,
+            "group_psnr": 14.740439062471744,
+            "ssim": 0.7288625015594341,
+            "group_ssim": 0.7288625015594341,
+            "mae": 0.18700960115840037,
+            "group_mae": 0.18700960115840037
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 18.470027265601985,
+            "group_psnr": 18.385766706878698,
+            "ssim": 0.8407276266114005,
+            "group_ssim": 0.8379709715077824,
+            "mae": 0.12010731301452528,
+            "group_mae": 0.12199840283605412
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 16.204568184768195,
+            "group_psnr": 15.045316968755328,
+            "ssim": 0.7709991170637241,
+            "group_ssim": 0.7373991652051494,
+            "mae": 0.1608266813513782,
+            "group_mae": 0.18158398262961797
+          },
+          "subset_macro": {
+            "psnr": 17.97754375771955,
+            "ssim": 0.8214388240093534,
+            "mae": 0.12914733820463026,
+            "group_psnr": 17.97922166170895,
+            "group_ssim": 0.8205920012305206,
+            "group_mae": 0.12935154109660849
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 24.947489538858104,
+            "group_psnr": 24.949412522492587,
+            "ssim": 0.9893606402153192,
+            "group_ssim": 0.9894795704770971,
+            "mae": 0.05345599795150202,
+            "group_mae": 0.053378024586924804
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 31.250575926038955,
+            "group_psnr": 31.250575926038955,
+            "ssim": 0.9918031415232905,
+            "group_ssim": 0.9918031415232905,
+            "mae": 0.027205134813708287,
+            "group_mae": 0.027205134813708287
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 35.4309212668648,
+            "group_psnr": 35.628841400146484,
+            "ssim": 0.9915730716795895,
+            "group_ssim": 0.9916835824648539,
+            "mae": 0.014771393526283056,
+            "group_mae": 0.014458565600216388
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 31.184638664656955,
+            "group_psnr": 31.104889134150337,
+            "ssim": 0.9914407151034017,
+            "group_ssim": 0.9917131417964792,
+            "mae": 0.028385929985962892,
+            "group_mae": 0.027924060177271004
+          },
+          "subset_macro": {
+            "psnr": 30.54299557725395,
+            "ssim": 0.9909122844727332,
+            "mae": 0.031810842097164456,
+            "group_psnr": 30.609609949559342,
+            "group_ssim": 0.9909887648217471,
+            "group_mae": 0.03168057500028316
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.02760682111039119,
+            "low_h_mse": 0.00506092737273521,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.1068564203868758,
+            "low_h_mse": 0.015168271224333525,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.0688677798756056,
+            "low_h_mse": 0.009656233499183776,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.10307738442016152,
+            "low_h_mse": 0.01467234535282669,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.06777700712429087,
+            "low_h_mse": 0.009961810698750836
+          }
+        },
+        "step": 3000
+      },
+      "last": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 22.079066934511644,
+            "group_psnr": 22.17044495998026,
+            "ssim": 0.9095444388167803,
+            "group_ssim": 0.9097772435851829,
+            "mae": 0.06707997344318749,
+            "group_mae": 0.06596574441404977
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 13.819564112204093,
+            "group_psnr": 13.819564112204093,
+            "ssim": 0.7283750770710132,
+            "group_ssim": 0.7283750770710132,
+            "mae": 0.20663336968808263,
+            "group_mae": 0.20663336968808263
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 15.583506379047586,
+            "group_psnr": 15.52997738965764,
+            "ssim": 0.8091122659558024,
+            "group_ssim": 0.8064115839385132,
+            "mae": 0.16134390255758882,
+            "group_mae": 0.16289623969612294
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 15.224672484373635,
+            "group_psnr": 14.169815133196783,
+            "ssim": 0.7668519890502413,
+            "group_ssim": 0.7368386839035029,
+            "mae": 0.1800726344572079,
+            "group_mae": 0.20042125974069308
+          },
+          "subset_macro": {
+            "psnr": 17.16071247525444,
+            "ssim": 0.815677260614532,
+            "mae": 0.14501908189628632,
+            "group_psnr": 17.173328820613996,
+            "group_ssim": 0.8148546348649032,
+            "group_mae": 0.14516511793275177
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 27.02876540487127,
+            "group_psnr": 27.16052352057563,
+            "ssim": 0.9872902312944102,
+            "group_ssim": 0.9877553847100999,
+            "mae": 0.035296166344553,
+            "group_mae": 0.03455060499685782
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 33.947951855129666,
+            "group_psnr": 33.947951855129666,
+            "ssim": 0.9897097753595423,
+            "group_ssim": 0.9897097753595423,
+            "mae": 0.020912639927119017,
+            "group_mae": 0.020912639927119017
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 23.957797013181548,
+            "group_psnr": 23.991002400716145,
+            "ssim": 0.9516285960900717,
+            "group_ssim": 0.9514437715212504,
+            "mae": 0.057632239420986706,
+            "group_mae": 0.057582004865010576
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 31.220777115768477,
+            "group_psnr": 33.48405393762735,
+            "ssim": 0.9824578401879885,
+            "group_ssim": 0.9888356350455823,
+            "mae": 0.02948668185718138,
+            "group_mae": 0.022193344991207332
+          },
+          "subset_macro": {
+            "psnr": 28.311504757727494,
+            "ssim": 0.976209534248008,
+            "mae": 0.03794701523088624,
+            "group_psnr": 28.366492592140478,
+            "group_ssim": 0.9763029771969642,
+            "group_mae": 0.03768174992966247
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.021507892653591317,
+            "low_h_mse": 0.003667174641501217,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.11941378686766796,
+            "low_h_mse": 0.018594237411032534,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.06978768741298033,
+            "low_h_mse": 0.016727954746807955,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.11468875111369252,
+            "low_h_mse": 0.017993086874434606,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.07023645564474654,
+            "low_h_mse": 0.012996455599780568
+          }
+        },
+        "step": 8000
+      }
+    },
+    "D": {
+      "training": {
+        "method": "D",
+        "method_name": "normalized three-prior H weighting",
+        "steps": 8000,
+        "best_step": 3000,
+        "best_score": 17.944705175204067,
+        "seconds": 482.18451127037406,
+        "peak_memory_bytes": 1193442816,
+        "trace_sha256": "5bcb7abaaeee677eecba545437b8ac4eabb58ccf8316fdbf25c8daa916ba5694",
+        "student_initial_sha256": "5fa22dc970d1ebb13ea8f511c801fdd7728bc08656ebf6d2fdad4e8dfc3c64ab",
+        "projection_initial_sha256": "4eeb973c5995a1a92ba68e3d4b6ab9a6b8bf7a1e7442d610d72b7887b773d2e9",
+        "scheduler_T_max": 8000,
+        "last_learning_rate": 1e-06,
+        "source_sha256": {
+          "scripts/haze_distill/run_abcd_seed42.py": "3e2ce577f98304178bc79ddcc3df9689a3632e06a5368a4ce955a2eedbd9397a",
+          "scripts/haze_distill/config_abcd_seed42.json": "52e9d0d68d877f294edb6b522fa8dfc839845decdebaa0037460574abd1e0c40",
+          "scripts/haze_distill/data.py": "62cd6dbceb597238bc505b48b10245f7b19afc009e47f7646c40951389399323",
+          "scripts/dehazing/common.py": "6e0529b5d20bd403264479191928689121047eb0fc37dafc4f2da93e89bfd1d8",
+          "scripts/dehazing/train.py": "a8f5d7b451138cf7c7c4db6a8655ac6333b6bd6c369c0633c3744a6bd1fe4aac",
+          "src/models/dehazing/compact.py": "0e21d86109d542871d2df63673650a00f25d2966ce46b1e4b5bddce07f7c2abb",
+          "src/models/dehazing/clean_teacher.py": "79536dba5918b18b25877022ca1ffcdb15535c9247ba25fbe757c63877b313f2",
+          "src/models/dehazing/haze_distill.py": "6810db1de8af608bd7ccdac8eac222fa90e25913237fdf6425f0fcaad13a6ae5",
+          "src/models/haze_density/fast_candidates.py": "d18cddadfeb814b2aa101f42a9d0439310a8082435aedfc24af3383975b01fdc",
+          "src/models/haze_density/joint_correction.py": "e2f77da8dae4938e3e1f876bcc4d600222581a64ff2e21ae463e151c11003b4e",
+          "src/models/haze_density/learned_correction.py": "4d3b623c2f7c3429bbb4cfac8cb8e21b7ee74e0d3d5e5fa75fbfd2eeac364946"
+        },
+        "best_sha256": "b95d00a99296e52b3d1135840ef7f59aa0f2dcf2bb2636f0802a7a43538f959c",
+        "last_sha256": "e9e035f905515fc28db6af55a1d907ce948ecd4cc8536dbd9088a2073a47f605",
+        "first_step_diagnostics": {
+          "step": 1,
+          "pixel_loss": 0.006604426074773073,
+          "feature_loss": 0.885729968547821,
+          "total_loss": 0.09517742693424225,
+          "student_gradient_l2": 0.14347760150387917,
+          "projection_gradient_l2": 0.022893534352785308
+        }
+      },
+      "best": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 20.73044636452845,
+            "group_psnr": 20.818574438902438,
+            "ssim": 0.8944231865479965,
+            "group_ssim": 0.894637325274671,
+            "mae": 0.0802931372336177,
+            "group_mae": 0.07901881576246356
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 14.691765687024152,
+            "group_psnr": 14.691765687024152,
+            "ssim": 0.7281132916609446,
+            "group_ssim": 0.7281132916609446,
+            "mae": 0.1879740627275573,
+            "group_mae": 0.1879740627275573
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 18.40804569414874,
+            "group_psnr": 18.32377539968561,
+            "ssim": 0.8399338257712359,
+            "group_ssim": 0.8371680134781939,
+            "mae": 0.12092950992681627,
+            "group_mae": 0.12283219261917197
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 16.160945675501626,
+            "group_psnr": 14.998465801376504,
+            "ssim": 0.7703003232440289,
+            "group_ssim": 0.736665550705337,
+            "mae": 0.16163447540298878,
+            "group_mae": 0.1825083448479432
+          },
+          "subset_macro": {
+            "psnr": 17.943419248567114,
+            "ssim": 0.8208234346600589,
+            "mae": 0.12973223662933042,
+            "group_psnr": 17.944705175204067,
+            "group_ssim": 0.8199728768046032,
+            "group_mae": 0.12994169036973094
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 25.10459398668866,
+            "group_psnr": 25.106500413682724,
+            "ssim": 0.9897658732510353,
+            "group_ssim": 0.9898793851887738,
+            "mae": 0.05247235751544782,
+            "group_mae": 0.05239465170436435
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 31.515575773451065,
+            "group_psnr": 31.515575773451065,
+            "ssim": 0.9922435858514573,
+            "group_ssim": 0.9922435858514573,
+            "mae": 0.026398547258641984,
+            "group_mae": 0.026398547258641984
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 35.822923223399584,
+            "group_psnr": 36.02743123372396,
+            "ssim": 0.9921383021930077,
+            "group_ssim": 0.9922483325004577,
+            "mae": 0.014048535631730237,
+            "group_mae": 0.013739172307153543
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 31.458605827416918,
+            "group_psnr": 31.368620120996876,
+            "ssim": 0.9918992616395378,
+            "group_ssim": 0.9921546566769003,
+            "mae": 0.027571354422335527,
+            "group_mae": 0.027112639581880725
+          },
+          "subset_macro": {
+            "psnr": 30.814364327846437,
+            "ssim": 0.9913825870985001,
+            "mae": 0.030973146801940018,
+            "group_psnr": 30.883169140285915,
+            "group_ssim": 0.9914571011802297,
+            "group_mae": 0.030844123756719962
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.02776643165650636,
+            "low_h_mse": 0.005085565536939461,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.10745925927965867,
+            "low_h_mse": 0.015362255264362492,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.06932570494970784,
+            "low_h_mse": 0.0097689580974466,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.10366050103590083,
+            "low_h_mse": 0.014858252363185144,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.0681837986286243,
+            "low_h_mse": 0.010072259632916185
+          }
+        },
+        "step": 3000
+      },
+      "last": {
+        "development": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 22.071003470309947,
+            "group_psnr": 22.163937895470408,
+            "ssim": 0.9094720845536668,
+            "group_ssim": 0.909705084273214,
+            "mae": 0.06714914931172086,
+            "group_mae": 0.06602406461724791
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 13.834618778935186,
+            "group_psnr": 13.834618778935186,
+            "ssim": 0.7285804281852863,
+            "group_ssim": 0.7285804281852863,
+            "mae": 0.2062701517674658,
+            "group_mae": 0.2062701517674658
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 15.518961200501,
+            "group_psnr": 15.465388911554045,
+            "ssim": 0.8078603088522757,
+            "group_ssim": 0.8051514435365197,
+            "mae": 0.16245774479385194,
+            "group_mae": 0.16400895426464465
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 15.222198553754742,
+            "group_psnr": 14.182391677311383,
+            "ssim": 0.7667555271790932,
+            "group_ssim": 0.737002926016029,
+            "mae": 0.1800351261671932,
+            "group_mae": 0.20010479288936509
+          },
+          "subset_macro": {
+            "psnr": 17.141527816582045,
+            "ssim": 0.8153042738637429,
+            "mae": 0.1452923486243462,
+            "group_psnr": 17.15464852865321,
+            "group_ssim": 0.8144789853316734,
+            "group_mae": 0.1454343902164528
+          }
+        },
+        "development_clear_input": {
+          "RSHaze_G": {
+            "images": 129,
+            "content_groups": 27,
+            "psnr": 27.013847912928856,
+            "group_psnr": 27.147564499466508,
+            "ssim": 0.9873215107954749,
+            "group_ssim": 0.9877899973480789,
+            "mae": 0.035392334742486015,
+            "group_mae": 0.03463882946029857
+          },
+          "RSHaze_L": {
+            "images": 675,
+            "content_groups": 675,
+            "psnr": 33.49319736339428,
+            "group_psnr": 33.49319736339428,
+            "ssim": 0.9892776639373214,
+            "group_ssim": 0.9892776639373214,
+            "mae": 0.022067005348012404,
+            "group_mae": 0.022067005348012404
+          },
+          "RSHaze_S": {
+            "images": 179,
+            "content_groups": 15,
+            "psnr": 23.658936356699,
+            "group_psnr": 23.69090042114258,
+            "ssim": 0.949440991412328,
+            "group_ssim": 0.94922829469045,
+            "mae": 0.05986771501559119,
+            "group_mae": 0.05981701339284579
+          },
+          "all_image_weighted": {
+            "images": 983,
+            "content_groups": 717,
+            "psnr": 30.852130426152677,
+            "group_psnr": 33.04917150361767,
+            "ssim": 0.981766872342945,
+            "group_ssim": 0.9883837901066204,
+            "mae": 0.030699044536602126,
+            "group_mae": 0.0233301704410448
+          },
+          "subset_macro": {
+            "psnr": 28.05532721100738,
+            "ssim": 0.9753467220483748,
+            "mae": 0.039109018368696534,
+            "group_psnr": 28.110554094667787,
+            "group_ssim": 0.9754319853252834,
+            "group_mae": 0.03884094940038559
+          }
+        },
+        "development_region": {
+          "RSHaze_G": {
+            "high_h_mse": 0.02153014126302795,
+            "low_h_mse": 0.0036702725237597405,
+            "images": 129,
+            "content_groups": 27
+          },
+          "RSHaze_L": {
+            "high_h_mse": 0.1189681035278503,
+            "low_h_mse": 0.01856267760205945,
+            "images": 675,
+            "content_groups": 675
+          },
+          "RSHaze_S": {
+            "high_h_mse": 0.06986618712698749,
+            "low_h_mse": 0.017016854785906543,
+            "images": 179,
+            "content_groups": 15
+          },
+          "all_image_weighted": {
+            "high_h_mse": 0.114271654814931,
+            "low_h_mse": 0.017969536347726973,
+            "images": 983,
+            "content_groups": 717
+          },
+          "subset_macro": {
+            "high_h_mse": 0.07012147730595525,
+            "low_h_mse": 0.01308326830390858
+          }
+        },
+        "step": 8000
+      }
+    }
+  },
+  "exports": {
+    "A": {
+      "best": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 2.3419270291924477e-06,
+        "latency_ms_mean": 1.607304997742176,
+        "peak_memory_bytes": 212319232,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 7000
+      },
+      "last": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 3.09688039124012e-06,
+        "latency_ms_mean": 1.6105804592370987,
+        "peak_memory_bytes": 216068608,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 8000
+      }
+    },
+    "B": {
+      "best": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 2.9726652428507805e-06,
+        "latency_ms_mean": 1.5782182663679123,
+        "peak_memory_bytes": 219817984,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 3000
+      },
+      "last": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 3.6712735891342163e-06,
+        "latency_ms_mean": 1.5857605636119843,
+        "peak_memory_bytes": 223567360,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 8000
+      }
+    },
+    "C": {
+      "best": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 4.318077117204666e-06,
+        "latency_ms_mean": 1.5950292348861694,
+        "peak_memory_bytes": 223567360,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 3000
+      },
+      "last": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 6.508198566734791e-06,
+        "latency_ms_mean": 1.5987280011177063,
+        "peak_memory_bytes": 223567360,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 8000
+      }
+    },
+    "D": {
+      "best": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 1.1195894330739975e-05,
+        "latency_ms_mean": 1.6046644747257233,
+        "peak_memory_bytes": 201071104,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 3000
+      },
+      "last": {
+        "input_shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "max_export_error_fp32": 1.3699056580662727e-05,
+        "latency_ms_mean": 1.6067823767662048,
+        "peak_memory_bytes": 204820480,
+        "parameter_count": 934275,
+        "input_channels": 3,
+        "guided": false,
+        "teacher_present": false,
+        "h_estimator_present": false,
+        "projection_present": false,
+        "checkpoint_step": 8000
+      }
+    }
+  }
+}

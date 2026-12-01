@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "groups": [
+    "A_residual",
+    "D_priv_unweighted",
+    "D_priv_bottleneck_out"
+  ],
+  "steps_per_group": 8000,
+  "protocol_sha256": "1edd74b283a9d3e0d4e1e2e5910653b80816cd5166217b82fa4593a03364706b",
+  "report_json": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/comparison_report.json",
+  "report_markdown": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/comparison_report.md",
+  "deployment_latency_json": "/root/gpufree-share/experiments/haze-distill-priv-ablation-seed42/deployment_latency.json",
+  "historical_test_data_read": false
+}

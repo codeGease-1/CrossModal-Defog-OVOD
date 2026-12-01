@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "methods": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "steps": 8000,
+  "historical_test_data_read": false,
+  "report": "/root/gpufree-share/experiments/haze-distill-abcd-seed42-20261201/comparison_report.md"
+}
