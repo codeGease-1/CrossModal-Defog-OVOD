@@ -202,7 +202,22 @@ class PPHDDistillationLoss(nn.Module):
                 losses["rgb_output"] = value
                 total = total + options["rgb_output_weight"] * value
             if gray_output is not None and options.get("gray_output_weight", 0.0):
-                value = self.pixel(prediction, gray_output)
+                if guidance is not None and options.get("gray_output_use_h_weight", False):
+                    output_weights = spatial_weight_map(
+                        guidance,
+                        beta=options.get("spatial_beta", 2.0),
+                        tau=options.get("spatial_tau", 0.35),
+                        gamma=options.get("spatial_gamma", 2.0),
+                        clear_mask=clear_mask,
+                        clear_samples_zero=options.get("clear_samples_zero", True),
+                    )
+                    error = torch.sqrt(
+                        (prediction - gray_output.detach()).square()
+                        + self.pixel.epsilon**2
+                    ).mean(dim=1, keepdim=True)
+                    value = (error * output_weights).sum() / output_weights.sum().clamp_min(1e-6)
+                else:
+                    value = self.pixel(prediction, gray_output)
                 losses["gray_output"] = value
                 total = total + options["gray_output_weight"] * value
         losses["total"] = total

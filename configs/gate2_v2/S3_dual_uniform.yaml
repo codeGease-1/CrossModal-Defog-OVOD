@@ -1,0 +1,53 @@
+mode: student
+name: S3_dual_uniform
+active_teachers:
+- gray
+- clean
+data:
+  root: $SATEHAZE1K_ROOT
+  subsets: all
+  train_split: train
+  eval_split: val
+  split_manifest: split_manifest_seed42.json
+  crop_size: 256
+  clear_fraction: 0.05
+student:
+  base_dim: 32
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+teachers:
+  base_dim: 48
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+distillation:
+  edge_weight: 0.05
+  gray_teacher_features: true
+  deep_feature_weight: 0.1
+  clean_features: true
+  clean_feature_weight: 0.1
+  gray_output_weight: 0.1
+  gray_output_use_h_weight: true
+  use_h_guidance: true
+  spatial_beta: 0.0
+  spatial_tau: 0.35
+  spatial_gamma: 2.0
+  clear_samples_zero: false
+training:
+  seed: 42
+  epochs: 100
+  batch_size: 8
+  num_workers: 8
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  output_dir: runs/gate2_students_v2/S3_dual_uniform
+  resume: null
+teacher_checkpoints:
+  gray: runs/gate1_teachers/checkpoints/T_gray/best.pt
+  clean: runs/gate1_teachers/checkpoints/T_clean/best.pt
+fusion_checkpoint: runs/gate2_students_v2/calibration/fusion_calibrated.pt

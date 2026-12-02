@@ -166,7 +166,7 @@ class JointThreePriorFusion(nn.Module):
                 )
             )
         logits = self.fusion(torch.cat(features, dim=1))
-        weights = torch.softmax(logits, dim=1)
+        weights = 0.15 + 0.55 * torch.softmax(logits, dim=1)
         guidance = sum(
             weights[:, index : index + 1] * priors[index]
             for index in range(3)

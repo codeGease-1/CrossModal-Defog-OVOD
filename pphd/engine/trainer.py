@@ -254,11 +254,9 @@ class StudentDistillationTrainer:
         self.criterion.train()
         rgb, target, clear_mask = _to_device(batch, self.device)
         with torch.no_grad():
-            needs_guidance = (
-                "privileged" in self.teachers or "clean" in self.teachers
-            )
+            needs_guidance = bool(self.distillation.get("use_h_guidance", False))
             if needs_guidance and self.fusion is None:
-                raise ValueError("Active teacher configuration requires prior fusion")
+                raise ValueError("H-weighted distillation requires a calibrated prior fusion checkpoint")
             guidance = self.fusion(rgb) if needs_guidance else None
             teacher_values = {}
             if "privileged" in self.teachers:
@@ -527,14 +525,42 @@ def run_training(config_path: str | Path) -> None:
         }
         fusion = None
         all_teachers = {}
-        if active_names:
-            fusion, all_teachers = _teacher_suite(config)
-            fusion.to(device)
-            weights_path = os.path.expandvars(config["teacher_checkpoint"])
-            teacher_state = load_checkpoint(weights_path, device)
-            fusion.load_state_dict(teacher_state["fusion"])
-            for name, teacher in all_teachers.items():
-                teacher.load_state_dict(teacher_state["teachers"][name])
+        legacy_teacher_state = None
+        separate_checkpoints = config.get("teacher_checkpoints", {})
+        fusion_checkpoint = config.get("fusion_checkpoint")
+        legacy_checkpoint = config.get("teacher_checkpoint")
+        if active_names or fusion_checkpoint or legacy_checkpoint:
+            candidate_fusion, all_teachers = _teacher_suite(config)
+            if fusion_checkpoint or legacy_checkpoint:
+                fusion = candidate_fusion.to(device)
+            if legacy_checkpoint:
+                legacy_teacher_state = load_checkpoint(
+                    os.path.expandvars(legacy_checkpoint), device
+                )
+                if fusion is not None:
+                    fusion.load_state_dict(legacy_teacher_state["fusion"])
+            elif fusion_checkpoint:
+                fusion_state = load_checkpoint(
+                    os.path.expandvars(fusion_checkpoint), device
+                )
+                fusion.load_state_dict(fusion_state.get("fusion", fusion_state))
+
+            for name in active_names:
+                teacher = all_teachers[name]
+                if name in separate_checkpoints:
+                    teacher_state = load_checkpoint(
+                        os.path.expandvars(separate_checkpoints[name]), device
+                    )
+                    model_state = teacher_state.get("model")
+                    if model_state is None:
+                        model_state = teacher_state.get("teachers", {}).get(name)
+                    if model_state is None:
+                        raise ValueError(f"No model state found for teacher {name}")
+                    teacher.load_state_dict(model_state)
+                elif legacy_teacher_state is not None:
+                    teacher.load_state_dict(legacy_teacher_state["teachers"][name])
+                else:
+                    raise ValueError(f"No checkpoint configured for active teacher {name}")
         student, criterion = _student_and_criterion(config, teacher_channels)
         student.to(device)
         criterion.to(device)

@@ -1,0 +1,901 @@
+{
+  "base_head": "c3742f09afb54c101e25f50533e6256f22a5a7c5",
+  "branch": "v2-pphd-clean",
+  "calibration": {
+    "checkpoint": "runs/gate2_students_v2/calibration/fusion_calibrated.pt",
+    "epochs": 15,
+    "final_state_sha256": "1f99f1c45e11ec8ce719be06258ca4e7d0b1d222cc87d99cbaf3bed8c70b3130",
+    "first_epoch_loss": 0.04385770457413267,
+    "initial_state_sha256": "365dd6f48503901f3df3a6eecd33eea4a64dc69f1891e316c087ccd7cb94a022",
+    "last_epoch_loss": 0.0331529945171639,
+    "parameter_delta_l2": 6.938609600067139,
+    "parameters": 2459,
+    "scale_calibration": {
+      "color_median": 0.04643191769719124,
+      "contrast_median": 0.043931156396865845,
+      "k_color": 14.928248405456543,
+      "k_contrast": 15.778031349182129,
+      "train_input_images": 810,
+      "train_input_pixels": 212336640
+    },
+    "seconds": 56.373391058295965,
+    "steps": 1530,
+    "training_images": 810
+  },
+  "checkpoint_sha256": {
+    "G1_dual_uniform_no_thick": {
+      "best": "245e97ca65ea7c017df5e83f6c694df313996f89141568de562b2eb537e1adc1",
+      "last": "583e056eaf13e745b0bb7dbad701f139fc89c0d61311a2d0acaf11bb0f1ebf22"
+    },
+    "G2_dual_pphd_no_thick": {
+      "best": "60543d41a0f8d1999c27946de240b9a822ffc4ed669703002ecccf152de5b3e3",
+      "last": "ce53c322aacd27df49fda2809daebbe7df892afe9093904e2c491bd36740140f"
+    },
+    "S0_baseline": {
+      "best": "70ca5d6f6e41b7224e7e0f7d254bba5966a034fba8abf4b625bf1ef19478684c",
+      "last": "8391620e2ebb5a8d2d1d7cd8a88c64a4d07f943d710f2958075fe09a5bf71637"
+    },
+    "S1_clean_only": {
+      "best": "10653672cfe8966febc0f0d0a365ad28463e0130d71b4f3ab025256ad479bdb5",
+      "last": "4536a426c0452078ee5525f579627c8af759a91bfa38861a1b3ba9f8c2607a8d"
+    },
+    "S2_dehaze_only": {
+      "best": "19b358136d901bb8268f65e26a83849f87c741b1edfa099027d5cb36b7042692",
+      "last": "fbfc37e7a1b958688767e399be643301f77934b259c01a41825a0620104b9d8a"
+    },
+    "S3_dual_uniform": {
+      "best": "8c981436e997f1d8dc403e97e84a6b2409da4ec1a0c4ee3ce327f784e9e10118",
+      "last": "ebe1254e5412d43c0bb2f65aa49a7e5bd3860208b3529a01b4cc60eefe59f410"
+    },
+    "S4_dual_pphd": {
+      "best": "7ae639aa77055865b0188ecab5b9fec5785bc9095e46cf7982ef49a25719cb66",
+      "last": "da99f16f5ad0640dc8c168fb3d7f09369aeb475dfd62a53d982fb9c03980304d"
+    }
+  },
+  "date": "2026-12-02",
+  "export": {
+    "gpu_latency_ms": 2.450785469263792,
+    "max_absolute_error": {
+      "128x192": 0.0,
+      "256x256": 0.0
+    },
+    "output": "runs/gate2_students_v2/export/S4_dual_pphd.ts",
+    "parameter_report": {
+      "JointThreePriorFusion": 2459,
+      "PureRGBStudent": 1511814,
+      "T_clean": 3369219,
+      "T_gray": 3375795,
+      "T_priv": 3375795,
+      "T_rgb": 3375795
+    },
+    "parameters": 1511814
+  },
+  "fusion_test_diagnostics": {
+    "calibrated": {
+      "Moderate": {
+        "count": 45,
+        "h_max": 0.8410316109657288,
+        "h_mean": 0.43052002787590027,
+        "h_min": 0.0643492192029953,
+        "h_p10": 0.31445974111557007,
+        "h_p50": 0.4338606595993042,
+        "h_p90": 0.5367896556854248,
+        "prior_weight_max": [
+          0.15370748937129974,
+          0.6880326271057129,
+          0.6172184944152832
+        ],
+        "prior_weight_means": [
+          0.15109138190746307,
+          0.5091681480407715,
+          0.33974048495292664
+        ],
+        "prior_weight_min": [
+          0.15043072402477264,
+          0.23235075175762177,
+          0.16135813295841217
+        ]
+      },
+      "Thick": {
+        "count": 45,
+        "h_max": 0.8539475202560425,
+        "h_mean": 0.574881911277771,
+        "h_min": 0.10851061344146729,
+        "h_p10": 0.4485493302345276,
+        "h_p50": 0.5842173099517822,
+        "h_p90": 0.677903950214386,
+        "prior_weight_max": [
+          0.15028393268585205,
+          0.5176076889038086,
+          0.5563979744911194
+        ],
+        "prior_weight_means": [
+          0.1501750499010086,
+          0.40171873569488525,
+          0.44810622930526733
+        ],
+        "prior_weight_min": [
+          0.15008017420768738,
+          0.29346662759780884,
+          0.33222848176956177
+        ]
+      },
+      "Thin": {
+        "count": 45,
+        "h_max": 0.7874972820281982,
+        "h_mean": 0.4000067710876465,
+        "h_min": 0.09033182263374329,
+        "h_p10": 0.2617494761943817,
+        "h_p50": 0.39102089405059814,
+        "h_p90": 0.5382660031318665,
+        "prior_weight_max": [
+          0.15071702003479004,
+          0.6508156657218933,
+          0.33590367436408997
+        ],
+        "prior_weight_means": [
+          0.15047332644462585,
+          0.603169322013855,
+          0.24635738134384155
+        ],
+        "prior_weight_min": [
+          0.15034988522529602,
+          0.5137004852294922,
+          0.19866806268692017
+        ]
+      },
+      "checks": {
+        "all_weights_within_0.15_0.70": true,
+        "strict_h_monotonicity": true,
+        "weight_sums_close_to_one": true
+      }
+    },
+    "random_initialization": {
+      "Moderate": {
+        "count": 45,
+        "h_max": 0.8474400043487549,
+        "h_mean": 0.4635378420352936,
+        "h_min": 0.08049210906028748,
+        "h_p10": 0.3408103585243225,
+        "h_p50": 0.46256881952285767,
+        "h_p90": 0.5850518941879272,
+        "prior_weight_max": [
+          0.3333333432674408,
+          0.3333333432674408,
+          0.3333333432674408
+        ],
+        "prior_weight_means": [
+          0.333333283662796,
+          0.333333283662796,
+          0.333333283662796
+        ],
+        "prior_weight_min": [
+          0.3333333432674408,
+          0.3333333432674408,
+          0.3333333432674408
+        ]
+      },
+      "Thick": {
+        "count": 45,
+        "h_max": 0.8601884841918945,
+        "h_mean": 0.6331924200057983,
+        "h_min": 0.1528879851102829,
+        "h_p10": 0.5105999112129211,
+        "h_p50": 0.637991726398468,
+        "h_p90": 0.7493452429771423,
+        "prior_weight_max": [
+          0.3333333432674408,
+          0.3333333432674408,
+          0.3333333432674408
+        ],
+        "prior_weight_means": [
+          0.333333283662796,
+          0.333333283662796,
+          0.333333283662796
+        ],
+        "prior_weight_min": [
+          0.3333333432674408,
+          0.3333333432674408,
+          0.3333333432674408
+        ]
+      },
+      "Thin": {
+        "count": 45,
+        "h_max": 0.7858626842498779,
+        "h_mean": 0.44831961393356323,
+        "h_min": 0.13839343190193176,
+        "h_p10": 0.3300594091415405,
+        "h_p50": 0.43948817253112793,
+        "h_p90": 0.5731388330459595,
+        "prior_weight_max": [
+          0.3333333432674408,
+          0.3333333432674408,
+          0.3333333432674408
+        ],
+        "prior_weight_means": [
+          0.333333283662796,
+          0.333333283662796,
+          0.333333283662796
+        ],
+        "prior_weight_min": [
+          0.3333333432674408,
+          0.3333333432674408,
+          0.3333333432674408
+        ]
+      },
+      "checks": {
+        "all_weights_within_0.15_0.70": true,
+        "strict_h_monotonicity": true,
+        "weight_sums_close_to_one": true
+      }
+    }
+  },
+  "parameter_counts": {
+    "JointThreePriorFusion": 2459,
+    "PureRGBStudent": 1511814,
+    "T_clean": 3369219,
+    "T_gray": 3375795,
+    "T_priv": 3375795,
+    "T_rgb": 3375795
+  },
+  "source_files": [
+    "pphd/models/priors.py",
+    "pphd/losses/distill.py",
+    "pphd/engine/trainer.py",
+    "pphd/engine/export.py",
+    "configs/gate2_v2/",
+    "scripts/calibrate_gate2_fusion.py",
+    "scripts/evaluate_gate2_fusion.py",
+    "scripts/evaluate_gate2_students_v2.py",
+    "scripts/prepare_gate2_proxy_split.py",
+    "scripts/resolve_gate2_config.py",
+    "scripts/run_gate2_students_v2.sh"
+  ],
+  "split": {
+    "limitation": "The archive contains no per-image Thin/Moderate/Thick labels. G1/G2 use a deterministic train-only low-frequency residual proxy and are not official Leave-Thick-Out experiments.",
+    "original_manifest": "/root/gpufree-share/datasets/SateHaze1k/split_manifest_seed42.json",
+    "original_manifest_embedded_sha256": "4ed0fd03f6478206e5f2a3d253b74707deca46d2fa51bb2872c3f5dc951a1dc5",
+    "original_manifest_file_sha256": "04c1c5105c6ff926d9494c0fe256ef3f74e3a3ad8766cfa7c862faf003799879",
+    "proxy_grouping": {
+      "excluded_names": [
+        "065",
+        "490",
+        "523",
+        "318",
+        "369",
+        "146",
+        "466",
+        "056",
+        "306",
+        "623",
+        "061",
+        "689",
+        "311",
+        "361",
+        "418",
+        "432",
+        "346",
+        "138",
+        "307",
+        "015",
+        "391",
+        "148",
+        "144",
+        "063",
+        "653",
+        "384",
+        "350",
+        "395",
+        "066",
+        "487",
+        "505",
+        "595",
+        "137",
+        "020",
+        "231",
+        "529",
+        "421",
+        "672",
+        "394",
+        "330",
+        "403",
+        "520",
+        "372",
+        "156",
+        "362",
+        "145",
+        "454",
+        "237",
+        "222",
+        "629",
+        "214",
+        "387",
+        "147",
+        "494",
+        "223",
+        "339",
+        "488",
+        "166",
+        "500",
+        "551",
+        "657",
+        "314",
+        "029",
+        "476",
+        "447",
+        "624",
+        "553",
+        "482",
+        "317",
+        "161",
+        "049",
+        "448",
+        "154",
+        "379",
+        "517",
+        "142",
+        "584",
+        "665",
+        "130",
+        "152",
+        "003",
+        "549",
+        "543",
+        "359",
+        "024",
+        "580",
+        "397",
+        "320",
+        "367",
+        "589",
+        "392",
+        "114",
+        "552",
+        "213",
+        "506",
+        "669",
+        "112",
+        "645",
+        "630",
+        "700",
+        "501",
+        "638",
+        "021",
+        "663",
+        "588",
+        "571",
+        "240",
+        "209",
+        "023",
+        "120",
+        "547",
+        "603",
+        "591",
+        "514",
+        "109",
+        "207",
+        "673",
+        "563",
+        "548",
+        "242",
+        "690",
+        "129",
+        "554",
+        "558",
+        "685",
+        "525",
+        "113",
+        "568",
+        "682",
+        "675",
+        "401",
+        "607",
+        "557",
+        "132",
+        "386",
+        "008",
+        "502",
+        "612",
+        "121",
+        "527",
+        "536",
+        "579",
+        "014",
+        "632",
+        "210",
+        "542",
+        "567",
+        "389",
+        "018",
+        "006",
+        "556",
+        "662",
+        "032",
+        "621",
+        "124",
+        "528",
+        "521",
+        "013",
+        "574",
+        "596",
+        "597",
+        "625",
+        "538",
+        "697",
+        "546",
+        "002",
+        "560",
+        "131",
+        "539",
+        "010",
+        "025",
+        "011",
+        "572",
+        "127",
+        "012",
+        "640",
+        "583",
+        "217",
+        "670",
+        "116",
+        "016",
+        "513",
+        "650",
+        "576",
+        "642",
+        "598",
+        "677",
+        "627",
+        "641",
+        "022",
+        "545",
+        "009",
+        "565",
+        "660",
+        "119",
+        "600",
+        "615",
+        "562",
+        "019",
+        "106",
+        "606",
+        "668",
+        "004",
+        "555",
+        "540",
+        "561",
+        "005",
+        "535",
+        "652",
+        "694",
+        "027",
+        "643",
+        "570",
+        "569",
+        "101",
+        "017",
+        "534",
+        "659",
+        "001",
+        "541",
+        "201",
+        "622",
+        "544",
+        "616",
+        "118",
+        "103",
+        "688",
+        "586",
+        "030",
+        "533",
+        "601",
+        "526",
+        "102",
+        "512",
+        "125",
+        "107",
+        "679",
+        "691",
+        "133",
+        "111",
+        "635",
+        "646",
+        "126",
+        "692",
+        "631",
+        "530",
+        "509",
+        "599",
+        "110",
+        "225",
+        "227",
+        "524",
+        "510",
+        "658",
+        "649",
+        "613",
+        "676",
+        "608",
+        "656",
+        "637",
+        "122",
+        "661",
+        "123",
+        "108",
+        "515",
+        "667",
+        "503",
+        "664",
+        "117",
+        "628"
+      ],
+      "excluded_score_min": 0.2889091968536377,
+      "excluded_training_pairs": 270,
+      "interpretation": "training-only low-residual proxy, not official Thin/Moderate labels",
+      "score": "mean(abs(AvgPool15(input)-AvgPool15(target))) over each aligned training pair",
+      "selected_score_max": 0.2887272536754608,
+      "selected_training_pairs": 540,
+      "source_manifest": "/root/gpufree-share/datasets/SateHaze1k/split_manifest_seed42.json",
+      "source_manifest_sha256": "4ed0fd03f6478206e5f2a3d253b74707deca46d2fa51bb2872c3f5dc951a1dc5"
+    },
+    "proxy_manifest": "runs/gate2_students_v2/protocol/leavethick_proxy_manifest.json",
+    "proxy_manifest_embedded_sha256": "d9190501c2c9fe45a2e5467808c74c454e122a9199257ba5d185ea73f59429ea",
+    "proxy_manifest_file_sha256": "b428ed9493e18bc322ff83e742704928288fb2086cbdfd83f42b115e8202cc99",
+    "proxy_training_pairs": 540,
+    "proxy_validation_pairs": 90,
+    "train": 810,
+    "validation": 90
+  },
+  "student_test_metrics_best_last": {
+    "G1_dual_uniform_no_thick": {
+      "best": {
+        "Thick": {
+          "count": 45,
+          "psnr": 20.132160313924153,
+          "ssim": 0.7104963686731126
+        }
+      },
+      "last": {
+        "Thick": {
+          "count": 45,
+          "psnr": 19.734626939561632,
+          "ssim": 0.7122848523987664
+        }
+      }
+    },
+    "G2_dual_pphd_no_thick": {
+      "best": {
+        "Thick": {
+          "count": 45,
+          "psnr": 20.129077657063803,
+          "ssim": 0.7111525058746337
+        }
+      },
+      "last": {
+        "Thick": {
+          "count": 45,
+          "psnr": 19.3204771677653,
+          "ssim": 0.7083708061112298
+        }
+      }
+    },
+    "S0_baseline": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.092608896891274,
+          "ssim": 0.9140056954489814
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.16511274267126,
+          "ssim": 0.8203635493914286
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.718248070610894,
+          "ssim": 0.716539290216234
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.68448126051161,
+          "ssim": 0.8305456625090705
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.092608896891274,
+          "ssim": 0.9140056954489814
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.16511274267126,
+          "ssim": 0.8203635493914286
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.718248070610894,
+          "ssim": 0.716539290216234
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.68448126051161,
+          "ssim": 0.8305456625090705
+        }
+      }
+    },
+    "S1_clean_only": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.409605068630643,
+          "ssim": 0.9134469151496887
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.54834545276783,
+          "ssim": 0.8218798010437577
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.92132136027018,
+          "ssim": 0.7183614691098531
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.31410992940267,
+          "ssim": 0.8338310188717313
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.02695066663954,
+          "ssim": 0.9110432465871176
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 21.864252782751013,
+          "ssim": 0.8164980711760345
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 18.987066099378797,
+          "ssim": 0.7093704263369243
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.578741582234702,
+          "ssim": 0.8290805406040616
+        }
+      }
+    },
+    "S2_dehaze_only": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.922987111409505,
+          "ssim": 0.9174947871102227
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.70054394757306,
+          "ssim": 0.8310897513672157
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.36542354159885,
+          "ssim": 0.7331413255797492
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.81322118971083,
+          "ssim": 0.8426331414116753
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.460202111138237,
+          "ssim": 0.9174119710922242
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.11951106036151,
+          "ssim": 0.8270554092195299
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.340656789143882,
+          "ssim": 0.7275596963034736
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.55767428080241,
+          "ssim": 0.836194560262892
+        }
+      }
+    },
+    "S3_dual_uniform": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.4564454820421,
+          "ssim": 0.9179315977626377
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.38103150261773,
+          "ssim": 0.8278245042871546
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.604022852579753,
+          "ssim": 0.7269521660274929
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.082626173231336,
+          "ssim": 0.8385897490713331
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.291834937201607,
+          "ssim": 0.9176473021507263
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.216112617210104,
+          "ssim": 0.8258870186629119
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.48700688680013,
+          "ssim": 0.7231431537204318
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.869496027628582,
+          "ssim": 0.8368706001175774
+        }
+      }
+    },
+    "S4_dual_pphd": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.237171130710177,
+          "ssim": 0.9183329674932692
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.397179850825555,
+          "ssim": 0.8284958291936804
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.81603978474935,
+          "ssim": 0.7284274299939474
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.138328637017143,
+          "ssim": 0.8387270900938246
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.19125065273709,
+          "ssim": 0.9175050033463372
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.248068336204245,
+          "ssim": 0.8261242001144974
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.572815704345704,
+          "ssim": 0.7236286494466994
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.98013865152995,
+          "ssim": 0.8372389475504557
+        }
+      }
+    }
+  },
+  "teacher_checkpoints": {
+    "T_clean": {
+      "path": "runs/gate1_teachers/checkpoints/T_clean/best.pt",
+      "sha256": "154ee0f38721b310346522e1f93affc0a6c783a5ec2514244810b85208c546a6"
+    },
+    "T_gray": {
+      "path": "runs/gate1_teachers/checkpoints/T_gray/best.pt",
+      "sha256": "32023df29f9a49b127bb63cb04a164d1410ec79b2353f4b2977d6be7ffd0ecc5"
+    },
+    "T_rgb": {
+      "path": "runs/gate1_teachers/checkpoints/T_rgb/best.pt",
+      "sha256": "f6c92cb7052ac054000c77cf251f2d5af971b2360d64c7403c57995a8d4e7a48"
+    }
+  },
+  "test_set_status": "Official test set was previously exposed during Gate 1 and is reported as development-reference evaluation.",
+  "title": "PPHD Gate 2 v2 student distillation",
+  "training_summary": {
+    "G1_dual_uniform_no_thick": {
+      "best_validation_epoch": 98,
+      "best_validation_psnr": 23.759875276353625,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 23.332311397128635,
+      "peak_gpu_allocated_mib": 6221.89453125,
+      "peak_gpu_reserved_mib": 6714.0,
+      "steps": 6800,
+      "training_elapsed_seconds": 1248.665859658271
+    },
+    "G2_dual_pphd_no_thick": {
+      "best_validation_epoch": 98,
+      "best_validation_psnr": 23.735139931572807,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 23.130704572465685,
+      "peak_gpu_allocated_mib": 6221.89453125,
+      "peak_gpu_reserved_mib": 6714.0,
+      "steps": 6800,
+      "training_elapsed_seconds": 1287.1602930240333
+    },
+    "S0_baseline": {
+      "best_validation_epoch": 99,
+      "best_validation_psnr": 23.61158209906684,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 23.61158209906684,
+      "peak_gpu_allocated_mib": 5477.81494140625,
+      "peak_gpu_reserved_mib": 5800.0,
+      "steps": 10200,
+      "training_elapsed_seconds": 1518.2613602429628
+    },
+    "S1_clean_only": {
+      "best_validation_epoch": 97,
+      "best_validation_psnr": 23.712197960747613,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 23.25241341061062,
+      "peak_gpu_allocated_mib": 5843.65771484375,
+      "peak_gpu_reserved_mib": 6228.0,
+      "steps": 10200,
+      "training_elapsed_seconds": 1225.799926534295
+    },
+    "S2_dehaze_only": {
+      "best_validation_epoch": 90,
+      "best_validation_psnr": 24.67651409573025,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 24.03864091237386,
+      "peak_gpu_allocated_mib": 5855.5185546875,
+      "peak_gpu_reserved_mib": 6284.0,
+      "steps": 10200,
+      "training_elapsed_seconds": 1551.524351105094
+    },
+    "S3_dual_uniform": {
+      "best_validation_epoch": 97,
+      "best_validation_psnr": 24.648400179545085,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 24.535696919759115,
+      "peak_gpu_allocated_mib": 6221.89453125,
+      "peak_gpu_reserved_mib": 6706.0,
+      "steps": 10200,
+      "training_elapsed_seconds": 1602.6652106158435
+    },
+    "S4_dual_pphd": {
+      "best_validation_epoch": 98,
+      "best_validation_psnr": 24.685550944010416,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 24.567772420247397,
+      "peak_gpu_allocated_mib": 6221.89453125,
+      "peak_gpu_reserved_mib": 6706.0,
+      "steps": 10200,
+      "training_elapsed_seconds": 1956.7042326778173
+    }
+  }
+}
