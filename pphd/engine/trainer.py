@@ -9,6 +9,7 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader
 import yaml
+from PIL import Image
 
 from pphd.data import SateHaze1k
 from pphd.losses import PPHDDistillationLoss
@@ -126,13 +127,16 @@ def evaluate_teachers(fusion, teachers, loader, device) -> dict:
     with torch.inference_mode():
         for batch in loader:
             rgb, target, _ = _to_device(batch, device)
-            guidance = fusion(rgb)
-            predictions = {
-                "T_priv": teachers["privileged"](rgb, guidance),
-                "T_clean": teachers["clean"](target),
-                "T_rgb": teachers["rgb"](rgb),
-                "T_gray": teachers["gray"](rgb),
-            }
+            guidance = fusion(rgb) if "privileged" in teachers else None
+            predictions = {}
+            if "privileged" in teachers:
+                predictions["T_priv"] = teachers["privileged"](rgb, guidance)
+            if "clean" in teachers:
+                predictions["T_clean"] = teachers["clean"](target)
+            if "rgb" in teachers:
+                predictions["T_rgb"] = teachers["rgb"](rgb)
+            if "gray" in teachers:
+                predictions["T_gray"] = teachers["gray"](rgb)
             for name, prediction in predictions.items():
                 psnr, ssim = _metric_batch(prediction, target)
                 for index, subset in enumerate(batch["subset"]):
@@ -176,13 +180,16 @@ class TeacherTrainer:
             teacher.train()
         rgb, target, _ = _to_device(batch, self.device)
         self.optimizer.zero_grad(set_to_none=True)
-        guidance = self.fusion(rgb)
-        predictions = {
-            "privileged": self.teachers["privileged"](rgb, guidance),
-            "clean": self.teachers["clean"](target),
-            "rgb": self.teachers["rgb"](rgb),
-            "gray": self.teachers["gray"](rgb),
-        }
+        guidance = self.fusion(rgb) if "privileged" in self.teachers else None
+        predictions = {}
+        if "privileged" in self.teachers:
+            predictions["privileged"] = self.teachers["privileged"](rgb, guidance)
+        if "clean" in self.teachers:
+            predictions["clean"] = self.teachers["clean"](target)
+        if "rgb" in self.teachers:
+            predictions["rgb"] = self.teachers["rgb"](rgb)
+        if "gray" in self.teachers:
+            predictions["gray"] = self.teachers["gray"](rgb)
         losses = {}
         total = rgb.new_zeros(())
         for name, prediction in predictions.items():
@@ -339,6 +346,7 @@ def _loaders(config: dict):
     data_config = config["data"]
     root = os.path.expandvars(data_config["root"])
     subsets = data_config.get("subsets", "all")
+    split_manifest = data_config.get("split_manifest")
     train_set = SateHaze1k(
         root,
         split=data_config.get("train_split", "train"),
@@ -347,6 +355,7 @@ def _loaders(config: dict):
         augment=True,
         clear_fraction=data_config.get("clear_fraction", 0.05),
         seed=config.get("training", {}).get("seed", 42),
+        split_manifest=split_manifest,
     )
     eval_set = SateHaze1k(
         root,
@@ -355,6 +364,7 @@ def _loaders(config: dict):
         crop_size=None,
         augment=False,
         clear_fraction=0.0,
+        split_manifest=split_manifest,
     )
     training = config["training"]
     common = {
@@ -374,6 +384,66 @@ def _loaders(config: dict):
     )
     return train_loader, eval_loader
 
+
+
+def _calibrate_training_prior_scales(config: dict, fusion, device) -> dict:
+    data_config = config["data"]
+    dataset = SateHaze1k(
+        os.path.expandvars(data_config["root"]),
+        split=data_config.get("train_split", "train"),
+        subsets=data_config.get("subsets", "all"),
+        crop_size=None,
+        augment=False,
+        clear_fraction=0.0,
+        split_manifest=data_config.get("split_manifest"),
+    )
+    image_groups: dict[tuple[int, int], list[tuple]] = {}
+    total_pixels = 0
+    for sample in dataset.samples:
+        input_path = sample[0]
+        with Image.open(input_path) as image:
+            size = (image.height, image.width)
+        image_groups.setdefault(size, []).append(sample)
+        total_pixels += size[0] * size[1]
+
+    contrast_values = np.empty(total_pixels, dtype=np.float32)
+    color_values = np.empty(total_pixels, dtype=np.float32)
+    offset = 0
+    batch_size = config["training"].get("calibration_batch_size", 4)
+    fusion.eval()
+    with torch.inference_mode():
+        for (height, width), samples in image_groups.items():
+            for start in range(0, len(samples), batch_size):
+                group = samples[start : start + batch_size]
+                rgb = torch.stack(
+                    [dataset._read_rgb(sample[0]) for sample in group]
+                ).to(device)
+                contrast, color = fusion.fixed_priors.calibration_maps(rgb)
+                pixels = height * width
+                end = offset + len(group) * pixels
+                contrast_values[offset:end] = (
+                    contrast.reshape(-1).cpu().numpy()
+                )
+                color_values[offset:end] = color.reshape(-1).cpu().numpy()
+                offset = end
+
+    lower = (total_pixels - 1) // 2
+    upper = total_pixels // 2
+    contrast_values.partition((lower, upper))
+    color_values.partition((lower, upper))
+    contrast_median = float(
+        (contrast_values[lower] + contrast_values[upper]) * 0.5
+    )
+    color_median = float((color_values[lower] + color_values[upper]) * 0.5)
+    fusion.fixed_priors.set_scales(contrast_median, color_median)
+    return {
+        "train_input_images": len(dataset),
+        "train_input_pixels": total_pixels,
+        "contrast_median": contrast_median,
+        "color_median": color_median,
+        "k_contrast": float(fusion.fixed_priors.k_contrast),
+        "k_color": float(fusion.fixed_priors.k_color),
+    }
 
 def _seed_everything(seed: int) -> None:
     random.seed(seed)
@@ -399,12 +469,28 @@ def run_training(config_path: str | Path) -> None:
     output_dir = Path(os.path.expandvars(training["output_dir"]))
     log_path = output_dir / "metrics.jsonl"
     start_epoch = 0
+    scheduler = None
 
     if config["mode"] == "teachers":
-        fusion, teachers = _teacher_suite(config)
+        fusion, all_teachers = _teacher_suite(config)
+        selected_names = training.get("teacher_selection", list(all_teachers))
+        unknown = set(selected_names) - set(all_teachers)
+        if not selected_names or unknown:
+            raise ValueError(f"invalid teacher_selection: {sorted(unknown)}")
+        teachers = {name: all_teachers[name] for name in selected_names}
         fusion.to(device)
         for teacher in teachers.values():
             teacher.to(device)
+        if training.get("calibrate_prior_scales", False) and not training.get("resume"):
+            calibration = _calibrate_training_prior_scales(config, fusion, device)
+            print(
+                json.dumps(
+                    {"prior_calibration": calibration},
+                    ensure_ascii=False,
+                    sort_keys=True,
+                ),
+                flush=True,
+            )
         parameters = list(fusion.parameters()) + [
             parameter for model in teachers.values() for parameter in model.parameters()
         ]
@@ -413,10 +499,23 @@ def run_training(config_path: str | Path) -> None:
             lr=training.get("learning_rate", 2e-4),
             weight_decay=training.get("weight_decay", 1e-4),
         )
+        scheduler_config = training.get("scheduler")
+        if scheduler_config:
+            if scheduler_config.get("type", "cosine") != "cosine":
+                raise ValueError("only cosine learning-rate scheduling is supported")
+            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+                optimizer,
+                T_max=training.get("epochs", 100),
+                eta_min=scheduler_config.get("eta_min", 1e-6),
+            )
         trainer = TeacherTrainer(fusion, teachers, optimizer, device)
         if training.get("resume"):
             state = load_checkpoint(os.path.expandvars(training["resume"]), device)
             start_epoch = trainer.restore(state)
+            if scheduler is not None:
+                if "scheduler" not in state:
+                    raise ValueError("resume checkpoint has no scheduler state")
+                scheduler.load_state_dict(state["scheduler"])
     elif config["mode"] == "student":
         active_names = config.get("active_teachers", [])
         teacher_config = config.get("teachers", {})
@@ -463,7 +562,42 @@ def run_training(config_path: str | Path) -> None:
     else:
         raise ValueError("mode must be teachers or student")
 
+    teacher_metric_names = {
+        "privileged": "T_priv",
+        "clean": "T_clean",
+        "rgb": "T_rgb",
+        "gray": "T_gray",
+    }
+    selected_metric_names = {
+        key: teacher_metric_names[key]
+        for key in teachers
+    } if isinstance(trainer, TeacherTrainer) else {}
     best_psnr = float("-inf")
+    best_psnr_by_teacher = {
+        name: float("-inf") for name in selected_metric_names.values()
+    }
+    if training.get("resume"):
+        best_psnr = state.get("best_psnr", best_psnr)
+        best_psnr_by_teacher.update(state.get("best_psnr_by_teacher", {}))
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    if isinstance(trainer, TeacherTrainer):
+        initial_fusion_path = output_dir / "initial_fusion.pt"
+        if not training.get("resume") and not initial_fusion_path.exists():
+            initial_fusion = {
+                name: value.detach().cpu().clone()
+                for name, value in trainer.fusion.state_dict().items()
+            }
+            save_checkpoint(initial_fusion_path, {"fusion": initial_fusion})
+        elif training.get("resume") and not initial_fusion_path.exists():
+            raise FileNotFoundError(
+                f"cannot resume teacher training without {initial_fusion_path}"
+            )
+
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats(device)
+    run_started = time.perf_counter()
+
     for epoch in range(start_epoch, training.get("epochs", 100)):
         started = time.perf_counter()
         train_totals: dict[str, float] = {}
@@ -476,6 +610,7 @@ def run_training(config_path: str | Path) -> None:
         train_metrics = {
             name: value / max(1, batches) for name, value in train_totals.items()
         }
+        teacher_scores = {}
         if isinstance(trainer, StudentDistillationTrainer):
             eval_metrics = evaluate_student(trainer.student, eval_loader, device)
             mean_psnr = sum(row["psnr"] for row in eval_metrics.values()) / max(
@@ -485,24 +620,79 @@ def run_training(config_path: str | Path) -> None:
             eval_metrics = evaluate_teachers(
                 trainer.fusion, trainer.teachers, eval_loader, device
             )
-            privileged_metrics = eval_metrics.get("T_priv", {})
-            mean_psnr = sum(
-                row["psnr"] for row in privileged_metrics.values()
-            ) / max(1, len(privileged_metrics))
+            for metric_name in selected_metric_names.values():
+                subset_metrics = eval_metrics.get(metric_name, {})
+                scores = [row["psnr"] for row in subset_metrics.values()]
+                teacher_scores[metric_name] = (
+                    sum(scores) / len(scores) if scores else float("-inf")
+                )
+            if "T_priv" in teacher_scores:
+                mean_psnr = teacher_scores["T_priv"]
+            else:
+                mean_psnr = sum(teacher_scores.values()) / max(1, len(teacher_scores))
+
+        improved_global_best = mean_psnr > best_psnr
+        if improved_global_best:
+            best_psnr = mean_psnr
+
+        elapsed_seconds = time.perf_counter() - run_started
+        if torch.cuda.is_available():
+            peak_allocated_mib = torch.cuda.max_memory_allocated(device) / (1024**2)
+            peak_reserved_mib = torch.cuda.max_memory_reserved(device) / (1024**2)
+        else:
+            peak_allocated_mib = 0.0
+            peak_reserved_mib = 0.0
         record = {
             "epoch": epoch,
             "step": trainer.step,
             "device": str(device),
             "train": train_metrics,
             "evaluation_by_subset": eval_metrics,
+            "validation_overall_psnr_by_teacher": teacher_scores,
+            "learning_rate": trainer.optimizer.param_groups[0]["lr"],
             "epoch_seconds": time.perf_counter() - started,
+            "training_elapsed_seconds": elapsed_seconds,
+            "peak_gpu_allocated_mib": peak_allocated_mib,
+            "peak_gpu_reserved_mib": peak_reserved_mib,
         }
         print(json.dumps(record, ensure_ascii=False, sort_keys=True))
         _log_record(log_path, record)
+
+        if isinstance(trainer, TeacherTrainer):
+            for teacher_key, metric_name in selected_metric_names.items():
+                model = trainer.teachers[teacher_key]
+                artifact = {
+                    "teacher_name": metric_name,
+                    "epoch": epoch,
+                    "step": trainer.step,
+                    "model": {
+                        name: value.detach().cpu().clone()
+                        for name, value in model.state_dict().items()
+                    },
+                    "validation_by_subset": eval_metrics.get(metric_name, {}),
+                    "validation_overall_psnr": teacher_scores[metric_name],
+                }
+                if teacher_key == "privileged":
+                    artifact["fusion"] = {
+                        name: value.detach().cpu().clone()
+                        for name, value in trainer.fusion.state_dict().items()
+                    }
+                teacher_dir = output_dir / "checkpoints" / metric_name
+                save_checkpoint(teacher_dir / "last.pt", artifact)
+                if teacher_scores[metric_name] > best_psnr_by_teacher[metric_name]:
+                    best_psnr_by_teacher[metric_name] = teacher_scores[metric_name]
+                    artifact["best_validation_psnr"] = teacher_scores[metric_name]
+                    save_checkpoint(teacher_dir / "best.pt", artifact)
+
+        if scheduler is not None:
+            scheduler.step()
         state = trainer.checkpoint_state(epoch)
+        state["best_psnr"] = best_psnr
+        state["best_psnr_by_teacher"] = best_psnr_by_teacher
+        if scheduler is not None:
+            state["scheduler"] = scheduler.state_dict()
         save_checkpoint(output_dir / "checkpoints" / "last.pt", state)
-        if mean_psnr > best_psnr:
-            best_psnr = mean_psnr
+        if improved_global_best:
             save_checkpoint(output_dir / "checkpoints" / "best.pt", state)
 
 
