@@ -1,0 +1,209 @@
+import math
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+
+class CharbonnierLoss(nn.Module):
+    def __init__(self, epsilon: float = 1e-3) -> None:
+        super().__init__()
+        self.epsilon = epsilon
+
+    def forward(self, prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        return torch.sqrt((prediction - target).square() + self.epsilon**2).mean()
+
+
+def edge_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    pred_x = prediction[..., :, 1:] - prediction[..., :, :-1]
+    pred_y = prediction[..., 1:, :] - prediction[..., :-1, :]
+    target_x = target[..., :, 1:] - target[..., :, :-1]
+    target_y = target[..., 1:, :] - target[..., :-1, :]
+    return (pred_x - target_x).abs().mean() + (pred_y - target_y).abs().mean()
+
+
+def ssim_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    mu_x = F.avg_pool2d(prediction, 3, stride=1, padding=1)
+    mu_y = F.avg_pool2d(target, 3, stride=1, padding=1)
+    sigma_x = F.avg_pool2d(prediction.square(), 3, stride=1, padding=1) - mu_x.square()
+    sigma_y = F.avg_pool2d(target.square(), 3, stride=1, padding=1) - mu_y.square()
+    sigma_xy = F.avg_pool2d(prediction * target, 3, stride=1, padding=1) - mu_x * mu_y
+    c1, c2 = 0.01**2, 0.03**2
+    score = (
+        (2 * mu_x * mu_y + c1) * (2 * sigma_xy + c2)
+        / ((mu_x.square() + mu_y.square() + c1) * (sigma_x + sigma_y + c2))
+    )
+    return 1.0 - score.mean()
+
+
+def spatial_weight_map(
+    guidance: torch.Tensor,
+    beta: float = 2.0,
+    tau: float = 0.35,
+    gamma: float = 2.0,
+    clear_mask: torch.Tensor | None = None,
+    clear_samples_zero: bool = True,
+) -> torch.Tensor:
+    if guidance.ndim != 4 or guidance.shape[1] != 1:
+        raise ValueError("guidance must have shape [N, 1, H, W]")
+    if beta < 0 or not math.isfinite(beta) or gamma <= 0 or not math.isfinite(gamma):
+        raise ValueError("beta must be finite and nonnegative and gamma finite and positive")
+    if not 0.0 <= tau <= 1.0:
+        raise ValueError("tau must be between 0 and 1")
+    if beta == 0:
+        weights = torch.ones_like(guidance)
+    else:
+        excess = (guidance - tau).clamp_min(0.0)
+        unnormalized = 1.0 + beta * excess.pow(gamma)
+        weights = unnormalized / unnormalized.mean(dim=(-2, -1), keepdim=True)
+        constant = guidance.amax(dim=(-2, -1), keepdim=True) == guidance.amin(
+            dim=(-2, -1), keepdim=True
+        )
+        weights = torch.where(constant, torch.ones_like(weights), weights)
+    if clear_mask is not None and clear_samples_zero:
+        mask = clear_mask.to(device=weights.device, dtype=torch.bool).reshape(-1, 1, 1, 1)
+        weights = torch.where(mask, torch.zeros_like(weights), weights)
+    return weights
+
+
+class MiniKTM(nn.Sequential):
+    def __init__(self, input_channels: int, output_channels: int) -> None:
+        super().__init__(
+            nn.Conv2d(input_channels, output_channels, 1),
+            nn.GELU(),
+            nn.Conv2d(output_channels, output_channels, 1),
+        )
+
+
+def _normalized_cosine_loss(
+    prediction: torch.Tensor,
+    target: torch.Tensor,
+    spatial_weights: torch.Tensor | None = None,
+) -> torch.Tensor:
+    prediction = F.normalize(prediction, p=2, dim=1, eps=1e-6)
+    target = F.normalize(target.detach(), p=2, dim=1, eps=1e-6)
+    error = 1.0 - (prediction * target).sum(dim=1, keepdim=True)
+    if spatial_weights is not None:
+        spatial_weights = F.interpolate(
+            spatial_weights, size=error.shape[-2:], mode="bilinear", align_corners=False
+        )
+        return (error * spatial_weights).mean()
+    return error.mean()
+
+
+class PPHDDistillationLoss(nn.Module):
+    def __init__(
+        self,
+        student_channels: dict[str, int],
+        teacher_channels: dict[str, int],
+        options: dict | None = None,
+    ) -> None:
+        super().__init__()
+        options = options or {}
+        self.options = options
+        self.pixel = CharbonnierLoss(options.get("charbonnier_epsilon", 1e-3))
+        self.adapters = nn.ModuleDict()
+        for option, name in (
+            ("privileged_features", "privileged"),
+            ("rgb_teacher_features", "rgb"),
+            ("gray_teacher_features", "gray"),
+        ):
+            if options.get(option, False):
+                for key in ("enc_1", "bottleneck"):
+                    self.adapters[f"{name}_{key}"] = MiniKTM(
+                        student_channels[key], teacher_channels[key]
+                    )
+        if options.get("clean_features", False):
+            self.adapters["clean_dec_1"] = MiniKTM(
+                student_channels["dec_1"], teacher_channels["dec_1"]
+            )
+
+    def forward(
+        self,
+        prediction: torch.Tensor,
+        target: torch.Tensor,
+        student_features: dict[str, torch.Tensor] | None = None,
+        privileged_output: torch.Tensor | None = None,
+        privileged_features: dict[str, torch.Tensor] | None = None,
+        rgb_output: torch.Tensor | None = None,
+        rgb_features: dict[str, torch.Tensor] | None = None,
+        gray_output: torch.Tensor | None = None,
+        gray_features: dict[str, torch.Tensor] | None = None,
+        clean_features: dict[str, torch.Tensor] | None = None,
+        guidance: torch.Tensor | None = None,
+        clear_mask: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        options = self.options
+        losses = {"pixel": self.pixel(prediction, target)}
+        losses["edge"] = edge_loss(prediction, target)
+        total = losses["pixel"] + options.get("edge_weight", 0.05) * losses["edge"]
+        ssim_weight = options.get("ssim_weight", 0.0)
+        if ssim_weight:
+            losses["ssim"] = ssim_loss(prediction, target)
+            total = total + ssim_weight * losses["ssim"]
+        l1_weight = options.get("l1_weight", 0.0)
+        if l1_weight:
+            losses["l1"] = F.l1_loss(prediction, target)
+            total = total + l1_weight * losses["l1"]
+
+        if student_features is not None:
+            spatial_weights = None
+            if guidance is not None:
+                spatial_weights = spatial_weight_map(
+                    guidance,
+                    beta=options.get("spatial_beta", 2.0),
+                    tau=options.get("spatial_tau", 0.35),
+                    gamma=options.get("spatial_gamma", 2.0),
+                    clear_mask=clear_mask,
+                    clear_samples_zero=options.get("clear_samples_zero", True),
+                )
+            deep_sources = (
+                ("privileged", privileged_features, "privileged_features"),
+                ("rgb", rgb_features, "rgb_teacher_features"),
+                ("gray", gray_features, "gray_teacher_features"),
+            )
+            for name, teacher_features, enabled_key in deep_sources:
+                if teacher_features is None or not options.get(enabled_key, False):
+                    continue
+                for key in ("enc_1", "bottleneck"):
+                    value = _normalized_cosine_loss(
+                        self.adapters[f"{name}_{key}"](student_features[key]),
+                        teacher_features[key],
+                    )
+                    losses[f"{name}_{key}"] = value
+                    total = total + options.get("deep_feature_weight", 1.0) * value
+            if clean_features is not None and options.get("clean_features", False):
+                value = _normalized_cosine_loss(
+                    self.adapters["clean_dec_1"](student_features["dec_1"]),
+                    clean_features["dec_1"],
+                    spatial_weights,
+                )
+                losses["clean_dec_1"] = value
+                total = total + options.get("clean_feature_weight", 1.0) * value
+            if privileged_output is not None and options.get(
+                "privileged_output_weight", 0.0
+            ):
+                output_weights = spatial_weights if options.get(
+                    "privileged_output_use_h_weight", False
+                ) else None
+                if output_weights is None:
+                    value = self.pixel(prediction, privileged_output)
+                else:
+                    error = torch.sqrt(
+                        (prediction - privileged_output.detach()).square()
+                        + self.pixel.epsilon**2
+                    )
+                    denominator = output_weights.sum().clamp_min(1e-6) * error.shape[1]
+                    value = (error * output_weights).sum() / denominator
+                losses["privileged_output"] = value
+                total = total + options["privileged_output_weight"] * value
+            if rgb_output is not None and options.get("rgb_output_weight", 0.0):
+                value = self.pixel(prediction, rgb_output)
+                losses["rgb_output"] = value
+                total = total + options["rgb_output_weight"] * value
+            if gray_output is not None and options.get("gray_output_weight", 0.0):
+                value = self.pixel(prediction, gray_output)
+                losses["gray_output"] = value
+                total = total + options["gray_output_weight"] * value
+        losses["total"] = total
+        return losses
