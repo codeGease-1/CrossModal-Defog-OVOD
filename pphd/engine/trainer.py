@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 import yaml
 from PIL import Image
 
-from pphd.data import SateHaze1k
+from pphd.data import RICE, SateHaze1k
 from pphd.losses import PPHDDistillationLoss
 from pphd.losses.distill import CharbonnierLoss, edge_loss, ssim_loss
 from pphd.models import (
@@ -175,7 +175,10 @@ class TeacherTrainer:
         self.step = 0
 
     def train_step(self, batch: dict) -> dict[str, float]:
-        self.fusion.train()
+        if any(parameter.requires_grad for parameter in self.fusion.parameters()):
+            self.fusion.train()
+        else:
+            self.fusion.eval()
         for teacher in self.teachers.values():
             teacher.train()
         rgb, target, _ = _to_device(batch, self.device)
@@ -343,27 +346,32 @@ def _student_and_criterion(config: dict, teacher_channels: dict[str, int]):
 def _loaders(config: dict):
     data_config = config["data"]
     root = os.path.expandvars(data_config["root"])
+    dataset_kind = data_config.get("dataset", "satehaze1k").lower()
+    dataset_cls = RICE if dataset_kind == "rice" else SateHaze1k
     subsets = data_config.get("subsets", "all")
     split_manifest = data_config.get("split_manifest")
-    train_set = SateHaze1k(
-        root,
+    common_kwargs = {
+        "root": root,
+        "crop_size": data_config.get("crop_size", 256),
+        "clear_fraction": data_config.get("clear_fraction", 0.05),
+        "seed": config.get("training", {}).get("seed", 42),
+        "split_manifest": split_manifest,
+    }
+    if dataset_cls is SateHaze1k:
+        common_kwargs["subsets"] = subsets
+    train_set = dataset_cls(
         split=data_config.get("train_split", "train"),
-        subsets=subsets,
-        crop_size=data_config.get("crop_size", 256),
         augment=True,
-        clear_fraction=data_config.get("clear_fraction", 0.05),
-        seed=config.get("training", {}).get("seed", 42),
-        split_manifest=split_manifest,
+        **common_kwargs,
     )
-    eval_set = SateHaze1k(
-        root,
-        split=data_config.get("eval_split", "val"),
-        subsets=subsets,
-        crop_size=None,
-        augment=False,
-        clear_fraction=0.0,
-        split_manifest=split_manifest,
-    )
+    eval_kwargs = dict(common_kwargs)
+    eval_kwargs.update({
+        "split": data_config.get("eval_split", "val"),
+        "crop_size": None,
+        "augment": False,
+        "clear_fraction": 0.0,
+    })
+    eval_set = dataset_cls(**eval_kwargs)
     training = config["training"]
     common = {
         "batch_size": training.get("batch_size", 8),
@@ -386,15 +394,19 @@ def _loaders(config: dict):
 
 def _calibrate_training_prior_scales(config: dict, fusion, device) -> dict:
     data_config = config["data"]
-    dataset = SateHaze1k(
-        os.path.expandvars(data_config["root"]),
-        split=data_config.get("train_split", "train"),
-        subsets=data_config.get("subsets", "all"),
-        crop_size=None,
-        augment=False,
-        clear_fraction=0.0,
-        split_manifest=data_config.get("split_manifest"),
-    )
+    dataset_kind = data_config.get("dataset", "satehaze1k").lower()
+    dataset_cls = RICE if dataset_kind == "rice" else SateHaze1k
+    dataset_kwargs = {
+        "root": os.path.expandvars(data_config["root"]),
+        "split": data_config.get("train_split", "train"),
+        "crop_size": None,
+        "augment": False,
+        "clear_fraction": 0.0,
+        "split_manifest": data_config.get("split_manifest"),
+    }
+    if dataset_cls is SateHaze1k:
+        dataset_kwargs["subsets"] = data_config.get("subsets", "all")
+    dataset = dataset_cls(**dataset_kwargs)
     image_groups: dict[tuple[int, int], list[tuple]] = {}
     total_pixels = 0
     for sample in dataset.samples:
@@ -477,9 +489,16 @@ def run_training(config_path: str | Path) -> None:
             raise ValueError(f"invalid teacher_selection: {sorted(unknown)}")
         teachers = {name: all_teachers[name] for name in selected_names}
         fusion.to(device)
+        if training.get("fusion_checkpoint"):
+            fusion_state = load_checkpoint(
+                os.path.expandvars(training["fusion_checkpoint"]), device
+            )
+            fusion.load_state_dict(fusion_state.get("fusion", fusion_state))
+        if training.get("freeze_fusion", False):
+            freeze_module(fusion)
         for teacher in teachers.values():
             teacher.to(device)
-        if training.get("calibrate_prior_scales", False) and not training.get("resume"):
+        if training.get("calibrate_prior_scales", False) and not training.get("resume") and not training.get("fusion_checkpoint"):
             calibration = _calibrate_training_prior_scales(config, fusion, device)
             print(
                 json.dumps(
@@ -489,7 +508,9 @@ def run_training(config_path: str | Path) -> None:
                 ),
                 flush=True,
             )
-        parameters = list(fusion.parameters()) + [
+        parameters = [
+            parameter for parameter in fusion.parameters() if parameter.requires_grad
+        ] + [
             parameter for model in teachers.values() for parameter in model.parameters()
         ]
         optimizer = torch.optim.AdamW(

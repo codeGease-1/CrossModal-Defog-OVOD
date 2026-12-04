@@ -1,0 +1,2523 @@
+{
+  "format_version": 1,
+  "dataset": "RICE1",
+  "seed": 42,
+  "split_method": "sorted cloud/label pairs shuffled with random.Random(seed), 360 train / 40 val / 100 sealed test",
+  "source_archive": {
+    "path": "/root/gpufree-data/RICE_DATASET.zip",
+    "sha256": "014b3d6e9d8c0770327ffc0a0b64e9d83c15be8c66252afc111ae51d6348fb7d"
+  },
+  "counts": {
+    "all": 500,
+    "train": 360,
+    "val": 40,
+    "test": 100
+  },
+  "train": [
+    {
+      "name": "246",
+      "input": "RICE1/cloud/246.png",
+      "target": "RICE1/label/246.png"
+    },
+    {
+      "name": "443",
+      "input": "RICE1/cloud/443.png",
+      "target": "RICE1/label/443.png"
+    },
+    {
+      "name": "139",
+      "input": "RICE1/cloud/139.png",
+      "target": "RICE1/label/139.png"
+    },
+    {
+      "name": "239",
+      "input": "RICE1/cloud/239.png",
+      "target": "RICE1/label/239.png"
+    },
+    {
+      "name": "146",
+      "input": "RICE1/cloud/146.png",
+      "target": "RICE1/label/146.png"
+    },
+    {
+      "name": "163",
+      "input": "RICE1/cloud/163.png",
+      "target": "RICE1/label/163.png"
+    },
+    {
+      "name": "382",
+      "input": "RICE1/cloud/382.png",
+      "target": "RICE1/label/382.png"
+    },
+    {
+      "name": "287",
+      "input": "RICE1/cloud/287.png",
+      "target": "RICE1/label/287.png"
+    },
+    {
+      "name": "165",
+      "input": "RICE1/cloud/165.png",
+      "target": "RICE1/label/165.png"
+    },
+    {
+      "name": "399",
+      "input": "RICE1/cloud/399.png",
+      "target": "RICE1/label/399.png"
+    },
+    {
+      "name": "461",
+      "input": "RICE1/cloud/461.png",
+      "target": "RICE1/label/461.png"
+    },
+    {
+      "name": "472",
+      "input": "RICE1/cloud/472.png",
+      "target": "RICE1/label/472.png"
+    },
+    {
+      "name": "181",
+      "input": "RICE1/cloud/181.png",
+      "target": "RICE1/label/181.png"
+    },
+    {
+      "name": "292",
+      "input": "RICE1/cloud/292.png",
+      "target": "RICE1/label/292.png"
+    },
+    {
+      "name": "80",
+      "input": "RICE1/cloud/80.png",
+      "target": "RICE1/label/80.png"
+    },
+    {
+      "name": "151",
+      "input": "RICE1/cloud/151.png",
+      "target": "RICE1/label/151.png"
+    },
+    {
+      "name": "43",
+      "input": "RICE1/cloud/43.png",
+      "target": "RICE1/label/43.png"
+    },
+    {
+      "name": "245",
+      "input": "RICE1/cloud/245.png",
+      "target": "RICE1/label/245.png"
+    },
+    {
+      "name": "288",
+      "input": "RICE1/cloud/288.png",
+      "target": "RICE1/label/288.png"
+    },
+    {
+      "name": "324",
+      "input": "RICE1/cloud/324.png",
+      "target": "RICE1/label/324.png"
+    },
+    {
+      "name": "498",
+      "input": "RICE1/cloud/498.png",
+      "target": "RICE1/label/498.png"
+    },
+    {
+      "name": "387",
+      "input": "RICE1/cloud/387.png",
+      "target": "RICE1/label/387.png"
+    },
+    {
+      "name": "359",
+      "input": "RICE1/cloud/359.png",
+      "target": "RICE1/label/359.png"
+    },
+    {
+      "name": "449",
+      "input": "RICE1/cloud/449.png",
+      "target": "RICE1/label/449.png"
+    },
+    {
+      "name": "104",
+      "input": "RICE1/cloud/104.png",
+      "target": "RICE1/label/104.png"
+    },
+    {
+      "name": "65",
+      "input": "RICE1/cloud/65.png",
+      "target": "RICE1/label/65.png"
+    },
+    {
+      "name": "322",
+      "input": "RICE1/cloud/322.png",
+      "target": "RICE1/label/322.png"
+    },
+    {
+      "name": "303",
+      "input": "RICE1/cloud/303.png",
+      "target": "RICE1/label/303.png"
+    },
+    {
+      "name": "319",
+      "input": "RICE1/cloud/319.png",
+      "target": "RICE1/label/319.png"
+    },
+    {
+      "name": "289",
+      "input": "RICE1/cloud/289.png",
+      "target": "RICE1/label/289.png"
+    },
+    {
+      "name": "214",
+      "input": "RICE1/cloud/214.png",
+      "target": "RICE1/label/214.png"
+    },
+    {
+      "name": "244",
+      "input": "RICE1/cloud/244.png",
+      "target": "RICE1/label/244.png"
+    },
+    {
+      "name": "3",
+      "input": "RICE1/cloud/3.png",
+      "target": "RICE1/label/3.png"
+    },
+    {
+      "name": "135",
+      "input": "RICE1/cloud/135.png",
+      "target": "RICE1/label/135.png"
+    },
+    {
+      "name": "349",
+      "input": "RICE1/cloud/349.png",
+      "target": "RICE1/label/349.png"
+    },
+    {
+      "name": "117",
+      "input": "RICE1/cloud/117.png",
+      "target": "RICE1/label/117.png"
+    },
+    {
+      "name": "49",
+      "input": "RICE1/cloud/49.png",
+      "target": "RICE1/label/49.png"
+    },
+    {
+      "name": "16",
+      "input": "RICE1/cloud/16.png",
+      "target": "RICE1/label/16.png"
+    },
+    {
+      "name": "302",
+      "input": "RICE1/cloud/302.png",
+      "target": "RICE1/label/302.png"
+    },
+    {
+      "name": "234",
+      "input": "RICE1/cloud/234.png",
+      "target": "RICE1/label/234.png"
+    },
+    {
+      "name": "430",
+      "input": "RICE1/cloud/430.png",
+      "target": "RICE1/label/430.png"
+    },
+    {
+      "name": "294",
+      "input": "RICE1/cloud/294.png",
+      "target": "RICE1/label/294.png"
+    },
+    {
+      "name": "237",
+      "input": "RICE1/cloud/237.png",
+      "target": "RICE1/label/237.png"
+    },
+    {
+      "name": "258",
+      "input": "RICE1/cloud/258.png",
+      "target": "RICE1/label/258.png"
+    },
+    {
+      "name": "456",
+      "input": "RICE1/cloud/456.png",
+      "target": "RICE1/label/456.png"
+    },
+    {
+      "name": "223",
+      "input": "RICE1/cloud/223.png",
+      "target": "RICE1/label/223.png"
+    },
+    {
+      "name": "225",
+      "input": "RICE1/cloud/225.png",
+      "target": "RICE1/label/225.png"
+    },
+    {
+      "name": "392",
+      "input": "RICE1/cloud/392.png",
+      "target": "RICE1/label/392.png"
+    },
+    {
+      "name": "256",
+      "input": "RICE1/cloud/256.png",
+      "target": "RICE1/label/256.png"
+    },
+    {
+      "name": "251",
+      "input": "RICE1/cloud/251.png",
+      "target": "RICE1/label/251.png"
+    },
+    {
+      "name": "178",
+      "input": "RICE1/cloud/178.png",
+      "target": "RICE1/label/178.png"
+    },
+    {
+      "name": "185",
+      "input": "RICE1/cloud/185.png",
+      "target": "RICE1/label/185.png"
+    },
+    {
+      "name": "494",
+      "input": "RICE1/cloud/494.png",
+      "target": "RICE1/label/494.png"
+    },
+    {
+      "name": "371",
+      "input": "RICE1/cloud/371.png",
+      "target": "RICE1/label/371.png"
+    },
+    {
+      "name": "143",
+      "input": "RICE1/cloud/143.png",
+      "target": "RICE1/label/143.png"
+    },
+    {
+      "name": "278",
+      "input": "RICE1/cloud/278.png",
+      "target": "RICE1/label/278.png"
+    },
+    {
+      "name": "366",
+      "input": "RICE1/cloud/366.png",
+      "target": "RICE1/label/366.png"
+    },
+    {
+      "name": "216",
+      "input": "RICE1/cloud/216.png",
+      "target": "RICE1/label/216.png"
+    },
+    {
+      "name": "206",
+      "input": "RICE1/cloud/206.png",
+      "target": "RICE1/label/206.png"
+    },
+    {
+      "name": "420",
+      "input": "RICE1/cloud/420.png",
+      "target": "RICE1/label/420.png"
+    },
+    {
+      "name": "260",
+      "input": "RICE1/cloud/260.png",
+      "target": "RICE1/label/260.png"
+    },
+    {
+      "name": "431",
+      "input": "RICE1/cloud/431.png",
+      "target": "RICE1/label/431.png"
+    },
+    {
+      "name": "131",
+      "input": "RICE1/cloud/131.png",
+      "target": "RICE1/label/131.png"
+    },
+    {
+      "name": "242",
+      "input": "RICE1/cloud/242.png",
+      "target": "RICE1/label/242.png"
+    },
+    {
+      "name": "101",
+      "input": "RICE1/cloud/101.png",
+      "target": "RICE1/label/101.png"
+    },
+    {
+      "name": "182",
+      "input": "RICE1/cloud/182.png",
+      "target": "RICE1/label/182.png"
+    },
+    {
+      "name": "372",
+      "input": "RICE1/cloud/372.png",
+      "target": "RICE1/label/372.png"
+    },
+    {
+      "name": "268",
+      "input": "RICE1/cloud/268.png",
+      "target": "RICE1/label/268.png"
+    },
+    {
+      "name": "435",
+      "input": "RICE1/cloud/435.png",
+      "target": "RICE1/label/435.png"
+    },
+    {
+      "name": "57",
+      "input": "RICE1/cloud/57.png",
+      "target": "RICE1/label/57.png"
+    },
+    {
+      "name": "183",
+      "input": "RICE1/cloud/183.png",
+      "target": "RICE1/label/183.png"
+    },
+    {
+      "name": "70",
+      "input": "RICE1/cloud/70.png",
+      "target": "RICE1/label/70.png"
+    },
+    {
+      "name": "361",
+      "input": "RICE1/cloud/361.png",
+      "target": "RICE1/label/361.png"
+    },
+    {
+      "name": "404",
+      "input": "RICE1/cloud/404.png",
+      "target": "RICE1/label/404.png"
+    },
+    {
+      "name": "465",
+      "input": "RICE1/cloud/465.png",
+      "target": "RICE1/label/465.png"
+    },
+    {
+      "name": "466",
+      "input": "RICE1/cloud/466.png",
+      "target": "RICE1/label/466.png"
+    },
+    {
+      "name": "267",
+      "input": "RICE1/cloud/267.png",
+      "target": "RICE1/label/267.png"
+    },
+    {
+      "name": "4",
+      "input": "RICE1/cloud/4.png",
+      "target": "RICE1/label/4.png"
+    },
+    {
+      "name": "290",
+      "input": "RICE1/cloud/290.png",
+      "target": "RICE1/label/290.png"
+    },
+    {
+      "name": "212",
+      "input": "RICE1/cloud/212.png",
+      "target": "RICE1/label/212.png"
+    },
+    {
+      "name": "108",
+      "input": "RICE1/cloud/108.png",
+      "target": "RICE1/label/108.png"
+    },
+    {
+      "name": "103",
+      "input": "RICE1/cloud/103.png",
+      "target": "RICE1/label/103.png"
+    },
+    {
+      "name": "497",
+      "input": "RICE1/cloud/497.png",
+      "target": "RICE1/label/497.png"
+    },
+    {
+      "name": "32",
+      "input": "RICE1/cloud/32.png",
+      "target": "RICE1/label/32.png"
+    },
+    {
+      "name": "455",
+      "input": "RICE1/cloud/455.png",
+      "target": "RICE1/label/455.png"
+    },
+    {
+      "name": "481",
+      "input": "RICE1/cloud/481.png",
+      "target": "RICE1/label/481.png"
+    },
+    {
+      "name": "409",
+      "input": "RICE1/cloud/409.png",
+      "target": "RICE1/label/409.png"
+    },
+    {
+      "name": "179",
+      "input": "RICE1/cloud/179.png",
+      "target": "RICE1/label/179.png"
+    },
+    {
+      "name": "482",
+      "input": "RICE1/cloud/482.png",
+      "target": "RICE1/label/482.png"
+    },
+    {
+      "name": "121",
+      "input": "RICE1/cloud/121.png",
+      "target": "RICE1/label/121.png"
+    },
+    {
+      "name": "168",
+      "input": "RICE1/cloud/168.png",
+      "target": "RICE1/label/168.png"
+    },
+    {
+      "name": "264",
+      "input": "RICE1/cloud/264.png",
+      "target": "RICE1/label/264.png"
+    },
+    {
+      "name": "334",
+      "input": "RICE1/cloud/334.png",
+      "target": "RICE1/label/334.png"
+    },
+    {
+      "name": "285",
+      "input": "RICE1/cloud/285.png",
+      "target": "RICE1/label/285.png"
+    },
+    {
+      "name": "262",
+      "input": "RICE1/cloud/262.png",
+      "target": "RICE1/label/262.png"
+    },
+    {
+      "name": "184",
+      "input": "RICE1/cloud/184.png",
+      "target": "RICE1/label/184.png"
+    },
+    {
+      "name": "189",
+      "input": "RICE1/cloud/189.png",
+      "target": "RICE1/label/189.png"
+    },
+    {
+      "name": "476",
+      "input": "RICE1/cloud/476.png",
+      "target": "RICE1/label/476.png"
+    },
+    {
+      "name": "453",
+      "input": "RICE1/cloud/453.png",
+      "target": "RICE1/label/453.png"
+    },
+    {
+      "name": "238",
+      "input": "RICE1/cloud/238.png",
+      "target": "RICE1/label/238.png"
+    },
+    {
+      "name": "305",
+      "input": "RICE1/cloud/305.png",
+      "target": "RICE1/label/305.png"
+    },
+    {
+      "name": "424",
+      "input": "RICE1/cloud/424.png",
+      "target": "RICE1/label/424.png"
+    },
+    {
+      "name": "311",
+      "input": "RICE1/cloud/311.png",
+      "target": "RICE1/label/311.png"
+    },
+    {
+      "name": "416",
+      "input": "RICE1/cloud/416.png",
+      "target": "RICE1/label/416.png"
+    },
+    {
+      "name": "175",
+      "input": "RICE1/cloud/175.png",
+      "target": "RICE1/label/175.png"
+    },
+    {
+      "name": "39",
+      "input": "RICE1/cloud/39.png",
+      "target": "RICE1/label/39.png"
+    },
+    {
+      "name": "252",
+      "input": "RICE1/cloud/252.png",
+      "target": "RICE1/label/252.png"
+    },
+    {
+      "name": "452",
+      "input": "RICE1/cloud/452.png",
+      "target": "RICE1/label/452.png"
+    },
+    {
+      "name": "236",
+      "input": "RICE1/cloud/236.png",
+      "target": "RICE1/label/236.png"
+    },
+    {
+      "name": "380",
+      "input": "RICE1/cloud/380.png",
+      "target": "RICE1/label/380.png"
+    },
+    {
+      "name": "132",
+      "input": "RICE1/cloud/132.png",
+      "target": "RICE1/label/132.png"
+    },
+    {
+      "name": "451",
+      "input": "RICE1/cloud/451.png",
+      "target": "RICE1/label/451.png"
+    },
+    {
+      "name": "160",
+      "input": "RICE1/cloud/160.png",
+      "target": "RICE1/label/160.png"
+    },
+    {
+      "name": "194",
+      "input": "RICE1/cloud/194.png",
+      "target": "RICE1/label/194.png"
+    },
+    {
+      "name": "411",
+      "input": "RICE1/cloud/411.png",
+      "target": "RICE1/label/411.png"
+    },
+    {
+      "name": "9",
+      "input": "RICE1/cloud/9.png",
+      "target": "RICE1/label/9.png"
+    },
+    {
+      "name": "484",
+      "input": "RICE1/cloud/484.png",
+      "target": "RICE1/label/484.png"
+    },
+    {
+      "name": "240",
+      "input": "RICE1/cloud/240.png",
+      "target": "RICE1/label/240.png"
+    },
+    {
+      "name": "126",
+      "input": "RICE1/cloud/126.png",
+      "target": "RICE1/label/126.png"
+    },
+    {
+      "name": "318",
+      "input": "RICE1/cloud/318.png",
+      "target": "RICE1/label/318.png"
+    },
+    {
+      "name": "105",
+      "input": "RICE1/cloud/105.png",
+      "target": "RICE1/label/105.png"
+    },
+    {
+      "name": "339",
+      "input": "RICE1/cloud/339.png",
+      "target": "RICE1/label/339.png"
+    },
+    {
+      "name": "86",
+      "input": "RICE1/cloud/86.png",
+      "target": "RICE1/label/86.png"
+    },
+    {
+      "name": "308",
+      "input": "RICE1/cloud/308.png",
+      "target": "RICE1/label/308.png"
+    },
+    {
+      "name": "333",
+      "input": "RICE1/cloud/333.png",
+      "target": "RICE1/label/333.png"
+    },
+    {
+      "name": "46",
+      "input": "RICE1/cloud/46.png",
+      "target": "RICE1/label/46.png"
+    },
+    {
+      "name": "360",
+      "input": "RICE1/cloud/360.png",
+      "target": "RICE1/label/360.png"
+    },
+    {
+      "name": "277",
+      "input": "RICE1/cloud/277.png",
+      "target": "RICE1/label/277.png"
+    },
+    {
+      "name": "217",
+      "input": "RICE1/cloud/217.png",
+      "target": "RICE1/label/217.png"
+    },
+    {
+      "name": "390",
+      "input": "RICE1/cloud/390.png",
+      "target": "RICE1/label/390.png"
+    },
+    {
+      "name": "389",
+      "input": "RICE1/cloud/389.png",
+      "target": "RICE1/label/389.png"
+    },
+    {
+      "name": "10",
+      "input": "RICE1/cloud/10.png",
+      "target": "RICE1/label/10.png"
+    },
+    {
+      "name": "114",
+      "input": "RICE1/cloud/114.png",
+      "target": "RICE1/label/114.png"
+    },
+    {
+      "name": "89",
+      "input": "RICE1/cloud/89.png",
+      "target": "RICE1/label/89.png"
+    },
+    {
+      "name": "335",
+      "input": "RICE1/cloud/335.png",
+      "target": "RICE1/label/335.png"
+    },
+    {
+      "name": "167",
+      "input": "RICE1/cloud/167.png",
+      "target": "RICE1/label/167.png"
+    },
+    {
+      "name": "326",
+      "input": "RICE1/cloud/326.png",
+      "target": "RICE1/label/326.png"
+    },
+    {
+      "name": "381",
+      "input": "RICE1/cloud/381.png",
+      "target": "RICE1/label/381.png"
+    },
+    {
+      "name": "414",
+      "input": "RICE1/cloud/414.png",
+      "target": "RICE1/label/414.png"
+    },
+    {
+      "name": "73",
+      "input": "RICE1/cloud/73.png",
+      "target": "RICE1/label/73.png"
+    },
+    {
+      "name": "227",
+      "input": "RICE1/cloud/227.png",
+      "target": "RICE1/label/227.png"
+    },
+    {
+      "name": "53",
+      "input": "RICE1/cloud/53.png",
+      "target": "RICE1/label/53.png"
+    },
+    {
+      "name": "158",
+      "input": "RICE1/cloud/158.png",
+      "target": "RICE1/label/158.png"
+    },
+    {
+      "name": "26",
+      "input": "RICE1/cloud/26.png",
+      "target": "RICE1/label/26.png"
+    },
+    {
+      "name": "218",
+      "input": "RICE1/cloud/218.png",
+      "target": "RICE1/label/218.png"
+    },
+    {
+      "name": "228",
+      "input": "RICE1/cloud/228.png",
+      "target": "RICE1/label/228.png"
+    },
+    {
+      "name": "464",
+      "input": "RICE1/cloud/464.png",
+      "target": "RICE1/label/464.png"
+    },
+    {
+      "name": "350",
+      "input": "RICE1/cloud/350.png",
+      "target": "RICE1/label/350.png"
+    },
+    {
+      "name": "340",
+      "input": "RICE1/cloud/340.png",
+      "target": "RICE1/label/340.png"
+    },
+    {
+      "name": "69",
+      "input": "RICE1/cloud/69.png",
+      "target": "RICE1/label/69.png"
+    },
+    {
+      "name": "286",
+      "input": "RICE1/cloud/286.png",
+      "target": "RICE1/label/286.png"
+    },
+    {
+      "name": "229",
+      "input": "RICE1/cloud/229.png",
+      "target": "RICE1/label/229.png"
+    },
+    {
+      "name": "488",
+      "input": "RICE1/cloud/488.png",
+      "target": "RICE1/label/488.png"
+    },
+    {
+      "name": "348",
+      "input": "RICE1/cloud/348.png",
+      "target": "RICE1/label/348.png"
+    },
+    {
+      "name": "405",
+      "input": "RICE1/cloud/405.png",
+      "target": "RICE1/label/405.png"
+    },
+    {
+      "name": "68",
+      "input": "RICE1/cloud/68.png",
+      "target": "RICE1/label/68.png"
+    },
+    {
+      "name": "384",
+      "input": "RICE1/cloud/384.png",
+      "target": "RICE1/label/384.png"
+    },
+    {
+      "name": "113",
+      "input": "RICE1/cloud/113.png",
+      "target": "RICE1/label/113.png"
+    },
+    {
+      "name": "52",
+      "input": "RICE1/cloud/52.png",
+      "target": "RICE1/label/52.png"
+    },
+    {
+      "name": "116",
+      "input": "RICE1/cloud/116.png",
+      "target": "RICE1/label/116.png"
+    },
+    {
+      "name": "215",
+      "input": "RICE1/cloud/215.png",
+      "target": "RICE1/label/215.png"
+    },
+    {
+      "name": "312",
+      "input": "RICE1/cloud/312.png",
+      "target": "RICE1/label/312.png"
+    },
+    {
+      "name": "365",
+      "input": "RICE1/cloud/365.png",
+      "target": "RICE1/label/365.png"
+    },
+    {
+      "name": "356",
+      "input": "RICE1/cloud/356.png",
+      "target": "RICE1/label/356.png"
+    },
+    {
+      "name": "400",
+      "input": "RICE1/cloud/400.png",
+      "target": "RICE1/label/400.png"
+    },
+    {
+      "name": "369",
+      "input": "RICE1/cloud/369.png",
+      "target": "RICE1/label/369.png"
+    },
+    {
+      "name": "232",
+      "input": "RICE1/cloud/232.png",
+      "target": "RICE1/label/232.png"
+    },
+    {
+      "name": "281",
+      "input": "RICE1/cloud/281.png",
+      "target": "RICE1/label/281.png"
+    },
+    {
+      "name": "447",
+      "input": "RICE1/cloud/447.png",
+      "target": "RICE1/label/447.png"
+    },
+    {
+      "name": "457",
+      "input": "RICE1/cloud/457.png",
+      "target": "RICE1/label/457.png"
+    },
+    {
+      "name": "27",
+      "input": "RICE1/cloud/27.png",
+      "target": "RICE1/label/27.png"
+    },
+    {
+      "name": "28",
+      "input": "RICE1/cloud/28.png",
+      "target": "RICE1/label/28.png"
+    },
+    {
+      "name": "475",
+      "input": "RICE1/cloud/475.png",
+      "target": "RICE1/label/475.png"
+    },
+    {
+      "name": "110",
+      "input": "RICE1/cloud/110.png",
+      "target": "RICE1/label/110.png"
+    },
+    {
+      "name": "148",
+      "input": "RICE1/cloud/148.png",
+      "target": "RICE1/label/148.png"
+    },
+    {
+      "name": "166",
+      "input": "RICE1/cloud/166.png",
+      "target": "RICE1/label/166.png"
+    },
+    {
+      "name": "354",
+      "input": "RICE1/cloud/354.png",
+      "target": "RICE1/label/354.png"
+    },
+    {
+      "name": "133",
+      "input": "RICE1/cloud/133.png",
+      "target": "RICE1/label/133.png"
+    },
+    {
+      "name": "450",
+      "input": "RICE1/cloud/450.png",
+      "target": "RICE1/label/450.png"
+    },
+    {
+      "name": "63",
+      "input": "RICE1/cloud/63.png",
+      "target": "RICE1/label/63.png"
+    },
+    {
+      "name": "33",
+      "input": "RICE1/cloud/33.png",
+      "target": "RICE1/label/33.png"
+    },
+    {
+      "name": "259",
+      "input": "RICE1/cloud/259.png",
+      "target": "RICE1/label/259.png"
+    },
+    {
+      "name": "29",
+      "input": "RICE1/cloud/29.png",
+      "target": "RICE1/label/29.png"
+    },
+    {
+      "name": "74",
+      "input": "RICE1/cloud/74.png",
+      "target": "RICE1/label/74.png"
+    },
+    {
+      "name": "477",
+      "input": "RICE1/cloud/477.png",
+      "target": "RICE1/label/477.png"
+    },
+    {
+      "name": "159",
+      "input": "RICE1/cloud/159.png",
+      "target": "RICE1/label/159.png"
+    },
+    {
+      "name": "188",
+      "input": "RICE1/cloud/188.png",
+      "target": "RICE1/label/188.png"
+    },
+    {
+      "name": "78",
+      "input": "RICE1/cloud/78.png",
+      "target": "RICE1/label/78.png"
+    },
+    {
+      "name": "186",
+      "input": "RICE1/cloud/186.png",
+      "target": "RICE1/label/186.png"
+    },
+    {
+      "name": "275",
+      "input": "RICE1/cloud/275.png",
+      "target": "RICE1/label/275.png"
+    },
+    {
+      "name": "403",
+      "input": "RICE1/cloud/403.png",
+      "target": "RICE1/label/403.png"
+    },
+    {
+      "name": "358",
+      "input": "RICE1/cloud/358.png",
+      "target": "RICE1/label/358.png"
+    },
+    {
+      "name": "385",
+      "input": "RICE1/cloud/385.png",
+      "target": "RICE1/label/385.png"
+    },
+    {
+      "name": "60",
+      "input": "RICE1/cloud/60.png",
+      "target": "RICE1/label/60.png"
+    },
+    {
+      "name": "21",
+      "input": "RICE1/cloud/21.png",
+      "target": "RICE1/label/21.png"
+    },
+    {
+      "name": "316",
+      "input": "RICE1/cloud/316.png",
+      "target": "RICE1/label/316.png"
+    },
+    {
+      "name": "136",
+      "input": "RICE1/cloud/136.png",
+      "target": "RICE1/label/136.png"
+    },
+    {
+      "name": "152",
+      "input": "RICE1/cloud/152.png",
+      "target": "RICE1/label/152.png"
+    },
+    {
+      "name": "271",
+      "input": "RICE1/cloud/271.png",
+      "target": "RICE1/label/271.png"
+    },
+    {
+      "name": "479",
+      "input": "RICE1/cloud/479.png",
+      "target": "RICE1/label/479.png"
+    },
+    {
+      "name": "338",
+      "input": "RICE1/cloud/338.png",
+      "target": "RICE1/label/338.png"
+    },
+    {
+      "name": "327",
+      "input": "RICE1/cloud/327.png",
+      "target": "RICE1/label/327.png"
+    },
+    {
+      "name": "444",
+      "input": "RICE1/cloud/444.png",
+      "target": "RICE1/label/444.png"
+    },
+    {
+      "name": "97",
+      "input": "RICE1/cloud/97.png",
+      "target": "RICE1/label/97.png"
+    },
+    {
+      "name": "301",
+      "input": "RICE1/cloud/301.png",
+      "target": "RICE1/label/301.png"
+    },
+    {
+      "name": "95",
+      "input": "RICE1/cloud/95.png",
+      "target": "RICE1/label/95.png"
+    },
+    {
+      "name": "20",
+      "input": "RICE1/cloud/20.png",
+      "target": "RICE1/label/20.png"
+    },
+    {
+      "name": "115",
+      "input": "RICE1/cloud/115.png",
+      "target": "RICE1/label/115.png"
+    },
+    {
+      "name": "295",
+      "input": "RICE1/cloud/295.png",
+      "target": "RICE1/label/295.png"
+    },
+    {
+      "name": "204",
+      "input": "RICE1/cloud/204.png",
+      "target": "RICE1/label/204.png"
+    },
+    {
+      "name": "426",
+      "input": "RICE1/cloud/426.png",
+      "target": "RICE1/label/426.png"
+    },
+    {
+      "name": "445",
+      "input": "RICE1/cloud/445.png",
+      "target": "RICE1/label/445.png"
+    },
+    {
+      "name": "492",
+      "input": "RICE1/cloud/492.png",
+      "target": "RICE1/label/492.png"
+    },
+    {
+      "name": "362",
+      "input": "RICE1/cloud/362.png",
+      "target": "RICE1/label/362.png"
+    },
+    {
+      "name": "93",
+      "input": "RICE1/cloud/93.png",
+      "target": "RICE1/label/93.png"
+    },
+    {
+      "name": "439",
+      "input": "RICE1/cloud/439.png",
+      "target": "RICE1/label/439.png"
+    },
+    {
+      "name": "315",
+      "input": "RICE1/cloud/315.png",
+      "target": "RICE1/label/315.png"
+    },
+    {
+      "name": "50",
+      "input": "RICE1/cloud/50.png",
+      "target": "RICE1/label/50.png"
+    },
+    {
+      "name": "490",
+      "input": "RICE1/cloud/490.png",
+      "target": "RICE1/label/490.png"
+    },
+    {
+      "name": "122",
+      "input": "RICE1/cloud/122.png",
+      "target": "RICE1/label/122.png"
+    },
+    {
+      "name": "297",
+      "input": "RICE1/cloud/297.png",
+      "target": "RICE1/label/297.png"
+    },
+    {
+      "name": "71",
+      "input": "RICE1/cloud/71.png",
+      "target": "RICE1/label/71.png"
+    },
+    {
+      "name": "176",
+      "input": "RICE1/cloud/176.png",
+      "target": "RICE1/label/176.png"
+    },
+    {
+      "name": "423",
+      "input": "RICE1/cloud/423.png",
+      "target": "RICE1/label/423.png"
+    },
+    {
+      "name": "191",
+      "input": "RICE1/cloud/191.png",
+      "target": "RICE1/label/191.png"
+    },
+    {
+      "name": "82",
+      "input": "RICE1/cloud/82.png",
+      "target": "RICE1/label/82.png"
+    },
+    {
+      "name": "120",
+      "input": "RICE1/cloud/120.png",
+      "target": "RICE1/label/120.png"
+    },
+    {
+      "name": "375",
+      "input": "RICE1/cloud/375.png",
+      "target": "RICE1/label/375.png"
+    },
+    {
+      "name": "249",
+      "input": "RICE1/cloud/249.png",
+      "target": "RICE1/label/249.png"
+    },
+    {
+      "name": "54",
+      "input": "RICE1/cloud/54.png",
+      "target": "RICE1/label/54.png"
+    },
+    {
+      "name": "77",
+      "input": "RICE1/cloud/77.png",
+      "target": "RICE1/label/77.png"
+    },
+    {
+      "name": "468",
+      "input": "RICE1/cloud/468.png",
+      "target": "RICE1/label/468.png"
+    },
+    {
+      "name": "298",
+      "input": "RICE1/cloud/298.png",
+      "target": "RICE1/label/298.png"
+    },
+    {
+      "name": "473",
+      "input": "RICE1/cloud/473.png",
+      "target": "RICE1/label/473.png"
+    },
+    {
+      "name": "193",
+      "input": "RICE1/cloud/193.png",
+      "target": "RICE1/label/193.png"
+    },
+    {
+      "name": "432",
+      "input": "RICE1/cloud/432.png",
+      "target": "RICE1/label/432.png"
+    },
+    {
+      "name": "18",
+      "input": "RICE1/cloud/18.png",
+      "target": "RICE1/label/18.png"
+    },
+    {
+      "name": "56",
+      "input": "RICE1/cloud/56.png",
+      "target": "RICE1/label/56.png"
+    },
+    {
+      "name": "25",
+      "input": "RICE1/cloud/25.png",
+      "target": "RICE1/label/25.png"
+    },
+    {
+      "name": "314",
+      "input": "RICE1/cloud/314.png",
+      "target": "RICE1/label/314.png"
+    },
+    {
+      "name": "460",
+      "input": "RICE1/cloud/460.png",
+      "target": "RICE1/label/460.png"
+    },
+    {
+      "name": "141",
+      "input": "RICE1/cloud/141.png",
+      "target": "RICE1/label/141.png"
+    },
+    {
+      "name": "192",
+      "input": "RICE1/cloud/192.png",
+      "target": "RICE1/label/192.png"
+    },
+    {
+      "name": "284",
+      "input": "RICE1/cloud/284.png",
+      "target": "RICE1/label/284.png"
+    },
+    {
+      "name": "320",
+      "input": "RICE1/cloud/320.png",
+      "target": "RICE1/label/320.png"
+    },
+    {
+      "name": "279",
+      "input": "RICE1/cloud/279.png",
+      "target": "RICE1/label/279.png"
+    },
+    {
+      "name": "154",
+      "input": "RICE1/cloud/154.png",
+      "target": "RICE1/label/154.png"
+    },
+    {
+      "name": "79",
+      "input": "RICE1/cloud/79.png",
+      "target": "RICE1/label/79.png"
+    },
+    {
+      "name": "230",
+      "input": "RICE1/cloud/230.png",
+      "target": "RICE1/label/230.png"
+    },
+    {
+      "name": "23",
+      "input": "RICE1/cloud/23.png",
+      "target": "RICE1/label/23.png"
+    },
+    {
+      "name": "300",
+      "input": "RICE1/cloud/300.png",
+      "target": "RICE1/label/300.png"
+    },
+    {
+      "name": "478",
+      "input": "RICE1/cloud/478.png",
+      "target": "RICE1/label/478.png"
+    },
+    {
+      "name": "85",
+      "input": "RICE1/cloud/85.png",
+      "target": "RICE1/label/85.png"
+    },
+    {
+      "name": "91",
+      "input": "RICE1/cloud/91.png",
+      "target": "RICE1/label/91.png"
+    },
+    {
+      "name": "55",
+      "input": "RICE1/cloud/55.png",
+      "target": "RICE1/label/55.png"
+    },
+    {
+      "name": "197",
+      "input": "RICE1/cloud/197.png",
+      "target": "RICE1/label/197.png"
+    },
+    {
+      "name": "363",
+      "input": "RICE1/cloud/363.png",
+      "target": "RICE1/label/363.png"
+    },
+    {
+      "name": "495",
+      "input": "RICE1/cloud/495.png",
+      "target": "RICE1/label/495.png"
+    },
+    {
+      "name": "207",
+      "input": "RICE1/cloud/207.png",
+      "target": "RICE1/label/207.png"
+    },
+    {
+      "name": "337",
+      "input": "RICE1/cloud/337.png",
+      "target": "RICE1/label/337.png"
+    },
+    {
+      "name": "250",
+      "input": "RICE1/cloud/250.png",
+      "target": "RICE1/label/250.png"
+    },
+    {
+      "name": "441",
+      "input": "RICE1/cloud/441.png",
+      "target": "RICE1/label/441.png"
+    },
+    {
+      "name": "129",
+      "input": "RICE1/cloud/129.png",
+      "target": "RICE1/label/129.png"
+    },
+    {
+      "name": "34",
+      "input": "RICE1/cloud/34.png",
+      "target": "RICE1/label/34.png"
+    },
+    {
+      "name": "125",
+      "input": "RICE1/cloud/125.png",
+      "target": "RICE1/label/125.png"
+    },
+    {
+      "name": "459",
+      "input": "RICE1/cloud/459.png",
+      "target": "RICE1/label/459.png"
+    },
+    {
+      "name": "64",
+      "input": "RICE1/cloud/64.png",
+      "target": "RICE1/label/64.png"
+    },
+    {
+      "name": "417",
+      "input": "RICE1/cloud/417.png",
+      "target": "RICE1/label/417.png"
+    },
+    {
+      "name": "442",
+      "input": "RICE1/cloud/442.png",
+      "target": "RICE1/label/442.png"
+    },
+    {
+      "name": "107",
+      "input": "RICE1/cloud/107.png",
+      "target": "RICE1/label/107.png"
+    },
+    {
+      "name": "254",
+      "input": "RICE1/cloud/254.png",
+      "target": "RICE1/label/254.png"
+    },
+    {
+      "name": "406",
+      "input": "RICE1/cloud/406.png",
+      "target": "RICE1/label/406.png"
+    },
+    {
+      "name": "201",
+      "input": "RICE1/cloud/201.png",
+      "target": "RICE1/label/201.png"
+    },
+    {
+      "name": "425",
+      "input": "RICE1/cloud/425.png",
+      "target": "RICE1/label/425.png"
+    },
+    {
+      "name": "153",
+      "input": "RICE1/cloud/153.png",
+      "target": "RICE1/label/153.png"
+    },
+    {
+      "name": "306",
+      "input": "RICE1/cloud/306.png",
+      "target": "RICE1/label/306.png"
+    },
+    {
+      "name": "336",
+      "input": "RICE1/cloud/336.png",
+      "target": "RICE1/label/336.png"
+    },
+    {
+      "name": "30",
+      "input": "RICE1/cloud/30.png",
+      "target": "RICE1/label/30.png"
+    },
+    {
+      "name": "38",
+      "input": "RICE1/cloud/38.png",
+      "target": "RICE1/label/38.png"
+    },
+    {
+      "name": "419",
+      "input": "RICE1/cloud/419.png",
+      "target": "RICE1/label/419.png"
+    },
+    {
+      "name": "241",
+      "input": "RICE1/cloud/241.png",
+      "target": "RICE1/label/241.png"
+    },
+    {
+      "name": "190",
+      "input": "RICE1/cloud/190.png",
+      "target": "RICE1/label/190.png"
+    },
+    {
+      "name": "378",
+      "input": "RICE1/cloud/378.png",
+      "target": "RICE1/label/378.png"
+    },
+    {
+      "name": "433",
+      "input": "RICE1/cloud/433.png",
+      "target": "RICE1/label/433.png"
+    },
+    {
+      "name": "408",
+      "input": "RICE1/cloud/408.png",
+      "target": "RICE1/label/408.png"
+    },
+    {
+      "name": "401",
+      "input": "RICE1/cloud/401.png",
+      "target": "RICE1/label/401.png"
+    },
+    {
+      "name": "427",
+      "input": "RICE1/cloud/427.png",
+      "target": "RICE1/label/427.png"
+    },
+    {
+      "name": "174",
+      "input": "RICE1/cloud/174.png",
+      "target": "RICE1/label/174.png"
+    },
+    {
+      "name": "351",
+      "input": "RICE1/cloud/351.png",
+      "target": "RICE1/label/351.png"
+    },
+    {
+      "name": "317",
+      "input": "RICE1/cloud/317.png",
+      "target": "RICE1/label/317.png"
+    },
+    {
+      "name": "157",
+      "input": "RICE1/cloud/157.png",
+      "target": "RICE1/label/157.png"
+    },
+    {
+      "name": "156",
+      "input": "RICE1/cloud/156.png",
+      "target": "RICE1/label/156.png"
+    },
+    {
+      "name": "343",
+      "input": "RICE1/cloud/343.png",
+      "target": "RICE1/label/343.png"
+    },
+    {
+      "name": "48",
+      "input": "RICE1/cloud/48.png",
+      "target": "RICE1/label/48.png"
+    },
+    {
+      "name": "321",
+      "input": "RICE1/cloud/321.png",
+      "target": "RICE1/label/321.png"
+    },
+    {
+      "name": "137",
+      "input": "RICE1/cloud/137.png",
+      "target": "RICE1/label/137.png"
+    },
+    {
+      "name": "474",
+      "input": "RICE1/cloud/474.png",
+      "target": "RICE1/label/474.png"
+    },
+    {
+      "name": "436",
+      "input": "RICE1/cloud/436.png",
+      "target": "RICE1/label/436.png"
+    },
+    {
+      "name": "209",
+      "input": "RICE1/cloud/209.png",
+      "target": "RICE1/label/209.png"
+    },
+    {
+      "name": "124",
+      "input": "RICE1/cloud/124.png",
+      "target": "RICE1/label/124.png"
+    },
+    {
+      "name": "208",
+      "input": "RICE1/cloud/208.png",
+      "target": "RICE1/label/208.png"
+    },
+    {
+      "name": "24",
+      "input": "RICE1/cloud/24.png",
+      "target": "RICE1/label/24.png"
+    },
+    {
+      "name": "418",
+      "input": "RICE1/cloud/418.png",
+      "target": "RICE1/label/418.png"
+    },
+    {
+      "name": "396",
+      "input": "RICE1/cloud/396.png",
+      "target": "RICE1/label/396.png"
+    },
+    {
+      "name": "106",
+      "input": "RICE1/cloud/106.png",
+      "target": "RICE1/label/106.png"
+    },
+    {
+      "name": "323",
+      "input": "RICE1/cloud/323.png",
+      "target": "RICE1/label/323.png"
+    },
+    {
+      "name": "247",
+      "input": "RICE1/cloud/247.png",
+      "target": "RICE1/label/247.png"
+    },
+    {
+      "name": "374",
+      "input": "RICE1/cloud/374.png",
+      "target": "RICE1/label/374.png"
+    },
+    {
+      "name": "0",
+      "input": "RICE1/cloud/0.png",
+      "target": "RICE1/label/0.png"
+    },
+    {
+      "name": "342",
+      "input": "RICE1/cloud/342.png",
+      "target": "RICE1/label/342.png"
+    },
+    {
+      "name": "347",
+      "input": "RICE1/cloud/347.png",
+      "target": "RICE1/label/347.png"
+    },
+    {
+      "name": "172",
+      "input": "RICE1/cloud/172.png",
+      "target": "RICE1/label/172.png"
+    },
+    {
+      "name": "270",
+      "input": "RICE1/cloud/270.png",
+      "target": "RICE1/label/270.png"
+    },
+    {
+      "name": "410",
+      "input": "RICE1/cloud/410.png",
+      "target": "RICE1/label/410.png"
+    },
+    {
+      "name": "75",
+      "input": "RICE1/cloud/75.png",
+      "target": "RICE1/label/75.png"
+    },
+    {
+      "name": "458",
+      "input": "RICE1/cloud/458.png",
+      "target": "RICE1/label/458.png"
+    },
+    {
+      "name": "386",
+      "input": "RICE1/cloud/386.png",
+      "target": "RICE1/label/386.png"
+    },
+    {
+      "name": "235",
+      "input": "RICE1/cloud/235.png",
+      "target": "RICE1/label/235.png"
+    },
+    {
+      "name": "147",
+      "input": "RICE1/cloud/147.png",
+      "target": "RICE1/label/147.png"
+    },
+    {
+      "name": "331",
+      "input": "RICE1/cloud/331.png",
+      "target": "RICE1/label/331.png"
+    },
+    {
+      "name": "180",
+      "input": "RICE1/cloud/180.png",
+      "target": "RICE1/label/180.png"
+    },
+    {
+      "name": "329",
+      "input": "RICE1/cloud/329.png",
+      "target": "RICE1/label/329.png"
+    },
+    {
+      "name": "486",
+      "input": "RICE1/cloud/486.png",
+      "target": "RICE1/label/486.png"
+    },
+    {
+      "name": "1",
+      "input": "RICE1/cloud/1.png",
+      "target": "RICE1/label/1.png"
+    },
+    {
+      "name": "62",
+      "input": "RICE1/cloud/62.png",
+      "target": "RICE1/label/62.png"
+    },
+    {
+      "name": "170",
+      "input": "RICE1/cloud/170.png",
+      "target": "RICE1/label/170.png"
+    },
+    {
+      "name": "299",
+      "input": "RICE1/cloud/299.png",
+      "target": "RICE1/label/299.png"
+    },
+    {
+      "name": "487",
+      "input": "RICE1/cloud/487.png",
+      "target": "RICE1/label/487.png"
+    },
+    {
+      "name": "98",
+      "input": "RICE1/cloud/98.png",
+      "target": "RICE1/label/98.png"
+    },
+    {
+      "name": "59",
+      "input": "RICE1/cloud/59.png",
+      "target": "RICE1/label/59.png"
+    },
+    {
+      "name": "394",
+      "input": "RICE1/cloud/394.png",
+      "target": "RICE1/label/394.png"
+    },
+    {
+      "name": "462",
+      "input": "RICE1/cloud/462.png",
+      "target": "RICE1/label/462.png"
+    },
+    {
+      "name": "491",
+      "input": "RICE1/cloud/491.png",
+      "target": "RICE1/label/491.png"
+    },
+    {
+      "name": "150",
+      "input": "RICE1/cloud/150.png",
+      "target": "RICE1/label/150.png"
+    },
+    {
+      "name": "102",
+      "input": "RICE1/cloud/102.png",
+      "target": "RICE1/label/102.png"
+    },
+    {
+      "name": "353",
+      "input": "RICE1/cloud/353.png",
+      "target": "RICE1/label/353.png"
+    },
+    {
+      "name": "213",
+      "input": "RICE1/cloud/213.png",
+      "target": "RICE1/label/213.png"
+    },
+    {
+      "name": "341",
+      "input": "RICE1/cloud/341.png",
+      "target": "RICE1/label/341.png"
+    },
+    {
+      "name": "313",
+      "input": "RICE1/cloud/313.png",
+      "target": "RICE1/label/313.png"
+    },
+    {
+      "name": "463",
+      "input": "RICE1/cloud/463.png",
+      "target": "RICE1/label/463.png"
+    },
+    {
+      "name": "274",
+      "input": "RICE1/cloud/274.png",
+      "target": "RICE1/label/274.png"
+    },
+    {
+      "name": "276",
+      "input": "RICE1/cloud/276.png",
+      "target": "RICE1/label/276.png"
+    },
+    {
+      "name": "127",
+      "input": "RICE1/cloud/127.png",
+      "target": "RICE1/label/127.png"
+    },
+    {
+      "name": "373",
+      "input": "RICE1/cloud/373.png",
+      "target": "RICE1/label/373.png"
+    },
+    {
+      "name": "88",
+      "input": "RICE1/cloud/88.png",
+      "target": "RICE1/label/88.png"
+    },
+    {
+      "name": "61",
+      "input": "RICE1/cloud/61.png",
+      "target": "RICE1/label/61.png"
+    },
+    {
+      "name": "485",
+      "input": "RICE1/cloud/485.png",
+      "target": "RICE1/label/485.png"
+    },
+    {
+      "name": "169",
+      "input": "RICE1/cloud/169.png",
+      "target": "RICE1/label/169.png"
+    },
+    {
+      "name": "149",
+      "input": "RICE1/cloud/149.png",
+      "target": "RICE1/label/149.png"
+    },
+    {
+      "name": "12",
+      "input": "RICE1/cloud/12.png",
+      "target": "RICE1/label/12.png"
+    },
+    {
+      "name": "14",
+      "input": "RICE1/cloud/14.png",
+      "target": "RICE1/label/14.png"
+    },
+    {
+      "name": "325",
+      "input": "RICE1/cloud/325.png",
+      "target": "RICE1/label/325.png"
+    },
+    {
+      "name": "332",
+      "input": "RICE1/cloud/332.png",
+      "target": "RICE1/label/332.png"
+    },
+    {
+      "name": "161",
+      "input": "RICE1/cloud/161.png",
+      "target": "RICE1/label/161.png"
+    },
+    {
+      "name": "446",
+      "input": "RICE1/cloud/446.png",
+      "target": "RICE1/label/446.png"
+    },
+    {
+      "name": "483",
+      "input": "RICE1/cloud/483.png",
+      "target": "RICE1/label/483.png"
+    },
+    {
+      "name": "282",
+      "input": "RICE1/cloud/282.png",
+      "target": "RICE1/label/282.png"
+    },
+    {
+      "name": "367",
+      "input": "RICE1/cloud/367.png",
+      "target": "RICE1/label/367.png"
+    },
+    {
+      "name": "296",
+      "input": "RICE1/cloud/296.png",
+      "target": "RICE1/label/296.png"
+    },
+    {
+      "name": "368",
+      "input": "RICE1/cloud/368.png",
+      "target": "RICE1/label/368.png"
+    }
+  ],
+  "val": [
+    {
+      "name": "219",
+      "input": "RICE1/cloud/219.png",
+      "target": "RICE1/label/219.png"
+    },
+    {
+      "name": "346",
+      "input": "RICE1/cloud/346.png",
+      "target": "RICE1/label/346.png"
+    },
+    {
+      "name": "76",
+      "input": "RICE1/cloud/76.png",
+      "target": "RICE1/label/76.png"
+    },
+    {
+      "name": "211",
+      "input": "RICE1/cloud/211.png",
+      "target": "RICE1/label/211.png"
+    },
+    {
+      "name": "92",
+      "input": "RICE1/cloud/92.png",
+      "target": "RICE1/label/92.png"
+    },
+    {
+      "name": "496",
+      "input": "RICE1/cloud/496.png",
+      "target": "RICE1/label/496.png"
+    },
+    {
+      "name": "164",
+      "input": "RICE1/cloud/164.png",
+      "target": "RICE1/label/164.png"
+    },
+    {
+      "name": "309",
+      "input": "RICE1/cloud/309.png",
+      "target": "RICE1/label/309.png"
+    },
+    {
+      "name": "395",
+      "input": "RICE1/cloud/395.png",
+      "target": "RICE1/label/395.png"
+    },
+    {
+      "name": "280",
+      "input": "RICE1/cloud/280.png",
+      "target": "RICE1/label/280.png"
+    },
+    {
+      "name": "328",
+      "input": "RICE1/cloud/328.png",
+      "target": "RICE1/label/328.png"
+    },
+    {
+      "name": "40",
+      "input": "RICE1/cloud/40.png",
+      "target": "RICE1/label/40.png"
+    },
+    {
+      "name": "437",
+      "input": "RICE1/cloud/437.png",
+      "target": "RICE1/label/437.png"
+    },
+    {
+      "name": "440",
+      "input": "RICE1/cloud/440.png",
+      "target": "RICE1/label/440.png"
+    },
+    {
+      "name": "429",
+      "input": "RICE1/cloud/429.png",
+      "target": "RICE1/label/429.png"
+    },
+    {
+      "name": "36",
+      "input": "RICE1/cloud/36.png",
+      "target": "RICE1/label/36.png"
+    },
+    {
+      "name": "196",
+      "input": "RICE1/cloud/196.png",
+      "target": "RICE1/label/196.png"
+    },
+    {
+      "name": "128",
+      "input": "RICE1/cloud/128.png",
+      "target": "RICE1/label/128.png"
+    },
+    {
+      "name": "221",
+      "input": "RICE1/cloud/221.png",
+      "target": "RICE1/label/221.png"
+    },
+    {
+      "name": "283",
+      "input": "RICE1/cloud/283.png",
+      "target": "RICE1/label/283.png"
+    },
+    {
+      "name": "243",
+      "input": "RICE1/cloud/243.png",
+      "target": "RICE1/label/243.png"
+    },
+    {
+      "name": "83",
+      "input": "RICE1/cloud/83.png",
+      "target": "RICE1/label/83.png"
+    },
+    {
+      "name": "203",
+      "input": "RICE1/cloud/203.png",
+      "target": "RICE1/label/203.png"
+    },
+    {
+      "name": "123",
+      "input": "RICE1/cloud/123.png",
+      "target": "RICE1/label/123.png"
+    },
+    {
+      "name": "248",
+      "input": "RICE1/cloud/248.png",
+      "target": "RICE1/label/248.png"
+    },
+    {
+      "name": "413",
+      "input": "RICE1/cloud/413.png",
+      "target": "RICE1/label/413.png"
+    },
+    {
+      "name": "7",
+      "input": "RICE1/cloud/7.png",
+      "target": "RICE1/label/7.png"
+    },
+    {
+      "name": "355",
+      "input": "RICE1/cloud/355.png",
+      "target": "RICE1/label/355.png"
+    },
+    {
+      "name": "415",
+      "input": "RICE1/cloud/415.png",
+      "target": "RICE1/label/415.png"
+    },
+    {
+      "name": "99",
+      "input": "RICE1/cloud/99.png",
+      "target": "RICE1/label/99.png"
+    },
+    {
+      "name": "222",
+      "input": "RICE1/cloud/222.png",
+      "target": "RICE1/label/222.png"
+    },
+    {
+      "name": "66",
+      "input": "RICE1/cloud/66.png",
+      "target": "RICE1/label/66.png"
+    },
+    {
+      "name": "310",
+      "input": "RICE1/cloud/310.png",
+      "target": "RICE1/label/310.png"
+    },
+    {
+      "name": "467",
+      "input": "RICE1/cloud/467.png",
+      "target": "RICE1/label/467.png"
+    },
+    {
+      "name": "94",
+      "input": "RICE1/cloud/94.png",
+      "target": "RICE1/label/94.png"
+    },
+    {
+      "name": "493",
+      "input": "RICE1/cloud/493.png",
+      "target": "RICE1/label/493.png"
+    },
+    {
+      "name": "344",
+      "input": "RICE1/cloud/344.png",
+      "target": "RICE1/label/344.png"
+    },
+    {
+      "name": "177",
+      "input": "RICE1/cloud/177.png",
+      "target": "RICE1/label/177.png"
+    },
+    {
+      "name": "469",
+      "input": "RICE1/cloud/469.png",
+      "target": "RICE1/label/469.png"
+    },
+    {
+      "name": "379",
+      "input": "RICE1/cloud/379.png",
+      "target": "RICE1/label/379.png"
+    }
+  ],
+  "test": [
+    {
+      "name": "130",
+      "input": "RICE1/cloud/130.png",
+      "target": "RICE1/label/130.png"
+    },
+    {
+      "name": "397",
+      "input": "RICE1/cloud/397.png",
+      "target": "RICE1/label/397.png"
+    },
+    {
+      "name": "412",
+      "input": "RICE1/cloud/412.png",
+      "target": "RICE1/label/412.png"
+    },
+    {
+      "name": "72",
+      "input": "RICE1/cloud/72.png",
+      "target": "RICE1/label/72.png"
+    },
+    {
+      "name": "220",
+      "input": "RICE1/cloud/220.png",
+      "target": "RICE1/label/220.png"
+    },
+    {
+      "name": "407",
+      "input": "RICE1/cloud/407.png",
+      "target": "RICE1/label/407.png"
+    },
+    {
+      "name": "195",
+      "input": "RICE1/cloud/195.png",
+      "target": "RICE1/label/195.png"
+    },
+    {
+      "name": "261",
+      "input": "RICE1/cloud/261.png",
+      "target": "RICE1/label/261.png"
+    },
+    {
+      "name": "269",
+      "input": "RICE1/cloud/269.png",
+      "target": "RICE1/label/269.png"
+    },
+    {
+      "name": "173",
+      "input": "RICE1/cloud/173.png",
+      "target": "RICE1/label/173.png"
+    },
+    {
+      "name": "266",
+      "input": "RICE1/cloud/266.png",
+      "target": "RICE1/label/266.png"
+    },
+    {
+      "name": "391",
+      "input": "RICE1/cloud/391.png",
+      "target": "RICE1/label/391.png"
+    },
+    {
+      "name": "307",
+      "input": "RICE1/cloud/307.png",
+      "target": "RICE1/label/307.png"
+    },
+    {
+      "name": "58",
+      "input": "RICE1/cloud/58.png",
+      "target": "RICE1/label/58.png"
+    },
+    {
+      "name": "51",
+      "input": "RICE1/cloud/51.png",
+      "target": "RICE1/label/51.png"
+    },
+    {
+      "name": "144",
+      "input": "RICE1/cloud/144.png",
+      "target": "RICE1/label/144.png"
+    },
+    {
+      "name": "8",
+      "input": "RICE1/cloud/8.png",
+      "target": "RICE1/label/8.png"
+    },
+    {
+      "name": "499",
+      "input": "RICE1/cloud/499.png",
+      "target": "RICE1/label/499.png"
+    },
+    {
+      "name": "231",
+      "input": "RICE1/cloud/231.png",
+      "target": "RICE1/label/231.png"
+    },
+    {
+      "name": "454",
+      "input": "RICE1/cloud/454.png",
+      "target": "RICE1/label/454.png"
+    },
+    {
+      "name": "202",
+      "input": "RICE1/cloud/202.png",
+      "target": "RICE1/label/202.png"
+    },
+    {
+      "name": "402",
+      "input": "RICE1/cloud/402.png",
+      "target": "RICE1/label/402.png"
+    },
+    {
+      "name": "119",
+      "input": "RICE1/cloud/119.png",
+      "target": "RICE1/label/119.png"
+    },
+    {
+      "name": "13",
+      "input": "RICE1/cloud/13.png",
+      "target": "RICE1/label/13.png"
+    },
+    {
+      "name": "422",
+      "input": "RICE1/cloud/422.png",
+      "target": "RICE1/label/422.png"
+    },
+    {
+      "name": "187",
+      "input": "RICE1/cloud/187.png",
+      "target": "RICE1/label/187.png"
+    },
+    {
+      "name": "364",
+      "input": "RICE1/cloud/364.png",
+      "target": "RICE1/label/364.png"
+    },
+    {
+      "name": "265",
+      "input": "RICE1/cloud/265.png",
+      "target": "RICE1/label/265.png"
+    },
+    {
+      "name": "383",
+      "input": "RICE1/cloud/383.png",
+      "target": "RICE1/label/383.png"
+    },
+    {
+      "name": "388",
+      "input": "RICE1/cloud/388.png",
+      "target": "RICE1/label/388.png"
+    },
+    {
+      "name": "480",
+      "input": "RICE1/cloud/480.png",
+      "target": "RICE1/label/480.png"
+    },
+    {
+      "name": "233",
+      "input": "RICE1/cloud/233.png",
+      "target": "RICE1/label/233.png"
+    },
+    {
+      "name": "352",
+      "input": "RICE1/cloud/352.png",
+      "target": "RICE1/label/352.png"
+    },
+    {
+      "name": "134",
+      "input": "RICE1/cloud/134.png",
+      "target": "RICE1/label/134.png"
+    },
+    {
+      "name": "272",
+      "input": "RICE1/cloud/272.png",
+      "target": "RICE1/label/272.png"
+    },
+    {
+      "name": "155",
+      "input": "RICE1/cloud/155.png",
+      "target": "RICE1/label/155.png"
+    },
+    {
+      "name": "345",
+      "input": "RICE1/cloud/345.png",
+      "target": "RICE1/label/345.png"
+    },
+    {
+      "name": "31",
+      "input": "RICE1/cloud/31.png",
+      "target": "RICE1/label/31.png"
+    },
+    {
+      "name": "434",
+      "input": "RICE1/cloud/434.png",
+      "target": "RICE1/label/434.png"
+    },
+    {
+      "name": "118",
+      "input": "RICE1/cloud/118.png",
+      "target": "RICE1/label/118.png"
+    },
+    {
+      "name": "470",
+      "input": "RICE1/cloud/470.png",
+      "target": "RICE1/label/470.png"
+    },
+    {
+      "name": "22",
+      "input": "RICE1/cloud/22.png",
+      "target": "RICE1/label/22.png"
+    },
+    {
+      "name": "377",
+      "input": "RICE1/cloud/377.png",
+      "target": "RICE1/label/377.png"
+    },
+    {
+      "name": "257",
+      "input": "RICE1/cloud/257.png",
+      "target": "RICE1/label/257.png"
+    },
+    {
+      "name": "489",
+      "input": "RICE1/cloud/489.png",
+      "target": "RICE1/label/489.png"
+    },
+    {
+      "name": "263",
+      "input": "RICE1/cloud/263.png",
+      "target": "RICE1/label/263.png"
+    },
+    {
+      "name": "142",
+      "input": "RICE1/cloud/142.png",
+      "target": "RICE1/label/142.png"
+    },
+    {
+      "name": "273",
+      "input": "RICE1/cloud/273.png",
+      "target": "RICE1/label/273.png"
+    },
+    {
+      "name": "81",
+      "input": "RICE1/cloud/81.png",
+      "target": "RICE1/label/81.png"
+    },
+    {
+      "name": "90",
+      "input": "RICE1/cloud/90.png",
+      "target": "RICE1/label/90.png"
+    },
+    {
+      "name": "253",
+      "input": "RICE1/cloud/253.png",
+      "target": "RICE1/label/253.png"
+    },
+    {
+      "name": "45",
+      "input": "RICE1/cloud/45.png",
+      "target": "RICE1/label/45.png"
+    },
+    {
+      "name": "198",
+      "input": "RICE1/cloud/198.png",
+      "target": "RICE1/label/198.png"
+    },
+    {
+      "name": "17",
+      "input": "RICE1/cloud/17.png",
+      "target": "RICE1/label/17.png"
+    },
+    {
+      "name": "67",
+      "input": "RICE1/cloud/67.png",
+      "target": "RICE1/label/67.png"
+    },
+    {
+      "name": "255",
+      "input": "RICE1/cloud/255.png",
+      "target": "RICE1/label/255.png"
+    },
+    {
+      "name": "84",
+      "input": "RICE1/cloud/84.png",
+      "target": "RICE1/label/84.png"
+    },
+    {
+      "name": "42",
+      "input": "RICE1/cloud/42.png",
+      "target": "RICE1/label/42.png"
+    },
+    {
+      "name": "171",
+      "input": "RICE1/cloud/171.png",
+      "target": "RICE1/label/171.png"
+    },
+    {
+      "name": "47",
+      "input": "RICE1/cloud/47.png",
+      "target": "RICE1/label/47.png"
+    },
+    {
+      "name": "448",
+      "input": "RICE1/cloud/448.png",
+      "target": "RICE1/label/448.png"
+    },
+    {
+      "name": "100",
+      "input": "RICE1/cloud/100.png",
+      "target": "RICE1/label/100.png"
+    },
+    {
+      "name": "5",
+      "input": "RICE1/cloud/5.png",
+      "target": "RICE1/label/5.png"
+    },
+    {
+      "name": "471",
+      "input": "RICE1/cloud/471.png",
+      "target": "RICE1/label/471.png"
+    },
+    {
+      "name": "226",
+      "input": "RICE1/cloud/226.png",
+      "target": "RICE1/label/226.png"
+    },
+    {
+      "name": "37",
+      "input": "RICE1/cloud/37.png",
+      "target": "RICE1/label/37.png"
+    },
+    {
+      "name": "304",
+      "input": "RICE1/cloud/304.png",
+      "target": "RICE1/label/304.png"
+    },
+    {
+      "name": "2",
+      "input": "RICE1/cloud/2.png",
+      "target": "RICE1/label/2.png"
+    },
+    {
+      "name": "291",
+      "input": "RICE1/cloud/291.png",
+      "target": "RICE1/label/291.png"
+    },
+    {
+      "name": "87",
+      "input": "RICE1/cloud/87.png",
+      "target": "RICE1/label/87.png"
+    },
+    {
+      "name": "421",
+      "input": "RICE1/cloud/421.png",
+      "target": "RICE1/label/421.png"
+    },
+    {
+      "name": "398",
+      "input": "RICE1/cloud/398.png",
+      "target": "RICE1/label/398.png"
+    },
+    {
+      "name": "428",
+      "input": "RICE1/cloud/428.png",
+      "target": "RICE1/label/428.png"
+    },
+    {
+      "name": "19",
+      "input": "RICE1/cloud/19.png",
+      "target": "RICE1/label/19.png"
+    },
+    {
+      "name": "357",
+      "input": "RICE1/cloud/357.png",
+      "target": "RICE1/label/357.png"
+    },
+    {
+      "name": "11",
+      "input": "RICE1/cloud/11.png",
+      "target": "RICE1/label/11.png"
+    },
+    {
+      "name": "376",
+      "input": "RICE1/cloud/376.png",
+      "target": "RICE1/label/376.png"
+    },
+    {
+      "name": "330",
+      "input": "RICE1/cloud/330.png",
+      "target": "RICE1/label/330.png"
+    },
+    {
+      "name": "205",
+      "input": "RICE1/cloud/205.png",
+      "target": "RICE1/label/205.png"
+    },
+    {
+      "name": "199",
+      "input": "RICE1/cloud/199.png",
+      "target": "RICE1/label/199.png"
+    },
+    {
+      "name": "140",
+      "input": "RICE1/cloud/140.png",
+      "target": "RICE1/label/140.png"
+    },
+    {
+      "name": "111",
+      "input": "RICE1/cloud/111.png",
+      "target": "RICE1/label/111.png"
+    },
+    {
+      "name": "112",
+      "input": "RICE1/cloud/112.png",
+      "target": "RICE1/label/112.png"
+    },
+    {
+      "name": "293",
+      "input": "RICE1/cloud/293.png",
+      "target": "RICE1/label/293.png"
+    },
+    {
+      "name": "370",
+      "input": "RICE1/cloud/370.png",
+      "target": "RICE1/label/370.png"
+    },
+    {
+      "name": "138",
+      "input": "RICE1/cloud/138.png",
+      "target": "RICE1/label/138.png"
+    },
+    {
+      "name": "35",
+      "input": "RICE1/cloud/35.png",
+      "target": "RICE1/label/35.png"
+    },
+    {
+      "name": "6",
+      "input": "RICE1/cloud/6.png",
+      "target": "RICE1/label/6.png"
+    },
+    {
+      "name": "96",
+      "input": "RICE1/cloud/96.png",
+      "target": "RICE1/label/96.png"
+    },
+    {
+      "name": "41",
+      "input": "RICE1/cloud/41.png",
+      "target": "RICE1/label/41.png"
+    },
+    {
+      "name": "145",
+      "input": "RICE1/cloud/145.png",
+      "target": "RICE1/label/145.png"
+    },
+    {
+      "name": "438",
+      "input": "RICE1/cloud/438.png",
+      "target": "RICE1/label/438.png"
+    },
+    {
+      "name": "162",
+      "input": "RICE1/cloud/162.png",
+      "target": "RICE1/label/162.png"
+    },
+    {
+      "name": "200",
+      "input": "RICE1/cloud/200.png",
+      "target": "RICE1/label/200.png"
+    },
+    {
+      "name": "210",
+      "input": "RICE1/cloud/210.png",
+      "target": "RICE1/label/210.png"
+    },
+    {
+      "name": "224",
+      "input": "RICE1/cloud/224.png",
+      "target": "RICE1/label/224.png"
+    },
+    {
+      "name": "44",
+      "input": "RICE1/cloud/44.png",
+      "target": "RICE1/label/44.png"
+    },
+    {
+      "name": "109",
+      "input": "RICE1/cloud/109.png",
+      "target": "RICE1/label/109.png"
+    },
+    {
+      "name": "15",
+      "input": "RICE1/cloud/15.png",
+      "target": "RICE1/label/15.png"
+    },
+    {
+      "name": "393",
+      "input": "RICE1/cloud/393.png",
+      "target": "RICE1/label/393.png"
+    }
+  ],
+  "manifest_sha256": "0d9801f45def70ddffddc976164a37d2fe6b93da3ef993a531dd0e05cea3e147"
+}
