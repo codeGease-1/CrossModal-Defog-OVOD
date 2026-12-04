@@ -1,0 +1,285 @@
+{
+  "experiment": "T_priv_v3",
+  "protocol": "Gate 1 fair single-variable retraining with frozen calibrated JointThreePriorFusion",
+  "results": {
+    "test_pair_counts": {
+      "Thin": 45,
+      "Moderate": 45,
+      "Thick": 45
+    },
+    "fusion_checkpoint": "runs/gate2_students_v2/calibration/fusion_calibrated.pt",
+    "fusion_sha256_calibration": "1f99f1c45e11ec8ce719be06258ca4e7d0b1d222cc87d99cbaf3bed8c70b3130",
+    "fusion_sha256_loaded": "1f99f1c45e11ec8ce719be06258ca4e7d0b1d222cc87d99cbaf3bed8c70b3130",
+    "fusion_hash_unchanged": true,
+    "fusion_parameters": 2459,
+    "teacher_parameters": 3375795,
+    "training": {
+      "epochs": 100,
+      "fusion_checkpoint": "runs/gate2_students_v2/calibration/fusion_calibrated.pt",
+      "fusion_hash_unchanged": true,
+      "fusion_parameters": 2459,
+      "fusion_sha256_after": "1f99f1c45e11ec8ce719be06258ca4e7d0b1d222cc87d99cbaf3bed8c70b3130",
+      "fusion_sha256_before": "1f99f1c45e11ec8ce719be06258ca4e7d0b1d222cc87d99cbaf3bed8c70b3130",
+      "peak_gpu_allocated_mib": 4145.890625,
+      "peak_gpu_reserved_mib": 4412.0,
+      "teacher_parameters": 3375795,
+      "training_seconds": 1580.7302178209648
+    },
+    "teachers": {
+      "T_priv": {
+        "best": {
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 27.451483917236327,
+              "ssim": 0.9155870146221585
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 21.8778685675727,
+              "ssim": 0.7505802379714118
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 24.15712725321452,
+              "ssim": 0.8491722702980041
+            }
+          },
+          "overall": {
+            "count": 135,
+            "psnr": 24.49549324600785,
+            "ssim": 0.8384465076305249
+          },
+          "H_distribution": {
+            "Moderate": {
+              "mean": 0.43052002787590027,
+              "p10": 0.31445974111557007,
+              "p50": 0.4338606595993042,
+              "p90": 0.5367896556854248,
+              "min": 0.0643492192029953,
+              "max": 0.8410316109657288
+            },
+            "Thick": {
+              "mean": 0.574881911277771,
+              "p10": 0.4485493302345276,
+              "p50": 0.5842173099517822,
+              "p90": 0.677903950214386,
+              "min": 0.10851061344146729,
+              "max": 0.8539475202560425
+            },
+            "Thin": {
+              "mean": 0.4000067710876465,
+              "p10": 0.2617494761943817,
+              "p50": 0.39102089405059814,
+              "p90": 0.5382660031318665,
+              "min": 0.09033182263374329,
+              "max": 0.7874972820281982
+            }
+          },
+          "weight_mean": {
+            "Moderate": {
+              "DCP": 0.15109138190746307,
+              "contrast": 0.5091681480407715,
+              "color": 0.33974048495292664
+            },
+            "Thick": {
+              "DCP": 0.1501750499010086,
+              "contrast": 0.40171873569488525,
+              "color": 0.44810622930526733
+            },
+            "Thin": {
+              "DCP": 0.15047332644462585,
+              "contrast": 0.603169322013855,
+              "color": 0.24635738134384155
+            }
+          },
+          "checkpoint_path": "runs/gate1_tpriv_v3/checkpoints/best.pt",
+          "checkpoint_sha256": "226ec281c816b0d37ed7ccdbdea80148e8a556e3188d09f55c2e4676c5829fa5",
+          "epoch": 99
+        },
+        "last": {
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 27.451483917236327,
+              "ssim": 0.9155870146221585
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 21.8778685675727,
+              "ssim": 0.7505802379714118
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 24.15712725321452,
+              "ssim": 0.8491722702980041
+            }
+          },
+          "overall": {
+            "count": 135,
+            "psnr": 24.49549324600785,
+            "ssim": 0.8384465076305249
+          },
+          "H_distribution": {
+            "Moderate": {
+              "mean": 0.43052002787590027,
+              "p10": 0.31445974111557007,
+              "p50": 0.4338606595993042,
+              "p90": 0.5367896556854248,
+              "min": 0.0643492192029953,
+              "max": 0.8410316109657288
+            },
+            "Thick": {
+              "mean": 0.574881911277771,
+              "p10": 0.4485493302345276,
+              "p50": 0.5842173099517822,
+              "p90": 0.677903950214386,
+              "min": 0.10851061344146729,
+              "max": 0.8539475202560425
+            },
+            "Thin": {
+              "mean": 0.4000067710876465,
+              "p10": 0.2617494761943817,
+              "p50": 0.39102089405059814,
+              "p90": 0.5382660031318665,
+              "min": 0.09033182263374329,
+              "max": 0.7874972820281982
+            }
+          },
+          "weight_mean": {
+            "Moderate": {
+              "DCP": 0.15109138190746307,
+              "contrast": 0.5091681480407715,
+              "color": 0.33974048495292664
+            },
+            "Thick": {
+              "DCP": 0.1501750499010086,
+              "contrast": 0.40171873569488525,
+              "color": 0.44810622930526733
+            },
+            "Thin": {
+              "DCP": 0.15047332644462585,
+              "contrast": 0.603169322013855,
+              "color": 0.24635738134384155
+            }
+          },
+          "checkpoint_path": "runs/gate1_tpriv_v3/checkpoints/last.pt",
+          "checkpoint_sha256": "3cae480e1490392993be7268ef844f95fcc144173f3f24a32b49a78c151d0f0f",
+          "epoch": 99
+        }
+      },
+      "T_rgb": {
+        "best": {
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 25.87824838426378,
+              "ssim": 0.9153835084703233
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 21.77528389824761,
+              "ssim": 0.7542543941073947
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 24.22754046122233,
+              "ssim": 0.8530139764149983
+            }
+          },
+          "overall": {
+            "count": 135,
+            "psnr": 23.960357581244576,
+            "ssim": 0.8408839596642388
+          },
+          "checkpoint_path": "runs/gate1_teachers/checkpoints/T_rgb/best.pt",
+          "checkpoint_sha256": "f6c92cb7052ac054000c77cf251f2d5af971b2360d64c7403c57995a8d4e7a48",
+          "epoch": 99
+        },
+        "last": {
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 25.87824838426378,
+              "ssim": 0.9153835084703233
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 21.77528389824761,
+              "ssim": 0.7542543941073947
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 24.22754046122233,
+              "ssim": 0.8530139764149983
+            }
+          },
+          "overall": {
+            "count": 135,
+            "psnr": 23.960357581244576,
+            "ssim": 0.8408839596642388
+          },
+          "checkpoint_path": "runs/gate1_teachers/checkpoints/T_rgb/last.pt",
+          "checkpoint_sha256": "da61a2555fad80e45e449f8f809dfecf071c75ec34640abc4ad882927b56a440",
+          "epoch": 99
+        }
+      },
+      "T_gray": {
+        "best": {
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 26.475557327270508,
+              "ssim": 0.9141967389318678
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 21.4908021291097,
+              "ssim": 0.74736557536655
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 24.057245805528428,
+              "ssim": 0.8487348688973321
+            }
+          },
+          "overall": {
+            "count": 135,
+            "psnr": 24.007868420636214,
+            "ssim": 0.8367657277319166
+          },
+          "checkpoint_path": "runs/gate1_teachers/checkpoints/T_gray/best.pt",
+          "checkpoint_sha256": "32023df29f9a49b127bb63cb04a164d1410ec79b2353f4b2977d6be7ffd0ecc5",
+          "epoch": 96
+        },
+        "last": {
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 25.595105828179253,
+              "ssim": 0.9064419017897711
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 20.95870450337728,
+              "ssim": 0.746141439014011
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 22.633098559909396,
+              "ssim": 0.8433420287238227
+            }
+          },
+          "overall": {
+            "count": 135,
+            "psnr": 23.062302963821978,
+            "ssim": 0.8319751231758683
+          },
+          "checkpoint_path": "runs/gate1_teachers/checkpoints/T_gray/last.pt",
+          "checkpoint_sha256": "939355b4ee8b32d6ef982be5d3dc864b0f382e58408f46310544b3e9a8fbcbcc",
+          "epoch": 99
+        }
+      }
+    }
+  }
+}
