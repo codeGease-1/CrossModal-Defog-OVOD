@@ -82,6 +82,49 @@ def _high_frequency_features(features: torch.Tensor) -> torch.Tensor:
     return torch.cat((lh, hl, hh), dim=1)
 
 
+def _dwt_bands(features: torch.Tensor) -> tuple[torch.Tensor, ...]:
+    height, width = features.shape[-2:]
+    pad_bottom = height % 2
+    pad_right = width % 2
+    if pad_bottom or pad_right:
+        features = F.pad(features, (0, pad_right, 0, pad_bottom), mode="replicate")
+    bands = haar_dwt2d(features)
+    return tuple(band[..., : (height + 1) // 2, : (width + 1) // 2] for band in bands)
+
+
+def _weighted_charbonnier(
+    prediction: torch.Tensor,
+    target: torch.Tensor,
+    weights: torch.Tensor | None = None,
+    epsilon: float = 1e-3,
+) -> torch.Tensor:
+    error = torch.sqrt((prediction - target.detach()).square() + epsilon**2)
+    if weights is None:
+        return error.mean()
+    weighted = error.mean(dim=1, keepdim=True) * weights
+    return weighted.sum() / weights.sum().clamp_min(1e-6)
+
+
+def _frequency_guidance_weights(
+    guidance: torch.Tensor | None,
+    size: tuple[int, int],
+    clear_mask: torch.Tensor | None,
+    low_frequency: bool,
+) -> torch.Tensor | None:
+    if guidance is None:
+        return None
+    resized = F.interpolate(guidance.detach(), size=size, mode="bilinear", align_corners=False)
+    if low_frequency:
+        raw = 1.0 + resized
+    else:
+        raw = 1.0 + (1.0 - resized)
+    weights = raw / raw.mean(dim=(-2, -1), keepdim=True).clamp_min(1e-6)
+    if clear_mask is not None:
+        mask = clear_mask.to(device=weights.device, dtype=torch.bool).reshape(-1, 1, 1, 1)
+        weights = torch.where(mask, torch.ones_like(weights), weights)
+    return weights
+
+
 def _normalized_cosine_loss(
     prediction: torch.Tensor,
     target: torch.Tensor,
@@ -210,6 +253,33 @@ class PPHDDistillationLoss(nn.Module):
                 clean_scale = options.get("clean_hf_weight", 0.25) if options.get("clean_hf_only", False) else 1.0
                 total = total + options.get("clean_feature_weight", 1.0) * clean_scale * value
             if privileged_output is not None and options.get(
+                "privileged_output_frequency_split", False
+            ):
+                student_ll, _, _, _ = _dwt_bands(prediction)
+                teacher_ll, _, _, _ = _dwt_bands(privileged_output.detach())
+                lf_weights = _frequency_guidance_weights(
+                    guidance, student_ll.shape[-2:], clear_mask, low_frequency=True
+                )
+                value = _weighted_charbonnier(
+                    student_ll, teacher_ll, lf_weights, self.pixel.epsilon
+                )
+                losses["privileged_output_ll"] = value
+                total = total + options["privileged_output_weight"] * value
+                hf_gt_weight = options.get("lambda_hf_gt", 0.0)
+                if hf_gt_weight:
+                    _, student_lh, student_hl, student_hh = _dwt_bands(prediction)
+                    _, target_lh, target_hl, target_hh = _dwt_bands(target)
+                    student_hf = torch.cat((student_lh, student_hl, student_hh), dim=1)
+                    target_hf = torch.cat((target_lh, target_hl, target_hh), dim=1)
+                    hf_weights = _frequency_guidance_weights(
+                        guidance, student_hf.shape[-2:], clear_mask, low_frequency=False
+                    )
+                    value = _weighted_charbonnier(
+                        student_hf, target_hf, hf_weights, self.pixel.epsilon
+                    )
+                    losses["hf_gt"] = value
+                    total = total + hf_gt_weight * value
+            elif privileged_output is not None and options.get(
                 "privileged_output_weight", 0.0
             ):
                 output_weights = spatial_weights if options.get(
