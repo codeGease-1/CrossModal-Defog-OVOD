@@ -42,14 +42,14 @@ T_priv_v3 - T_rgb best delta: +0.2547 dB, SSIM +0.000353.
 
 ## Training resources
 
-| model | best epoch | elapsed seconds | peak allocated MiB | best-last PSNR |
+| model | best epoch | seconds | peak allocated MiB | best-last PSNR |
 |---|---:|---:|---:|---:|
-| T_rgb | recorded in checkpoint | 816.0 | 4140.1 | +0.9516 |
-| T_priv_v3 | recorded in checkpoint | 694.5 | 4142.4 | +0.5311 |
-| S0_baseline | 99 | recorded in log | recorded in log | -0.0699 |
-| E0_rgb_distill_ctrl | 99 | recorded in log | recorded in log | +0.1810 |
-| E1_priv_uniform | recorded in checkpoint | recorded in log | recorded in log | +0.0000 |
-| E2_priv_freq_H | recorded in checkpoint | recorded in log | recorded in log | +0.3732 |
+| E0_rgb_distill_ctrl | 98 | 720.9 | 5861.5 | +0.1810 |
+| E1_priv_uniform | 99 | 1044.1 | 5864.8 | +0.0000 |
+| E2_priv_freq_H | 98 | 674.6 | 5864.8 | +0.3732 |
+| S0_baseline | 94 | 460.1 | 5477.8 | -0.0699 |
+| T_priv_v3 | 97 | 694.5 | 4142.4 | +0.5311 |
+| T_rgb | 96 | 816.0 | 4140.1 | +0.9516 |
 
 All runs used CUDA, 100 epochs, learning rate 2e-4, and best selection on the 40-image validation split.
 
