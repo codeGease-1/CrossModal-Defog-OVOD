@@ -92,6 +92,21 @@ def test_haar_dwt_idwt_round_trip():
     assert (feature - reconstructed).abs().max().item() < 1e-5
 
 
+def test_clean_high_frequency_distillation_drops_low_frequency_gradient():
+    from pphd.losses.distill import _high_frequency_features
+
+    student = torch.rand(2, 8, 32, 48, requires_grad=True)
+    teacher = torch.rand(2, 8, 32, 48)
+    student_ll, *_ = haar_dwt2d(student)
+    student_ll.retain_grad()
+    loss = torch.nn.functional.mse_loss(
+        _high_frequency_features(student), _high_frequency_features(teacher)
+    )
+    loss.backward()
+    assert torch.isfinite(student.grad).all()
+    assert student_ll.grad is None
+
+
 def test_privileged_teacher_modulates_low_frequency_only():
     torch.manual_seed(4)
     teacher = PrivilegedTeacher(base_dim=8).eval()

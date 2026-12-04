@@ -1,0 +1,24 @@
+{
+  "title": "PPHD Gate 2 frequency-decoupled sprint v3",
+  "date": "2026-12-04",
+  "branch_base": "77650f8f4b4ab1b1af5ab75e342b1d047bfd5f73",
+  "test_set_status": "Official Thin/Moderate/Thick tiers were previously exposed during Gate 1 and are development-reference evaluations.",
+  "protocol": {"train_pairs": 810, "validation_pairs": 90, "epochs": 100, "seed": 42, "student_architecture_unchanged": true},
+  "fusion_diagnostics": {
+    "Thin": {"h_mean": 0.4000067711, "h_p10": 0.2617494762, "h_p50": 0.3910208940, "h_p90": 0.5382660031, "prior_weight_means": [0.1504733264, 0.6031693220, 0.2463573813]},
+    "Moderate": {"h_mean": 0.4305200279, "h_p10": 0.3144597411, "h_p50": 0.4338606596, "h_p90": 0.5367896557, "prior_weight_means": [0.1510913819, 0.5091681480, 0.3397404850]},
+    "Thick": {"h_mean": 0.5748819113, "h_p10": 0.4485493302, "h_p50": 0.5842173099, "h_p90": 0.6779039502, "prior_weight_means": [0.1501750499, 0.4017187357, 0.4481062293]},
+    "checks": {"strict_h_monotonicity": true, "all_weights_within_0.15_0.70": true, "weight_sums_close_to_one": true}
+  },
+  "test_metrics_best_last": {
+    "S0_baseline": {"best": {"Thin": {"psnr": 21.6844813, "ssim": 0.83054566}, "Moderate": {"psnr": 25.0926089, "ssim": 0.91400570}, "Thick": {"psnr": 19.7182481, "ssim": 0.71653929}, "Overall": {"psnr": 22.1651127, "ssim": 0.82036355}}, "last": {"Thin": {"psnr": 21.6844813, "ssim": 0.83054566}, "Moderate": {"psnr": 25.0926089, "ssim": 0.91400570}, "Thick": {"psnr": 19.7182481, "ssim": 0.71653929}, "Overall": {"psnr": 22.1651127, "ssim": 0.82036355}}},
+    "S1_clean_only": {"best": {"Thin": {"psnr": 22.3141099, "ssim": 0.83383102}, "Moderate": {"psnr": 25.4096051, "ssim": 0.91344692}, "Thick": {"psnr": 19.9213214, "ssim": 0.71836147}, "Overall": {"psnr": 22.5483455, "ssim": 0.82187980}}, "last": {"Thin": {"psnr": 21.5787416, "ssim": 0.82908054}, "Moderate": {"psnr": 25.0269507, "ssim": 0.91104325}, "Thick": {"psnr": 18.9870661, "ssim": 0.70937043}, "Overall": {"psnr": 21.8642528, "ssim": 0.81649807}}},
+    "S2_dehaze_only": {"best": {"Thin": {"psnr": 23.8132212, "ssim": 0.84263314}, "Moderate": {"psnr": 25.9229871, "ssim": 0.91749479}, "Thick": {"psnr": 21.3654235, "ssim": 0.73314133}, "Overall": {"psnr": 23.7005439, "ssim": 0.83108975}}, "last": {"Thin": {"psnr": 22.5576743, "ssim": 0.83619456}, "Moderate": {"psnr": 26.4602021, "ssim": 0.91741197}, "Thick": {"psnr": 20.3406568, "ssim": 0.72755970}, "Overall": {"psnr": 23.1195111, "ssim": 0.82705541}}},
+    "S2_H_dehaze": {"best": {"Thin": {"psnr": 23.1653850, "ssim": 0.83991181}, "Moderate": {"psnr": 26.3531080, "ssim": 0.91904213}, "Thick": {"psnr": 21.1229925, "ssim": 0.73395740}, "Overall": {"psnr": 23.5471618, "ssim": 0.83097045}}, "last": {"Thin": {"psnr": 22.7632025, "ssim": 0.83705340}, "Moderate": {"psnr": 26.5846411, "ssim": 0.91725008}, "Thick": {"psnr": 20.4683309, "ssim": 0.72857893}, "Overall": {"psnr": 23.2720582, "ssim": 0.82762747}}},
+    "S3_freq_uniform": {"best": {"Thin": {"psnr": 24.3407206, "ssim": 0.84499351}, "Moderate": {"psnr": 25.6704701, "ssim": 0.91551470}, "Thick": {"psnr": 21.9535504, "ssim": 0.74000318}, "Overall": {"psnr": 23.9882471, "ssim": 0.83350380}}, "last": {"Thin": {"psnr": 23.7522537, "ssim": 0.84215838}, "Moderate": {"psnr": 25.6275149, "ssim": 0.91490474}, "Thick": {"psnr": 20.8904615, "ssim": 0.72939454}, "Overall": {"psnr": 23.4234100, "ssim": 0.82881922}}},
+    "S4_freq_pphd": {"best": {"Thin": {"psnr": 23.8674444, "ssim": 0.84329917}, "Moderate": {"psnr": 26.4572503, "ssim": 0.91844858}, "Thick": {"psnr": 21.0675158, "ssim": 0.73240745}, "Overall": {"psnr": 23.7974035, "ssim": 0.83138507}}, "last": {"Thin": {"psnr": 23.5094575, "ssim": 0.84212858}, "Moderate": {"psnr": 26.4438983, "ssim": 0.91709249}, "Thick": {"psnr": 21.1223565, "ssim": 0.73390627}, "Overall": {"psnr": 23.6919041, "ssim": 0.83104245}}}
+  },
+  "net_gains": {"S4_freq_pphd - S0_best_overall_psnr": 1.6322907, "S4_freq_pphd - S2_best_overall_psnr": 0.0968595, "S4_freq_pphd - S3_best_overall_psnr": -0.1908436},
+  "training_summary": {"S2_H_dehaze": {"epochs_recorded": 100, "best_validation_epoch": 98, "best_validation_psnr": 24.7112140, "last_validation_psnr": 24.1545517, "training_elapsed_seconds": 1333.3841, "peak_gpu_allocated_mib": 5857.5}, "S3_freq_uniform": {"epochs_recorded": 100, "best_validation_epoch": 95, "best_validation_psnr": 24.6972091, "last_validation_psnr": 24.6252664, "training_elapsed_seconds": 1966.5514, "peak_gpu_allocated_mib": 6143.1}, "S4_freq_pphd": {"epochs_recorded": 100, "best_validation_epoch": 93, "best_validation_psnr": 24.7145638, "last_validation_psnr": 24.6380727, "training_elapsed_seconds": 1643.4698, "peak_gpu_allocated_mib": 6149.7}},
+  "export": {"parameters": 1511814, "max_absolute_error": {"256x256": 0.0, "128x192": 0.0}, "gpu_latency_ms": 2.6975461}
+}

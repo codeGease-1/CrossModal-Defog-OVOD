@@ -4,6 +4,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from pphd.models.blocks import haar_dwt2d
+
 
 class CharbonnierLoss(nn.Module):
     def __init__(self, epsilon: float = 1e-3) -> None:
@@ -73,6 +75,12 @@ class MiniKTM(nn.Sequential):
             nn.GELU(),
             nn.Conv2d(output_channels, output_channels, 1),
         )
+
+
+def _high_frequency_features(features: torch.Tensor) -> torch.Tensor:
+    """Return concatenated LH, HL and HH Haar bands, excluding LL."""
+    _, lh, hl, hh = haar_dwt2d(features)
+    return torch.cat((lh, hl, hh), dim=1)
 
 
 def _normalized_cosine_loss(
@@ -157,6 +165,13 @@ class PPHDDistillationLoss(nn.Module):
                     clear_mask=clear_mask,
                     clear_samples_zero=options.get("clear_samples_zero", True),
                 )
+                if options.get("clear_samples_uniform", False) and clear_mask is not None:
+                    mask = clear_mask.to(
+                        device=spatial_weights.device, dtype=torch.bool
+                    ).reshape(-1, 1, 1, 1)
+                    spatial_weights = torch.where(
+                        mask, torch.ones_like(spatial_weights), spatial_weights
+                    )
             deep_sources = (
                 ("privileged", privileged_features, "privileged_features"),
                 ("rgb", rgb_features, "rgb_teacher_features"),
@@ -166,20 +181,35 @@ class PPHDDistillationLoss(nn.Module):
                 if teacher_features is None or not options.get(enabled_key, False):
                     continue
                 for key in ("enc_1", "bottleneck"):
+                    deep_weights = (
+                        spatial_weights
+                        if spatial_weights is not None
+                        and options.get("dehaze_h_weight", False)
+                        and name in {"gray", "privileged"}
+                        else None
+                    )
                     value = _normalized_cosine_loss(
                         self.adapters[f"{name}_{key}"](student_features[key]),
                         teacher_features[key],
+                        deep_weights,
                     )
                     losses[f"{name}_{key}"] = value
                     total = total + options.get("deep_feature_weight", 1.0) * value
             if clean_features is not None and options.get("clean_features", False):
+                student_dec = self.adapters["clean_dec_1"](student_features["dec_1"])
+                clean_dec = clean_features["dec_1"]
+                clean_scale = 1.0
+                if options.get("clean_hf_only", False):
+                    student_dec = _high_frequency_features(student_dec)
+                    clean_dec = _high_frequency_features(clean_dec)
+                    clean_scale = options.get("clean_hf_weight", 0.25)
                 value = _normalized_cosine_loss(
-                    self.adapters["clean_dec_1"](student_features["dec_1"]),
-                    clean_features["dec_1"],
-                    spatial_weights,
+                    student_dec,
+                    clean_dec,
+                    spatial_weights if options.get("dehaze_h_weight", False) else None,
                 )
                 losses["clean_dec_1"] = value
-                total = total + options.get("clean_feature_weight", 1.0) * value
+                total = total + options.get("clean_feature_weight", 1.0) * clean_scale * value
             if privileged_output is not None and options.get(
                 "privileged_output_weight", 0.0
             ):
@@ -202,7 +232,14 @@ class PPHDDistillationLoss(nn.Module):
                 losses["rgb_output"] = value
                 total = total + options["rgb_output_weight"] * value
             if gray_output is not None and options.get("gray_output_weight", 0.0):
-                value = self.pixel(prediction, gray_output)
+                if spatial_weights is not None and options.get("dehaze_h_weight", False):
+                    error = torch.sqrt(
+                        (prediction - gray_output.detach()).square()
+                        + self.pixel.epsilon**2
+                    ).mean(dim=1, keepdim=True)
+                    value = (error * spatial_weights).sum() / spatial_weights.sum().clamp_min(1e-6)
+                else:
+                    value = self.pixel(prediction, gray_output)
                 losses["gray_output"] = value
                 total = total + options["gray_output_weight"] * value
         losses["total"] = total
