@@ -1,0 +1,11 @@
+{"dataset": "rice1", "model": "AOD-Net", "version": "best", "metrics": {"RICE1": {"count": 100, "psnr": 24.007743129730226, "ssim": 0.8451224607229233}, "Overall": {"count": 100, "psnr": 24.007743129730226, "ssim": 0.8451224607229233}}}
+{"dataset": "rice1", "model": "AOD-Net", "version": "last", "metrics": {"RICE1": {"count": 100, "psnr": 24.08347496032715, "ssim": 0.8472876018285751}, "Overall": {"count": 100, "psnr": 24.08347496032715, "ssim": 0.8472876018285751}}}
+{"dataset": "rice1", "model": "GridDehazeNet", "version": "best", "metrics": {"RICE1": {"count": 100, "psnr": 29.841695652008056, "ssim": 0.9262897020578384}, "Overall": {"count": 100, "psnr": 29.841695652008056, "ssim": 0.9262897020578384}}}
+{"dataset": "rice1", "model": "GridDehazeNet", "version": "last", "metrics": {"RICE1": {"count": 100, "psnr": 29.472994842529296, "ssim": 0.9279577922821045}, "Overall": {"count": 100, "psnr": 29.472994842529296, "ssim": 0.9279577922821045}}}
+{"dataset": "rice1", "model": "FFA-Net", "version": "best", "metrics": {"RICE1": {"count": 100, "psnr": 31.38424280166626, "ssim": 0.9384248346090317}, "Overall": {"count": 100, "psnr": 31.38424280166626, "ssim": 0.9384248346090317}}}
+{"dataset": "rice1", "model": "FFA-Net", "version": "last", "metrics": {"RICE1": {"count": 100, "psnr": 30.499646682739257, "ssim": 0.9360847717523575}, "Overall": {"count": 100, "psnr": 30.499646682739257, "ssim": 0.9360847717523575}}}
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{"dataset": "rice1", "model": "DehazeFormer-S", "version": "best", "metrics": {"RICE1": {"count": 100, "psnr": 32.21846700668335, "ssim": 0.9277831524610519}, "Overall": {"count": 100, "psnr": 32.21846700668335, "ssim": 0.9277831524610519}}}
+{"dataset": "rice1", "model": "DehazeFormer-S", "version": "last", "metrics": {"RICE1": {"count": 100, "psnr": 31.02471700668335, "ssim": 0.9255266857147216}, "Overall": {"count": 100, "psnr": 31.02471700668335, "ssim": 0.9255266857147216}}}
+Wrote runs/sota_and_figs/rice1_test_metrics.json

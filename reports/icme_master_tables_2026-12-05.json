@@ -1041,15 +1041,15 @@
       },
       {
         "png": "reports/paper_figures/fig_qualitative_rice1.png",
-        "png_bytes": 1718915,
+        "png_bytes": 3142767,
         "pdf": "reports/paper_figures/fig_qualitative_rice1.pdf",
-        "pdf_bytes": 308236
+        "pdf_bytes": 606075
       },
       {
         "png": "reports/paper_figures/fig_qualitative_satehaze1k.png",
-        "png_bytes": 5001583,
+        "png_bytes": 9952603,
         "pdf": "reports/paper_figures/fig_qualitative_satehaze1k.pdf",
-        "pdf_bytes": 806305
+        "pdf_bytes": 1728316
       }
     ],
     "qualitative_samples": {

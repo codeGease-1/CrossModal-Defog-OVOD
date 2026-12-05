@@ -132,7 +132,8 @@ def roi_box(image, size=96):
 def qualitative(dataset,result_path,name):
     best,rows=select_samples(dataset,result_path,['Moderate','Thick'] if dataset=='satehaze1k' else ['RICE1'])
     labels=['Hazy input','H map',best,'S0_baseline','E0','E2 (Ours)','Ground truth']
-    fig,axes=plt.subplots(2*len(rows),7,figsize=(21,2.95*len(rows)),squeeze=False)
+    fig,axes=plt.subplots(2*len(rows),7,figsize=(21,4.1*len(rows)),squeeze=False)
+    fig.subplots_adjust(hspace=0.34,wspace=0.06,top=0.97,bottom=0.03)
     selection=[]
     h_im=None
     for index,row in enumerate(rows):

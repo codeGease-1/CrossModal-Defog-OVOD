@@ -191,6 +191,7 @@ The earlier RICE report text states 22.70 ms, while its adjacent export JSON rec
 
 Exact training times, peak GPU allocation, checkpoint hashes, and failure-attempt records are included in the JSON companion.
 
+
 ## Paper figures and selected samples
 
 - reports/paper_figures/fig_ablation_ladder.png and reports/paper_figures/fig_ablation_ladder.pdf
