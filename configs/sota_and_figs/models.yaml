@@ -1,0 +1,28 @@
+AOD-Net:
+  batch_size: 8
+  precision: fp32
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  optimizer: AdamW
+GridDehazeNet:
+  batch_size: 8
+  precision: fp32
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  optimizer: AdamW
+FFA-Net:
+  effective_batch_size: 8
+  micro_batch_size: 2
+  precision: bf16_amp_gradient_accumulation
+  groups: 3
+  blocks_per_group: 19
+  channels: 64
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  optimizer: AdamW
+DehazeFormer-S:
+  batch_size: 8
+  precision: fp32
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  optimizer: AdamW

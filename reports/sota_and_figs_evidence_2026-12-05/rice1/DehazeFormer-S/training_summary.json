@@ -1,0 +1,16 @@
+{
+  "dataset": "rice1",
+  "model": "DehazeFormer-S",
+  "seed": 42,
+  "epochs": 100,
+  "best_epoch": 84,
+  "params": 1284884,
+  "amp": "none",
+  "batch_size": 8,
+  "micro_batch_size": 8,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "elapsed_seconds": 1235.8814611695707,
+  "peak_gpu_allocated_mib": 12681.71533203125,
+  "best_validation_psnr": 33.08970022201538
+}

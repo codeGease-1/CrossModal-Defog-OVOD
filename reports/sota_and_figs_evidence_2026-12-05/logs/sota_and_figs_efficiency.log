@@ -1,0 +1,98 @@
+{"model": "AOD-Net", "parameters": 1761, "gmacs_256": 0.114425856, "latency_256_ms": 0.3269453253597021, "latency_512_ms": 0.9532267320901155, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+{"model": "GridDehazeNet", "parameters": 958051, "gmacs_256": 19.203620864, "latency_256_ms": 6.449442729353905, "latency_512_ms": 13.53840600233525, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+{"model": "FFA-Net", "parameters": 4455913, "gmacs_256": 287.281572352, "latency_256_ms": 18.1209091283381, "latency_512_ms": 98.05930419359356, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{"model": "DehazeFormer-S", "parameters": 1284884, "gmacs_256": 15.474952928, "latency_256_ms": 12.127162856049836, "latency_512_ms": 24.454218265600502, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+{
+  "output": "runs/sota_and_figs/efficiency.json",
+  "rows": [
+    {
+      "model": "E2_priv_freq_H@gate2_students_v3",
+      "parameters": 1511814,
+      "gmacs_256": 4.740786176,
+      "latency_256_ms": 2.054304089397192,
+      "latency_512_ms": 5.359400003217161,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200,
+      "source": "runs/gate2_students_v3/export/E2_priv_freq_H.ts"
+    },
+    {
+      "model": "E2_priv_freq_H@rice1_zero_tuning",
+      "parameters": 1511814,
+      "gmacs_256": 4.740786176,
+      "latency_256_ms": 2.030970803461969,
+      "latency_512_ms": 5.338645689189434,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200,
+      "source": "runs/rice1_zero_tuning/export/E2_priv_freq_H.ts"
+    },
+    {
+      "model": "T_priv_v3 (Teacher)",
+      "parameters": 3378254,
+      "gmacs_256": 10.45640448,
+      "latency_256_ms": 5.792033867910504,
+      "latency_512_ms": 13.376964735798538,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200,
+      "source": "runs/gate1_tpriv_v3/checkpoints/best.pt"
+    },
+    {
+      "model": "AOD-Net",
+      "parameters": 1761,
+      "gmacs_256": 0.114425856,
+      "latency_256_ms": 0.3269453253597021,
+      "latency_512_ms": 0.9532267320901155,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    },
+    {
+      "model": "GridDehazeNet",
+      "parameters": 958051,
+      "gmacs_256": 19.203620864,
+      "latency_256_ms": 6.449442729353905,
+      "latency_512_ms": 13.53840600233525,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    },
+    {
+      "model": "FFA-Net",
+      "parameters": 4455913,
+      "gmacs_256": 287.281572352,
+      "latency_256_ms": 18.1209091283381,
+      "latency_512_ms": 98.05930419359356,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    },
+    {
+      "model": "DehazeFormer-S",
+      "parameters": 1284884,
+      "gmacs_256": 15.474952928,
+      "latency_256_ms": 12.127162856049836,
+      "latency_512_ms": 24.454218265600502,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    }
+  ]
+}

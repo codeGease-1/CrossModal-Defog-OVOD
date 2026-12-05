@@ -1,0 +1,7 @@
+{"epoch": 0, "val_psnr": 16.745835283067493, "val_ssim": 0.7059107071823544, "best_epoch": 0, "elapsed_s": 49.66992635279894}
+{"epoch": 1, "val_psnr": 17.699832714928522, "val_ssim": 0.720444714360767, "best_epoch": 1, "elapsed_s": 99.31736277695745}
+{"epoch": 2, "val_psnr": 17.6418684747484, "val_ssim": 0.7247015529208714, "best_epoch": 1, "elapsed_s": 149.06817560456693}
+{"epoch": 3, "val_psnr": 19.328406227959526, "val_ssim": 0.7488546053568522, "best_epoch": 3, "elapsed_s": 197.78422416746616}
+{"epoch": 4, "val_psnr": 19.805196391211616, "val_ssim": 0.7607588628927867, "best_epoch": 4, "elapsed_s": 246.96760782785714}
+{"epoch": 5, "val_psnr": 20.128438313802082, "val_ssim": 0.7645479228761461, "best_epoch": 5, "elapsed_s": 296.36065471637994}
+{"epoch": 6, "val_psnr": 19.607689158121744, "val_ssim": 0.7548911081420051, "best_epoch": 5, "elapsed_s": 345.6874310458079}
