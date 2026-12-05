@@ -931,6 +931,19 @@
     },
     "rows": [
       {
+        "model": "S0_baseline",
+        "parameters": 1511814,
+        "gmacs_256": 4.740786176,
+        "latency_256_ms": 3.5921341041103005,
+        "latency_512_ms": 6.543617001734674,
+        "precision": "FP32",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "PureRGBStudent S0 baseline architecture"
+      },
+      {
         "model": "E2_priv_freq_H@gate2_students_v3",
         "parameters": 1511814,
         "gmacs_256": 4.740786176,

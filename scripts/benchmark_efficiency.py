@@ -56,6 +56,13 @@ def main():
     torch.set_grad_enabled(False); device=torch.device('cuda')
     rows=[]
     student=PureRGBStudent().eval().to(device)
+    rows.append({'model':'S0_baseline','parameters':sum(p.numel() for p in student.parameters()),
+        'gmacs_256':model_macs(student)/1e9,
+        'latency_256_ms':measure(student,256,256,args.warmup,args.repeats,device),
+        'latency_512_ms':measure(student,512,512,args.warmup,args.repeats,device),
+        'precision':'FP32','batch_size':1,'inference_mode':True,
+        'warmup':args.warmup,'repeats':args.repeats,
+        'source':'PureRGBStudent S0 baseline architecture'})
     for script_path in args.e2_script:
         e2=torch.jit.load(script_path,map_location=device).eval()
         export_json=Path(script_path).with_name('E2_priv_freq_H_export.json')
