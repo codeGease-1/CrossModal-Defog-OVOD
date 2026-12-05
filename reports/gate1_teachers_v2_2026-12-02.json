@@ -1,0 +1,402 @@
+{
+  "test_protocol": "previously exposed official test split used as a development reference",
+  "initial_prior_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "manifest_path": "/root/gpufree-share/datasets/SateHaze1k/split_manifest_seed42.json",
+  "manifest_sha256": "4ed0fd03f6478206e5f2a3d253b74707deca46d2fa51bb2872c3f5dc951a1dc5",
+  "test_pair_counts": {
+    "Thin": 45,
+    "Moderate": 45,
+    "Thick": 45
+  },
+  "teachers": {
+    "T_priv": {
+      "best": {
+        "source_run": "runs/gate1_teachers_v2",
+        "checkpoint_path": "runs/gate1_teachers_v2/checkpoints/T_priv/best.pt",
+        "checkpoint_sha256": "993c6003c90ed2c454a6d65c1a159a4a0811979e5f2f0cd2591e9842cdb05de8",
+        "epoch": 98,
+        "validation_overall_psnr": 25.17913769616021,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.98741535610623,
+            "ssim": 0.9115089615186055
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.425680753919814,
+            "ssim": 0.7451931622293261
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 23.61854731241862,
+            "ssim": 0.8459634476237827
+          }
+        },
+        "overall_macro": {
+          "psnr": 23.67721447414822,
+          "ssim": 0.8342218571239047
+        }
+      },
+      "last": {
+        "source_run": "runs/gate1_teachers_v2",
+        "checkpoint_path": "runs/gate1_teachers_v2/checkpoints/T_priv/last.pt",
+        "checkpoint_sha256": "fa6ab97c7d0c8b1232fea6bf2d7902ff7d7cb13a4c2f0530c2c11be957b05631",
+        "epoch": 99,
+        "validation_overall_psnr": 25.174009450276692,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.954626083374023,
+            "ssim": 0.9113540437486437
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.41533771091037,
+            "ssim": 0.7454460077815586
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 23.59669647216797,
+            "ssim": 0.8459737512800428
+          }
+        },
+        "overall_macro": {
+          "psnr": 23.65555342215079,
+          "ssim": 0.8342579342700818
+        }
+      }
+    },
+    "T_clean": {
+      "best": {
+        "source_run": "runs/gate1_teachers",
+        "checkpoint_path": "runs/gate1_teachers/checkpoints/T_clean/best.pt",
+        "checkpoint_sha256": "154ee0f38721b310346522e1f93affc0a6c783a5ec2514244810b85208c546a6",
+        "epoch": 98,
+        "validation_overall_psnr": 36.19620492723253,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 37.72063912285699,
+            "ssim": 0.9863209247589111
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 36.39891510009765,
+            "ssim": 0.9842923786905077
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 36.45624126858181,
+            "ssim": 0.9844648838043213
+          }
+        },
+        "overall_macro": {
+          "psnr": 36.85859849717881,
+          "ssim": 0.9850260624179134
+        }
+      },
+      "last": {
+        "source_run": "runs/gate1_teachers",
+        "checkpoint_path": "runs/gate1_teachers/checkpoints/T_clean/last.pt",
+        "checkpoint_sha256": "a2dda42bcf6e9c195f895548f0397e8ea9ba35ddd39b2ca6b797cde005c36748",
+        "epoch": 99,
+        "validation_overall_psnr": 35.61291575961643,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 36.96848356458876,
+            "ssim": 0.9863988147841559
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 35.79608154296875,
+            "ssim": 0.9845036149024964
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 35.87652825249566,
+            "ssim": 0.9846401492754618
+          }
+        },
+        "overall_macro": {
+          "psnr": 36.213697786684385,
+          "ssim": 0.985180859654038
+        }
+      }
+    },
+    "T_rgb": {
+      "best": {
+        "source_run": "runs/gate1_teachers_v2",
+        "checkpoint_path": "runs/gate1_teachers_v2/checkpoints/T_rgb/best.pt",
+        "checkpoint_sha256": "f18a452104474dd55cabc1db2babd5a2adf77c118c94901b88285e8d09c8833b",
+        "epoch": 98,
+        "validation_overall_psnr": 25.12551695505778,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 26.20244721306695,
+            "ssim": 0.9157021933131748
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.514574559529624,
+            "ssim": 0.7456604758898417
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 23.79868524339464,
+            "ssim": 0.8466794742478265
+          }
+        },
+        "overall_macro": {
+          "psnr": 23.838569005330402,
+          "ssim": 0.8360140478169477
+        }
+      },
+      "last": {
+        "source_run": "runs/gate1_teachers_v2",
+        "checkpoint_path": "runs/gate1_teachers_v2/checkpoints/T_rgb/last.pt",
+        "checkpoint_sha256": "6790179e25ba173685a75542b1d29ad5b827cdcdfc952ad773603701c8e3800c",
+        "epoch": 99,
+        "validation_overall_psnr": 25.117974260118274,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 26.15555123223199,
+            "ssim": 0.9154361950026618
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.474369260999893,
+            "ssim": 0.7455667946073744
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 23.71965632968479,
+            "ssim": 0.8463558051321242
+          }
+        },
+        "overall_macro": {
+          "psnr": 23.78319227430556,
+          "ssim": 0.8357862649140535
+        }
+      }
+    },
+    "T_gray": {
+      "best": {
+        "source_run": "runs/gate1_teachers",
+        "checkpoint_path": "runs/gate1_teachers/checkpoints/T_gray/best.pt",
+        "checkpoint_sha256": "32023df29f9a49b127bb63cb04a164d1410ec79b2353f4b2977d6be7ffd0ecc5",
+        "epoch": 96,
+        "validation_overall_psnr": 25.291527366638185,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 26.475557327270508,
+            "ssim": 0.9141967389318678
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.4908021291097,
+            "ssim": 0.74736557536655
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 24.057245805528428,
+            "ssim": 0.8487348688973321
+          }
+        },
+        "overall_macro": {
+          "psnr": 24.00786842063621,
+          "ssim": 0.8367657277319167
+        }
+      },
+      "last": {
+        "source_run": "runs/gate1_teachers",
+        "checkpoint_path": "runs/gate1_teachers/checkpoints/T_gray/last.pt",
+        "checkpoint_sha256": "939355b4ee8b32d6ef982be5d3dc864b0f382e58408f46310544b3e9a8fbcbcc",
+        "epoch": 99,
+        "validation_overall_psnr": 24.403791364034017,
+        "by_subset": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.595105828179253,
+            "ssim": 0.9064419017897711
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 20.95870450337728,
+            "ssim": 0.746141439014011
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 22.633098559909396,
+            "ssim": 0.8433420287238227
+          }
+        },
+        "overall_macro": {
+          "psnr": 23.062302963821978,
+          "ssim": 0.8319751231758682
+        }
+      }
+    }
+  },
+  "joint_three_prior_fusion": {
+    "H_distribution": {
+      "best": {
+        "Thin": {
+          "pixel_count": 11796480,
+          "mean": 0.4437662581602732,
+          "min": 0.01672022044658661,
+          "max": 0.8029802441596985,
+          "p05": 0.2056884765625,
+          "p25": 0.3531494140625,
+          "p50": 0.4505615234375,
+          "p75": 0.5369873046875,
+          "p95": 0.6641845703125,
+          "histogram_bins": 4096
+        },
+        "Moderate": {
+          "pixel_count": 11796480,
+          "mean": 0.4257838633325365,
+          "min": 1.5254373693096568e-06,
+          "max": 0.9235268831253052,
+          "p05": 0.1695556640625,
+          "p25": 0.3052978515625,
+          "p50": 0.4234619140625,
+          "p75": 0.5377197265625,
+          "p95": 0.7027587890625,
+          "histogram_bins": 4096
+        },
+        "Thick": {
+          "pixel_count": 11796480,
+          "mean": 0.7040575226147969,
+          "min": 0.05689642205834389,
+          "max": 0.93431556224823,
+          "p05": 0.4954833984375,
+          "p25": 0.6290283203125,
+          "p50": 0.7147216796875,
+          "p75": 0.7928466796875,
+          "p95": 0.8724365234375,
+          "histogram_bins": 4096
+        }
+      },
+      "last": {
+        "Thin": {
+          "pixel_count": 11796480,
+          "mean": 0.44376625882254706,
+          "min": 0.01672022044658661,
+          "max": 0.8029802441596985,
+          "p05": 0.2056884765625,
+          "p25": 0.3531494140625,
+          "p50": 0.4505615234375,
+          "p75": 0.5369873046875,
+          "p95": 0.6641845703125,
+          "histogram_bins": 4096
+        },
+        "Moderate": {
+          "pixel_count": 11796480,
+          "mean": 0.42578386267026264,
+          "min": 1.5254489653671044e-06,
+          "max": 0.9235268831253052,
+          "p05": 0.1695556640625,
+          "p25": 0.3052978515625,
+          "p50": 0.4234619140625,
+          "p75": 0.5377197265625,
+          "p95": 0.7027587890625,
+          "histogram_bins": 4096
+        },
+        "Thick": {
+          "pixel_count": 11796480,
+          "mean": 0.7040575226147969,
+          "min": 0.05689642205834389,
+          "max": 0.9343155026435852,
+          "p05": 0.4954833984375,
+          "p25": 0.6290283203125,
+          "p50": 0.7147216796875,
+          "p75": 0.7928466796875,
+          "p95": 0.8724365234375,
+          "histogram_bins": 4096
+        }
+      }
+    },
+    "weight_mean": {
+      "best": {
+        "Thin": {
+          "DCP": 0.9999673512246874,
+          "contrast": 3.152081755817764e-05,
+          "color": 1.1399476521647658e-06
+        },
+        "Moderate": {
+          "DCP": 0.9999347011248271,
+          "contrast": 6.209837221023109e-05,
+          "color": 3.2069689041236416e-06
+        },
+        "Thick": {
+          "DCP": 0.9999909652603998,
+          "contrast": 8.821278293503889e-06,
+          "color": 2.402483103322892e-07
+        }
+      },
+      "last": {
+        "Thin": {
+          "DCP": 0.999967344601949,
+          "contrast": 3.152477317295658e-05,
+          "color": 1.1401421577122366e-06
+        },
+        "Moderate": {
+          "DCP": 0.9999346918529934,
+          "contrast": 6.210740397768353e-05,
+          "color": 3.2077016461092474e-06
+        },
+        "Thick": {
+          "DCP": 0.9999909639358521,
+          "contrast": 8.821942790543997e-06,
+          "color": 2.402723440455803e-07
+        }
+      }
+    },
+    "parameter_delta": {
+      "best": {
+        "parameter_count": 8,
+        "changed_parameter_tensors": 8,
+        "delta_l2": 3.1258499901353627,
+        "initial_l2": 3.2699862172726912,
+        "relative_delta_l2": 0.9559214572905618,
+        "max_absolute_delta": 0.13369905948638916
+      },
+      "last": {
+        "parameter_count": 8,
+        "changed_parameter_tensors": 8,
+        "delta_l2": 3.1258584457231233,
+        "initial_l2": 3.2699862172726912,
+        "relative_delta_l2": 0.9559240431081154,
+        "max_absolute_delta": 0.13370108604431152
+      }
+    }
+  },
+  "checkpoint_sha256": {
+    "runs/gate1_teachers_v2/checkpoints/T_priv/best.pt": "993c6003c90ed2c454a6d65c1a159a4a0811979e5f2f0cd2591e9842cdb05de8",
+    "runs/gate1_teachers_v2/checkpoints/T_priv/last.pt": "fa6ab97c7d0c8b1232fea6bf2d7902ff7d7cb13a4c2f0530c2c11be957b05631",
+    "runs/gate1_teachers/checkpoints/T_clean/best.pt": "154ee0f38721b310346522e1f93affc0a6c783a5ec2514244810b85208c546a6",
+    "runs/gate1_teachers/checkpoints/T_clean/last.pt": "a2dda42bcf6e9c195f895548f0397e8ea9ba35ddd39b2ca6b797cde005c36748",
+    "runs/gate1_teachers_v2/checkpoints/T_rgb/best.pt": "f18a452104474dd55cabc1db2babd5a2adf77c118c94901b88285e8d09c8833b",
+    "runs/gate1_teachers_v2/checkpoints/T_rgb/last.pt": "6790179e25ba173685a75542b1d29ad5b827cdcdfc952ad773603701c8e3800c",
+    "runs/gate1_teachers/checkpoints/T_gray/best.pt": "32023df29f9a49b127bb63cb04a164d1410ec79b2353f4b2977d6be7ffd0ecc5",
+    "runs/gate1_teachers/checkpoints/T_gray/last.pt": "939355b4ee8b32d6ef982be5d3dc864b0f382e58408f46310544b3e9a8fbcbcc",
+    "runs/gate1_teachers_v2/checkpoints/best.pt": "a2b91869d8f5bda371d0d2e0ee50b11fafd607cd110307da7ead896014b135c3",
+    "runs/gate1_teachers_v2/checkpoints/last.pt": "d840a2ce4928fd2cbdfb79298ca9dbe9e98f7025331cb9451f64b40ab1e8586b"
+  },
+  "training": {
+    "epochs_logged": 100,
+    "elapsed_seconds_from_log": 3319.4565624445677,
+    "peak_gpu_allocated_mib": 8144.4951171875,
+    "peak_gpu_reserved_mib": 8364.0,
+    "wall_seconds_from_markers": 3364.0
+  }
+}

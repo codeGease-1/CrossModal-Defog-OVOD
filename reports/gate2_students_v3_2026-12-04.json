@@ -1,0 +1,274 @@
+{
+  "protocol": {
+    "seed": 42,
+    "split_manifest": "/root/gpufree-share/datasets/SateHaze1k/split_manifest_seed42.json",
+    "train_pairs": 810,
+    "val_pairs": 90,
+    "test_pairs_by_tier": {
+      "Thin": 45,
+      "Moderate": 45,
+      "Thick": 45
+    },
+    "epochs": 100,
+    "student_parameters": 1511814
+  },
+  "frozen_checks": {
+    "priv_checkpoint_sha256": "226ec281c816b0d37ed7ccdbdea80148e8a556e3188d09f55c2e4676c5829fa5",
+    "rgb_checkpoint_sha256": "f6c92cb7052ac054000c77cf251f2d5af971b2360d64c7403c57995a8d4e7a48",
+    "priv_checkpoint_matches": true,
+    "rgb_checkpoint_matches": true,
+    "fusion_calibration_sha256": "1f99f1c45e11ec8ce719be06258ca4e7d0b1d222cc87d99cbaf3bed8c70b3130",
+    "fusion_embedded_sha256": "1f99f1c45e11ec8ce719be06258ca4e7d0b1d222cc87d99cbaf3bed8c70b3130",
+    "fusion_hash_unchanged": true
+  },
+  "results": {
+    "S0_baseline": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.092608896891274,
+          "ssim": 0.9140056954489814
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.16511274267126,
+          "ssim": 0.8203635493914286
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.718248070610894,
+          "ssim": 0.716539290216234
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.68448126051161,
+          "ssim": 0.8305456625090705
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.092608896891274,
+          "ssim": 0.9140056954489814
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.16511274267126,
+          "ssim": 0.8203635493914286
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.718248070610894,
+          "ssim": 0.716539290216234
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.68448126051161,
+          "ssim": 0.8305456625090705
+        }
+      }
+    },
+    "E0_rgb_distill_ctrl": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.739177958170572,
+          "ssim": 0.9168350471390618
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.67269778781467,
+          "ssim": 0.8342775653909754
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.57162382337782,
+          "ssim": 0.7407022343741523
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.707291581895618,
+          "ssim": 0.845295414659712
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.689069747924805,
+          "ssim": 0.9135042362742953
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.055502616034612,
+          "ssim": 0.8277905141865766
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.778765826755098,
+          "ssim": 0.731430439154307
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.698672273423938,
+          "ssim": 0.8384368671311273
+        }
+      }
+    },
+    "E1_priv_uniform": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.62973323398166,
+          "ssim": 0.9164826644791497
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.876115530508535,
+          "ssim": 0.8339879565768772
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.77698800828722,
+          "ssim": 0.7392196337381999
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 24.221625349256726,
+          "ssim": 0.846261571513282
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.65120112101237,
+          "ssim": 0.9129182471169366
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.89920829490379,
+          "ssim": 0.8267749168254711
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.430856408013238,
+          "ssim": 0.7297180533409119
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.615567355685762,
+          "ssim": 0.8376884500185648
+        }
+      }
+    },
+    "E2_priv_freq_H": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.015791744656035,
+          "ssim": 0.9181943125194973
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.93579524004901,
+          "ssim": 0.8331485938142847
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.58674290974935,
+          "ssim": 0.7355926672617594
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 24.204851065741646,
+          "ssim": 0.8456588016615973
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.46157875061035,
+          "ssim": 0.9145466128985087
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.24704967074924,
+          "ssim": 0.8262612024943033
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.586638090345595,
+          "ssim": 0.7274863759676615
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.692932171291776,
+          "ssim": 0.8367506186167399
+        }
+      }
+    }
+  },
+  "training": {
+    "E0_rgb_distill_ctrl": {
+      "epochs_logged": 100,
+      "elapsed_seconds": 1241.5583840282634,
+      "peak_gpu_allocated_mib": 5861.51904296875,
+      "peak_gpu_reserved_mib": 6284.0,
+      "best_val_psnr": 24.7772370868259,
+      "last_val_psnr": 24.18064659966363,
+      "checkpoint_sha256": {
+        "best": "e145661d7a5dc621ca4ee3768e97dc638a8a9c9683150e94b5bada45934068f7",
+        "last": "65c570fd3d18253ee304ea28a8a22891f7468843175da9f11ca90c77c2bfa8c8"
+      }
+    },
+    "E1_priv_uniform": {
+      "epochs_logged": 100,
+      "elapsed_seconds": 1569.3388233464211,
+      "peak_gpu_allocated_mib": 5864.76171875,
+      "peak_gpu_reserved_mib": 6340.0,
+      "best_val_psnr": 24.737430381774903,
+      "last_val_psnr": 24.01185894012451,
+      "checkpoint_sha256": {
+        "best": "50966ac8692b2ff06b97d8392dffb50f37505a92905baecb83607592c1f28f6a",
+        "last": "0f5c296467c02986895d7d3506b13dbbadcbc8a5a9954353f8aef03ab4159075"
+      }
+    },
+    "E2_priv_freq_H": {
+      "epochs_logged": 100,
+      "elapsed_seconds": 1308.919821921736,
+      "peak_gpu_allocated_mib": 5864.76220703125,
+      "peak_gpu_reserved_mib": 6340.0,
+      "best_val_psnr": 24.67136828104655,
+      "last_val_psnr": 23.873206011454265,
+      "checkpoint_sha256": {
+        "best": "dad3c1e8d2f69db280aa83e957b6a94cbcdbff568488cadff3d6ec903617d841",
+        "last": "003e80cd2ec8349c4bf935e0917c41c1e3497f99abf2045cff2e58d2ac101a52"
+      }
+    }
+  },
+  "export": {
+    "torchscript": {
+      "gpu_latency_ms": 2.8520043613389134,
+      "max_absolute_error": {
+        "128x192": 0.0,
+        "256x256": 0.0
+      },
+      "output": "runs/gate2_students_v3/export/E2_priv_freq_H.ts",
+      "parameter_report": {
+        "JointThreePriorFusion": 2459,
+        "PureRGBStudent": 1511814,
+        "T_clean": 3369219,
+        "T_gray": 3375795,
+        "T_priv": 3375795,
+        "T_rgb": 3375795
+      },
+      "parameters": 1511814
+    },
+    "macs": {
+      "conv_layers": 59,
+      "macs_256x256": 4740786176,
+      "gmacs_256x256": 4.740786176,
+      "gflops_256x256": 9.481572352,
+      "parameters": 1511814
+    }
+  }
+}

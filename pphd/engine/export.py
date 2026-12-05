@@ -1,4 +1,6 @@
 import argparse
+import copy
+import json
 import math
 import time
 from pathlib import Path
@@ -75,9 +77,21 @@ def export_student(
                 memory_format=torch.contiguous_format
             )
     device = next(model.parameters()).device
-    example = torch.rand(2, 3, *verify_sizes[0], device=device)
-    scripted = torch.jit.trace(model, example, strict=True, check_trace=True)
-    _verify_signature(scripted)
+
+    # Trace on CPU, then move the traced module to the target device for
+    # verification and benchmarking. CUDA eager and traced interpolation paths
+    # can otherwise choose numerically different kernels for the same graph.
+    trace_model = (
+        copy.deepcopy(model).to("cpu").eval()
+        if device.type == "cuda"
+        else model
+    )
+    trace_example = torch.rand(2, 3, *verify_sizes[0], device="cpu")
+    scripted_cpu = torch.jit.trace(
+        trace_model, trace_example, strict=True, check_trace=True
+    )
+    _verify_signature(scripted_cpu)
+    scripted = scripted_cpu.to(device)
 
     errors = {}
     with torch.inference_mode():
@@ -92,7 +106,7 @@ def export_student(
                     f"TorchScript mismatch at {height}x{width}: {error}"
                 )
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    torch.jit.save(scripted, output_path)
+    torch.jit.save(scripted_cpu, output_path)
     return {
         "output": str(output_path),
         "parameters": parameter_count(model),
@@ -120,6 +134,7 @@ def export_checkpoint(
     result = export_student(
         model, output_path, benchmark_gpu=benchmark_gpu
     )
+    result["parameter_report"] = report
     print(result)
     return result
 
@@ -130,13 +145,21 @@ def main() -> None:
     parser.add_argument("--output", required=True)
     parser.add_argument("--base-dim", type=int, default=32)
     parser.add_argument("--skip-gpu-benchmark", action="store_true")
+    parser.add_argument("--report")
     arguments = parser.parse_args()
-    export_checkpoint(
+    report = export_checkpoint(
         arguments.checkpoint,
         arguments.output,
         base_dim=arguments.base_dim,
         benchmark_gpu=not arguments.skip_gpu_benchmark,
     )
+    if arguments.report:
+        report_path = Path(arguments.report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
 
 
 if __name__ == "__main__":

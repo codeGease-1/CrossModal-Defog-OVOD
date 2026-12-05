@@ -1,24 +1,560 @@
 {
-  "title": "PPHD Gate 2 frequency-decoupled sprint v3",
-  "date": "2026-12-04",
   "branch_base": "77650f8f4b4ab1b1af5ab75e342b1d047bfd5f73",
-  "test_set_status": "Official Thin/Moderate/Thick tiers were previously exposed during Gate 1 and are development-reference evaluations.",
-  "protocol": {"train_pairs": 810, "validation_pairs": 90, "epochs": 100, "seed": 42, "student_architecture_unchanged": true},
+  "checkpoint_sha256": {
+    "S2_H_dehaze": {
+      "best": "6b9045f4f3875f58794ba93f7fb880688145459d3e0a0279bb21675858f13716",
+      "last": "9a1b74a9ff6f97ec865b375738e09e09d60d113b4715ff59fa52bd3fbd7f5394"
+    },
+    "S3_freq_uniform": {
+      "best": "f30854a28d9cdf091569b54337baa923a7297fdee050d138ac6ad3d7a1ad82e0",
+      "last": "56a997a3a446c860853279f7e672b62220a6ad9045e76dfa4dd3d1abd01cea78"
+    },
+    "S4_freq_pphd": {
+      "best": "fcfde6015bc95490c0c578c9b08a6ebc7dab68fdcf3d9fd60c373136baa441f5",
+      "last": "99dd15a404f9992f8ddf430f4588a31b5513794fe1d39191fd97313f098cb1ab"
+    }
+  },
+  "date": "2026-12-04",
+  "export": {
+    "gpu_latency_ms": 2.697546132840216,
+    "max_absolute_error": {
+      "128x192": 0.0,
+      "256x256": 0.0
+    },
+    "output": "runs/gate2_freq_v3/export/S4_freq_pphd.ts",
+    "parameter_report": {
+      "JointThreePriorFusion": 2459,
+      "PureRGBStudent": 1511814,
+      "T_clean": 3369219,
+      "T_gray": 3375795,
+      "T_priv": 3375795,
+      "T_rgb": 3375795
+    },
+    "parameters": 1511814
+  },
   "fusion_diagnostics": {
-    "Thin": {"h_mean": 0.4000067711, "h_p10": 0.2617494762, "h_p50": 0.3910208940, "h_p90": 0.5382660031, "prior_weight_means": [0.1504733264, 0.6031693220, 0.2463573813]},
-    "Moderate": {"h_mean": 0.4305200279, "h_p10": 0.3144597411, "h_p50": 0.4338606596, "h_p90": 0.5367896557, "prior_weight_means": [0.1510913819, 0.5091681480, 0.3397404850]},
-    "Thick": {"h_mean": 0.5748819113, "h_p10": 0.4485493302, "h_p50": 0.5842173099, "h_p90": 0.6779039502, "prior_weight_means": [0.1501750499, 0.4017187357, 0.4481062293]},
-    "checks": {"strict_h_monotonicity": true, "all_weights_within_0.15_0.70": true, "weight_sums_close_to_one": true}
+    "Moderate": {
+      "count": 45,
+      "h_max": 0.8410316109657288,
+      "h_mean": 0.43052002787590027,
+      "h_min": 0.0643492192029953,
+      "h_p10": 0.31445974111557007,
+      "h_p50": 0.4338606595993042,
+      "h_p90": 0.5367896556854248,
+      "prior_weight_max": [
+        0.15370748937129974,
+        0.6880326271057129,
+        0.6172184944152832
+      ],
+      "prior_weight_means": [
+        0.15109138190746307,
+        0.5091681480407715,
+        0.33974048495292664
+      ],
+      "prior_weight_min": [
+        0.15043072402477264,
+        0.23235075175762177,
+        0.16135813295841217
+      ]
+    },
+    "Thick": {
+      "count": 45,
+      "h_max": 0.8539475202560425,
+      "h_mean": 0.574881911277771,
+      "h_min": 0.10851061344146729,
+      "h_p10": 0.4485493302345276,
+      "h_p50": 0.5842173099517822,
+      "h_p90": 0.677903950214386,
+      "prior_weight_max": [
+        0.15028393268585205,
+        0.5176076889038086,
+        0.5563979744911194
+      ],
+      "prior_weight_means": [
+        0.1501750499010086,
+        0.40171873569488525,
+        0.44810622930526733
+      ],
+      "prior_weight_min": [
+        0.15008017420768738,
+        0.29346662759780884,
+        0.33222848176956177
+      ]
+    },
+    "Thin": {
+      "count": 45,
+      "h_max": 0.7874972820281982,
+      "h_mean": 0.4000067710876465,
+      "h_min": 0.09033182263374329,
+      "h_p10": 0.2617494761943817,
+      "h_p50": 0.39102089405059814,
+      "h_p90": 0.5382660031318665,
+      "prior_weight_max": [
+        0.15071702003479004,
+        0.6508156657218933,
+        0.33590367436408997
+      ],
+      "prior_weight_means": [
+        0.15047332644462585,
+        0.603169322013855,
+        0.24635738134384155
+      ],
+      "prior_weight_min": [
+        0.15034988522529602,
+        0.5137004852294922,
+        0.19866806268692017
+      ]
+    },
+    "checks": {
+      "all_weights_within_0.15_0.70": true,
+      "strict_h_monotonicity": true,
+      "weight_sums_close_to_one": true
+    }
   },
+  "net_gains": {
+    "S4_freq_pphd - S0_baseline": {
+      "best": {
+        "Moderate": {
+          "psnr": 1.3646413591172966,
+          "ssim": 0.0044428878360325275
+        },
+        "Overall": {
+          "psnr": 1.632290748313622,
+          "ssim": 0.01102152135637069
+        },
+        "Thick": {
+          "psnr": 1.3492677476670991,
+          "ssim": 0.015868164433373355
+        },
+        "Thin": {
+          "psnr": 2.1829631381564667,
+          "ssim": 0.012753511799706407
+        }
+      },
+      "last": {
+        "Moderate": {
+          "psnr": 1.3512894524468315,
+          "ssim": 0.0030867973963419892
+        },
+        "Overall": {
+          "psnr": 1.5267913818359382,
+          "ssim": 0.010678898846661622
+        },
+        "Thick": {
+          "psnr": 1.404108471340603,
+          "ssim": 0.01736698415544302
+        },
+        "Thin": {
+          "psnr": 1.8249762217203767,
+          "ssim": 0.011582914988199855
+        }
+      }
+    },
+    "S4_freq_pphd - S2_dehaze_only": {
+      "best": {
+        "Moderate": {
+          "psnr": 0.5342631445990662,
+          "ssim": 0.0009537961747911883
+        },
+        "Overall": {
+          "psnr": 0.09685954341182068,
+          "ssim": 0.00029531938058358076
+        },
+        "Thick": {
+          "psnr": -0.2979077233208578,
+          "ssim": -0.0007338709301418778
+        },
+        "Thin": {
+          "psnr": 0.05422320895724653,
+          "ssim": 0.0006660328971015428
+        }
+      },
+      "last": {
+        "Moderate": {
+          "psnr": -0.016303761800131156,
+          "ssim": -0.0003194782469008173
+        },
+        "Overall": {
+          "psnr": 0.572393064145686,
+          "ssim": 0.0039870390185603455
+        },
+        "Thick": {
+          "psnr": 0.7816997528076151,
+          "ssim": 0.006346578068203379
+        },
+        "Thin": {
+          "psnr": 0.9517832014295777,
+          "ssim": 0.005934017234378364
+        }
+      }
+    },
+    "S4_freq_pphd - S3_freq_uniform": {
+      "best": {
+        "Moderate": {
+          "psnr": 0.7867801242404511,
+          "ssim": 0.0029338796933492395
+        },
+        "Overall": {
+          "psnr": -0.19084356802481395,
+          "ssim": -0.002118728337464515
+        },
+        "Thick": {
+          "psnr": -0.8860346052381729,
+          "ssim": -0.007595729827880926
+        },
+        "Thin": {
+          "psnr": -0.4732762230767129,
+          "ssim": -0.0016943348778618583
+        }
+      },
+      "last": {
+        "Moderate": {
+          "psnr": 0.8163834465874551,
+          "ssim": 0.0021877553727891463
+        },
+        "Overall": {
+          "psnr": 0.2684940903275077,
+          "ssim": 0.002223229849780073
+        },
+        "Thick": {
+          "psnr": 0.2318950229220924,
+          "ssim": 0.004511736498938657
+        },
+        "Thin": {
+          "psnr": -0.24279619852701728,
+          "ssim": -2.9802322387695312e-05
+        }
+      }
+    }
+  },
+  "protocol": {
+    "calibrated_fusion_checkpoint": "runs/gate2_students_v2/calibration/fusion_calibrated.pt",
+    "calibrated_fusion_sha256": "731bf20a01badb12901148307fdfebe62b59ec53069c832a3c42d6645d2547dd",
+    "epochs": 100,
+    "seed": 42,
+    "split_manifest": "/root/gpufree-share/datasets/SateHaze1k/split_manifest_seed42.json",
+    "student_architecture_unchanged": true,
+    "teacher_checkpoints": {
+      "T_clean": "154ee0f38721b310346522e1f93affc0a6c783a5ec2514244810b85208c546a6",
+      "T_gray": "32023df29f9a49b127bb63cb04a164d1410ec79b2353f4b2977d6be7ffd0ecc5"
+    },
+    "train_pairs": 810,
+    "validation_pairs": 90
+  },
+  "source_files": [
+    "pphd/losses/distill.py",
+    "tests/test_pipeline_cpu.py",
+    "configs/gate2_freq_v3/",
+    "scripts/run_gate2_freq_v3.sh",
+    "scripts/write_gate2_freq_v3_report.py"
+  ],
   "test_metrics_best_last": {
-    "S0_baseline": {"best": {"Thin": {"psnr": 21.6844813, "ssim": 0.83054566}, "Moderate": {"psnr": 25.0926089, "ssim": 0.91400570}, "Thick": {"psnr": 19.7182481, "ssim": 0.71653929}, "Overall": {"psnr": 22.1651127, "ssim": 0.82036355}}, "last": {"Thin": {"psnr": 21.6844813, "ssim": 0.83054566}, "Moderate": {"psnr": 25.0926089, "ssim": 0.91400570}, "Thick": {"psnr": 19.7182481, "ssim": 0.71653929}, "Overall": {"psnr": 22.1651127, "ssim": 0.82036355}}},
-    "S1_clean_only": {"best": {"Thin": {"psnr": 22.3141099, "ssim": 0.83383102}, "Moderate": {"psnr": 25.4096051, "ssim": 0.91344692}, "Thick": {"psnr": 19.9213214, "ssim": 0.71836147}, "Overall": {"psnr": 22.5483455, "ssim": 0.82187980}}, "last": {"Thin": {"psnr": 21.5787416, "ssim": 0.82908054}, "Moderate": {"psnr": 25.0269507, "ssim": 0.91104325}, "Thick": {"psnr": 18.9870661, "ssim": 0.70937043}, "Overall": {"psnr": 21.8642528, "ssim": 0.81649807}}},
-    "S2_dehaze_only": {"best": {"Thin": {"psnr": 23.8132212, "ssim": 0.84263314}, "Moderate": {"psnr": 25.9229871, "ssim": 0.91749479}, "Thick": {"psnr": 21.3654235, "ssim": 0.73314133}, "Overall": {"psnr": 23.7005439, "ssim": 0.83108975}}, "last": {"Thin": {"psnr": 22.5576743, "ssim": 0.83619456}, "Moderate": {"psnr": 26.4602021, "ssim": 0.91741197}, "Thick": {"psnr": 20.3406568, "ssim": 0.72755970}, "Overall": {"psnr": 23.1195111, "ssim": 0.82705541}}},
-    "S2_H_dehaze": {"best": {"Thin": {"psnr": 23.1653850, "ssim": 0.83991181}, "Moderate": {"psnr": 26.3531080, "ssim": 0.91904213}, "Thick": {"psnr": 21.1229925, "ssim": 0.73395740}, "Overall": {"psnr": 23.5471618, "ssim": 0.83097045}}, "last": {"Thin": {"psnr": 22.7632025, "ssim": 0.83705340}, "Moderate": {"psnr": 26.5846411, "ssim": 0.91725008}, "Thick": {"psnr": 20.4683309, "ssim": 0.72857893}, "Overall": {"psnr": 23.2720582, "ssim": 0.82762747}}},
-    "S3_freq_uniform": {"best": {"Thin": {"psnr": 24.3407206, "ssim": 0.84499351}, "Moderate": {"psnr": 25.6704701, "ssim": 0.91551470}, "Thick": {"psnr": 21.9535504, "ssim": 0.74000318}, "Overall": {"psnr": 23.9882471, "ssim": 0.83350380}}, "last": {"Thin": {"psnr": 23.7522537, "ssim": 0.84215838}, "Moderate": {"psnr": 25.6275149, "ssim": 0.91490474}, "Thick": {"psnr": 20.8904615, "ssim": 0.72939454}, "Overall": {"psnr": 23.4234100, "ssim": 0.82881922}}},
-    "S4_freq_pphd": {"best": {"Thin": {"psnr": 23.8674444, "ssim": 0.84329917}, "Moderate": {"psnr": 26.4572503, "ssim": 0.91844858}, "Thick": {"psnr": 21.0675158, "ssim": 0.73240745}, "Overall": {"psnr": 23.7974035, "ssim": 0.83138507}}, "last": {"Thin": {"psnr": 23.5094575, "ssim": 0.84212858}, "Moderate": {"psnr": 26.4438983, "ssim": 0.91709249}, "Thick": {"psnr": 21.1223565, "ssim": 0.73390627}, "Overall": {"psnr": 23.6919041, "ssim": 0.83104245}}}
+    "S0_baseline": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.092608896891274,
+          "ssim": 0.9140056954489814
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.16511274267126,
+          "ssim": 0.8203635493914286
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.718248070610894,
+          "ssim": 0.716539290216234
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.68448126051161,
+          "ssim": 0.8305456625090705
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.092608896891274,
+          "ssim": 0.9140056954489814
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.16511274267126,
+          "ssim": 0.8203635493914286
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.718248070610894,
+          "ssim": 0.716539290216234
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.68448126051161,
+          "ssim": 0.8305456625090705
+        }
+      }
+    },
+    "S1_clean_only": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.409605068630643,
+          "ssim": 0.9134469151496887
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 22.54834545276783,
+          "ssim": 0.8218798010437577
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 19.92132136027018,
+          "ssim": 0.7183614691098531
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.31410992940267,
+          "ssim": 0.8338310188717313
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.02695066663954,
+          "ssim": 0.9110432465871176
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 21.864252782751013,
+          "ssim": 0.8164980711760345
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 18.987066099378797,
+          "ssim": 0.7093704263369243
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 21.578741582234702,
+          "ssim": 0.8290805406040616
+        }
+      }
+    },
+    "S2_H_dehaze": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.353108003404405,
+          "ssim": 0.9190421289867825
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.54716182284885,
+          "ssim": 0.8309704475932651
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.122992494371204,
+          "ssim": 0.73395740058687
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.16538497077094,
+          "ssim": 0.8399118132061428
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.584641138712566,
+          "ssim": 0.9172500769297282
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.2720581902398,
+          "ssim": 0.8276274689921627
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.468330891927085,
+          "ssim": 0.7285789251327515
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.763202540079753,
+          "ssim": 0.8370534049140083
+        }
+      }
+    },
+    "S2_dehaze_only": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.922987111409505,
+          "ssim": 0.9174947871102227
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.70054394757306,
+          "ssim": 0.8310897513672157
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.36542354159885,
+          "ssim": 0.7331413255797492
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.81322118971083,
+          "ssim": 0.8426331414116753
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.460202111138237,
+          "ssim": 0.9174119710922242
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.11951106036151,
+          "ssim": 0.8270554092195299
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.340656789143882,
+          "ssim": 0.7275596963034736
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 22.55767428080241,
+          "ssim": 0.836194560262892
+        }
+      }
+    },
+    "S3_freq_uniform": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.67047013176812,
+          "ssim": 0.9155147035916646
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.988247059009694,
+          "ssim": 0.8335037990852638
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.953550423516166,
+          "ssim": 0.7400031844774883
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 24.34072062174479,
+          "ssim": 0.8449935091866387
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 25.62751490275065,
+          "ssim": 0.9149047374725342
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.42341003417969,
+          "ssim": 0.8288192183883102
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 20.890461519029405,
+          "ssim": 0.7293945378727383
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.752253680759004,
+          "ssim": 0.842158379819658
+        }
+      }
+    },
+    "S4_freq_pphd": {
+      "best": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.45725025600857,
+          "ssim": 0.9184485832850139
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.79740349098488,
+          "ssim": 0.8313850707477993
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.067515818277993,
+          "ssim": 0.7324074546496073
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.867444398668077,
+          "ssim": 0.8432991743087769
+        }
+      },
+      "last": {
+        "Moderate": {
+          "count": 45,
+          "psnr": 26.443898349338106,
+          "ssim": 0.9170924928453233
+        },
+        "Overall": {
+          "count": 135,
+          "psnr": 23.691904124507197,
+          "ssim": 0.8310424482380903
+        },
+        "Thick": {
+          "count": 45,
+          "psnr": 21.122356541951497,
+          "ssim": 0.733906274371677
+        },
+        "Thin": {
+          "count": 45,
+          "psnr": 23.509457482231987,
+          "ssim": 0.8421285774972703
+        }
+      }
+    }
   },
-  "net_gains": {"S4_freq_pphd - S0_best_overall_psnr": 1.6322907, "S4_freq_pphd - S2_best_overall_psnr": 0.0968595, "S4_freq_pphd - S3_best_overall_psnr": -0.1908436},
-  "training_summary": {"S2_H_dehaze": {"epochs_recorded": 100, "best_validation_epoch": 98, "best_validation_psnr": 24.7112140, "last_validation_psnr": 24.1545517, "training_elapsed_seconds": 1333.3841, "peak_gpu_allocated_mib": 5857.5}, "S3_freq_uniform": {"epochs_recorded": 100, "best_validation_epoch": 95, "best_validation_psnr": 24.6972091, "last_validation_psnr": 24.6252664, "training_elapsed_seconds": 1966.5514, "peak_gpu_allocated_mib": 6143.1}, "S4_freq_pphd": {"epochs_recorded": 100, "best_validation_epoch": 93, "best_validation_psnr": 24.7145638, "last_validation_psnr": 24.6380727, "training_elapsed_seconds": 1643.4698, "peak_gpu_allocated_mib": 6149.7}},
-  "export": {"parameters": 1511814, "max_absolute_error": {"256x256": 0.0, "128x192": 0.0}, "gpu_latency_ms": 2.6975461}
+  "test_set_status": "Official test tiers were previously exposed during Gate 1 and are development-reference evaluations.",
+  "title": "PPHD Gate 2 frequency-decoupled sprint v3",
+  "training_summary": {
+    "S2_H_dehaze": {
+      "best_validation_epoch": 98,
+      "best_validation_psnr": 24.71121398078071,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 24.154551696777343,
+      "peak_gpu_allocated_mib": 5857.498046875,
+      "peak_gpu_reserved_mib": 6340.0,
+      "training_elapsed_seconds": 1333.3840615311638
+    },
+    "S3_freq_uniform": {
+      "best_validation_epoch": 95,
+      "best_validation_psnr": 24.697209061516656,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 24.625266393025715,
+      "peak_gpu_allocated_mib": 6143.11767578125,
+      "peak_gpu_reserved_mib": 6560.0,
+      "training_elapsed_seconds": 1966.5514196855947
+    },
+    "S4_freq_pphd": {
+      "best_validation_epoch": 93,
+      "best_validation_psnr": 24.714563793606228,
+      "epochs_recorded": 100,
+      "last_validation_psnr": 24.638072734408908,
+      "peak_gpu_allocated_mib": 6149.67578125,
+      "peak_gpu_reserved_mib": 6574.0,
+      "training_elapsed_seconds": 1643.4698092257604
+    }
+  }
 }

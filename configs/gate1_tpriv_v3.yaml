@@ -1,0 +1,32 @@
+mode: teachers
+data:
+  root: $SATEHAZE1K_ROOT
+  subsets: all
+  train_split: train
+  eval_split: val
+  test_split: test
+  split_manifest: split_manifest_seed42.json
+  crop_size: 256
+  clear_fraction: 0.05
+teachers:
+  base_dim: 48
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+  fusion:
+    window_size: 15
+    use_rgb_context: true
+training:
+  seed: 42
+  epochs: 100
+  batch_size: 4
+  num_workers: 8
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  output_dir: runs/gate1_tpriv_v3
+  resume: null
+  teacher_selection:
+  - privileged
+fusion_checkpoint: runs/gate2_students_v2/calibration/fusion_calibrated.pt
