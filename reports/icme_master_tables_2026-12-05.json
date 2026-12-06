@@ -50,10 +50,15 @@
     "d5f36d31c8262596b01ce28db3ac12f0084d79c5302cad45e9edbcb5f9ff5f0f  runs/rice1_zero_tuning/export/E2_priv_freq_H.ts"
   ],
   "latency_anomaly": {
+    "historical_s0_eager_ms": 3.5921,
+    "historical_e2_torchscript_ms": 2.05,
+    "historical_mixed_protocol_confirmed": true,
+    "current_s0_eager_ms": 3.797743837349117,
+    "current_e2_eager_ms": 3.781399754807353,
+    "current_e2_torchscript_ms": 2.0353244757279754,
     "rice_report_text_ms": 22.7,
     "rice_export_json_ms": 2.7000593720003963,
-    "gate2_export_json_ms": 2.8520043613389134,
-    "exporter_protocol": "The existing exporter uses a 256x256 batch-1 input under torch.inference_mode(), 50 warmups, and 200 timed forwards with CUDA synchronization after each forward. The Rice report prose is inconsistent with its adjacent export JSON by one decimal place."
+    "explanation": "The earlier S0 and E2 numbers mixed eager and TorchScript execution. The 22.70 ms RICE report prose value conflicts with its export JSON record of 2.7001 ms."
   },
   "tables": {
     "SateHaze1k": {
@@ -922,60 +927,55 @@
     "gpu": "NVIDIA GeForce RTX 4090",
     "torch": "2.7.1+cu128",
     "protocol": {
-      "precision": "FP32",
+      "execution": "PyTorch Eager FP32 for every model",
       "batch_size": 1,
+      "context": "torch.inference_mode()",
       "warmup": 50,
       "repeats": 200,
-      "synchronization": "after every forward",
-      "context": "torch.inference_mode()"
+      "synchronization": "torch.cuda.synchronize after each timed forward",
+      "torchscript": "E2 only, separately recorded at 256x256"
     },
     "rows": [
       {
         "model": "S0_baseline",
         "parameters": 1511814,
         "gmacs_256": 4.740786176,
-        "latency_256_ms": 3.5921341041103005,
-        "latency_512_ms": 6.543617001734674,
+        "latency_256_ms": 3.797743837349117,
+        "latency_512_ms": 6.548193721100688,
+        "torchscript_ms": null,
         "precision": "FP32",
+        "execution": "PyTorch Eager",
         "batch_size": 1,
         "inference_mode": true,
         "warmup": 50,
         "repeats": 200,
-        "source": "PureRGBStudent S0 baseline architecture"
+        "source": "runs/gate2_students_v2/S0_baseline/checkpoints/best.pt"
       },
       {
-        "model": "E2_priv_freq_H@gate2_students_v3",
+        "model": "E2_priv_freq_H",
         "parameters": 1511814,
         "gmacs_256": 4.740786176,
-        "latency_256_ms": 2.054304089397192,
-        "latency_512_ms": 5.359400003217161,
+        "latency_256_ms": 3.781399754807353,
+        "latency_512_ms": 6.547360895201564,
+        "torchscript_ms": 2.0353244757279754,
         "precision": "FP32",
+        "execution": "PyTorch Eager",
         "batch_size": 1,
         "inference_mode": true,
         "warmup": 50,
         "repeats": 200,
-        "source": "runs/gate2_students_v3/export/E2_priv_freq_H.ts"
+        "source": "runs/gate2_students_v3/E2_priv_freq_H/checkpoints/best.pt",
+        "torchscript_source": "runs/gate2_students_v3/export/E2_priv_freq_H.ts"
       },
       {
-        "model": "E2_priv_freq_H@rice1_zero_tuning",
-        "parameters": 1511814,
-        "gmacs_256": 4.740786176,
-        "latency_256_ms": 2.030970803461969,
-        "latency_512_ms": 5.338645689189434,
-        "precision": "FP32",
-        "batch_size": 1,
-        "inference_mode": true,
-        "warmup": 50,
-        "repeats": 200,
-        "source": "runs/rice1_zero_tuning/export/E2_priv_freq_H.ts"
-      },
-      {
-        "model": "T_priv_v3 (Teacher)",
+        "model": "T_priv_v3",
         "parameters": 3378254,
         "gmacs_256": 10.45640448,
-        "latency_256_ms": 5.792033867910504,
-        "latency_512_ms": 13.376964735798538,
+        "latency_256_ms": 5.6302476627752185,
+        "latency_512_ms": 13.319891258142889,
+        "torchscript_ms": null,
         "precision": "FP32",
+        "execution": "PyTorch Eager",
         "batch_size": 1,
         "inference_mode": true,
         "warmup": 50,
@@ -986,51 +986,64 @@
         "model": "AOD-Net",
         "parameters": 1761,
         "gmacs_256": 0.114425856,
-        "latency_256_ms": 0.3269453253597021,
-        "latency_512_ms": 0.9532267320901155,
+        "latency_256_ms": 0.33864978700876236,
+        "latency_512_ms": 0.9613423608243465,
+        "torchscript_ms": null,
         "precision": "FP32",
+        "execution": "PyTorch Eager",
         "batch_size": 1,
         "inference_mode": true,
         "warmup": 50,
-        "repeats": 200
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/AOD-Net/best.pt"
       },
       {
         "model": "GridDehazeNet",
         "parameters": 958051,
         "gmacs_256": 19.203620864,
-        "latency_256_ms": 6.449442729353905,
-        "latency_512_ms": 13.53840600233525,
+        "latency_256_ms": 6.565715917386115,
+        "latency_512_ms": 13.562432872131467,
+        "torchscript_ms": null,
         "precision": "FP32",
+        "execution": "PyTorch Eager",
         "batch_size": 1,
         "inference_mode": true,
         "warmup": 50,
-        "repeats": 200
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/GridDehazeNet/best.pt"
       },
       {
         "model": "FFA-Net",
         "parameters": 4455913,
         "gmacs_256": 287.281572352,
-        "latency_256_ms": 18.1209091283381,
-        "latency_512_ms": 98.05930419359356,
+        "latency_256_ms": 18.05846532806754,
+        "latency_512_ms": 98.59923525713384,
+        "torchscript_ms": null,
         "precision": "FP32",
+        "execution": "PyTorch Eager",
         "batch_size": 1,
         "inference_mode": true,
         "warmup": 50,
-        "repeats": 200
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/FFA-Net/best.pt"
       },
       {
         "model": "DehazeFormer-S",
         "parameters": 1284884,
         "gmacs_256": 15.474952928,
-        "latency_256_ms": 12.127162856049836,
-        "latency_512_ms": 24.454218265600502,
+        "latency_256_ms": 12.122491747140884,
+        "latency_512_ms": 24.40823163371533,
+        "torchscript_ms": null,
         "precision": "FP32",
+        "execution": "PyTorch Eager",
         "batch_size": 1,
         "inference_mode": true,
         "warmup": 50,
-        "repeats": 200
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/DehazeFormer-S/best.pt"
       }
-    ]
+    ],
+    "comparison_note": "S0 and E2 share the same PureRGBStudent architecture. The earlier 3.59 ms S0 result used Eager while the earlier 2.05 ms E2 result used TorchScript. The current report uses unified Eager FP32 rows and separately reports E2 TorchScript."
   },
   "figures": {
     "files": [
@@ -1042,9 +1055,9 @@
       },
       {
         "png": "reports/paper_figures/fig_efficiency_tradeoff.png",
-        "png_bytes": 129692,
+        "png_bytes": 129974,
         "pdf": "reports/paper_figures/fig_efficiency_tradeoff.pdf",
-        "pdf_bytes": 19215
+        "pdf_bytes": 19214
       },
       {
         "png": "reports/paper_figures/fig_prior_weights.png",
@@ -1211,5 +1224,25 @@
         }
       ]
     }
+  },
+  "raw_visual_pack": {
+    "path": "reports/raw_visual_pack.tar.gz",
+    "manifest": "reports/raw_visual_pack/manifest.json",
+    "samples": 15,
+    "satehaze1k_per_subset": 3,
+    "rice1": 6,
+    "contents_per_sample": [
+      "hazy.png",
+      "gt.png",
+      "s0.png",
+      "e0.png",
+      "e2.png",
+      "grid.png",
+      "ffa.png",
+      "dehazeformer.png",
+      "H_map.npy",
+      "per_image_metrics.json"
+    ],
+    "png_size": "512x512 RGB; PNG compression level 0"
   }
 }
