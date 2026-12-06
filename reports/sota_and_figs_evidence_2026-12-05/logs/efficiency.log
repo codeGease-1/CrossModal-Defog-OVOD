@@ -1,0 +1,111 @@
+{"model": "AOD-Net", "parameters": 1761, "gmacs_256": 0.114425856, "latency_256_ms": 0.32147718593478203, "latency_512_ms": 0.9515251917764544, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+{"model": "GridDehazeNet", "parameters": 958051, "gmacs_256": 19.203620864, "latency_256_ms": 6.143531310372055, "latency_512_ms": 13.514295378699899, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+{"model": "FFA-Net", "parameters": 4455913, "gmacs_256": 287.281572352, "latency_256_ms": 18.075236226432025, "latency_512_ms": 98.0115021392703, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{"model": "DehazeFormer-S", "parameters": 1284884, "gmacs_256": 15.474952928, "latency_256_ms": 11.81738693267107, "latency_512_ms": 24.276065696030855, "precision": "FP32", "batch_size": 1, "inference_mode": true, "warmup": 50, "repeats": 200}
+{
+  "output": "runs/sota_and_figs/efficiency.json",
+  "rows": [
+    {
+      "model": "S0_baseline",
+      "parameters": 1511814,
+      "gmacs_256": 4.740786176,
+      "latency_256_ms": 3.5921341041103005,
+      "latency_512_ms": 6.543617001734674,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200,
+      "source": "PureRGBStudent S0 baseline architecture"
+    },
+    {
+      "model": "E2_priv_freq_H@gate2_students_v3",
+      "parameters": 1511814,
+      "gmacs_256": 4.740786176,
+      "latency_256_ms": 1.9512038817629218,
+      "latency_512_ms": 5.337120364420116,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200,
+      "source": "runs/gate2_students_v3/export/E2_priv_freq_H.ts"
+    },
+    {
+      "model": "E2_priv_freq_H@rice1_zero_tuning",
+      "parameters": 1511814,
+      "gmacs_256": 4.740786176,
+      "latency_256_ms": 1.9515964528545737,
+      "latency_512_ms": 5.328085911460221,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200,
+      "source": "runs/rice1_zero_tuning/export/E2_priv_freq_H.ts"
+    },
+    {
+      "model": "T_priv_v3 (Teacher)",
+      "parameters": 3378254,
+      "gmacs_256": 10.45640448,
+      "latency_256_ms": 5.437850556336343,
+      "latency_512_ms": 13.262578318826854,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200,
+      "source": "runs/gate1_tpriv_v3/checkpoints/best.pt"
+    },
+    {
+      "model": "AOD-Net",
+      "parameters": 1761,
+      "gmacs_256": 0.114425856,
+      "latency_256_ms": 0.32147718593478203,
+      "latency_512_ms": 0.9515251917764544,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    },
+    {
+      "model": "GridDehazeNet",
+      "parameters": 958051,
+      "gmacs_256": 19.203620864,
+      "latency_256_ms": 6.143531310372055,
+      "latency_512_ms": 13.514295378699899,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    },
+    {
+      "model": "FFA-Net",
+      "parameters": 4455913,
+      "gmacs_256": 287.281572352,
+      "latency_256_ms": 18.075236226432025,
+      "latency_512_ms": 98.0115021392703,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    },
+    {
+      "model": "DehazeFormer-S",
+      "parameters": 1284884,
+      "gmacs_256": 15.474952928,
+      "latency_256_ms": 11.81738693267107,
+      "latency_512_ms": 24.276065696030855,
+      "precision": "FP32",
+      "batch_size": 1,
+      "inference_mode": true,
+      "warmup": 50,
+      "repeats": 200
+    }
+  ]
+}

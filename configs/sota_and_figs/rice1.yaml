@@ -1,0 +1,11 @@
+dataset: rice1
+root: /root/gpufree-share/datasets/RICE
+manifest: /root/gpufree-share/datasets/RICE/rice1_split_manifest_seed42.json
+seed: 42
+epochs: 100
+crop_size: 256
+clear_fraction: 0.05
+optimizer: AdamW
+learning_rate: 0.0002
+weight_decay: 0.0001
+selection: validation_overall_psnr

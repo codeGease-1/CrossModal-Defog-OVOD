@@ -1,0 +1,1248 @@
+{
+  "date": "2026-12-05",
+  "protocol": {
+    "seed": 42,
+    "epochs": 100,
+    "crop_size": 256,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "selection": "best validation overall PSNR",
+    "sate_manifest_sha256": "04c1c5105c6ff926d9494c0fe256ef3f74e3a3ad8766cfa7c862faf003799879",
+    "rice_manifest_sha256": "cc3f46e78cd3259bc7ed484849993648b2b17f8732346b92cab521e36cad9fb2",
+    "test_history": "SateHaze1k official test and RICE1 sealed test were evaluated in prior PPHD runs. Results here are same-protocol comparisons, not first-use confirmation."
+  },
+  "frozen_pphd_assets_unchanged": true,
+  "frozen_pphd_asset_hashes": [
+    "04c1c5105c6ff926d9494c0fe256ef3f74e3a3ad8766cfa7c862faf003799879  /root/gpufree-share/datasets/SateHaze1k/split_manifest_seed42.json",
+    "cc3f46e78cd3259bc7ed484849993648b2b17f8732346b92cab521e36cad9fb2  /root/gpufree-share/datasets/RICE/rice1_split_manifest_seed42.json",
+    "226ec281c816b0d37ed7ccdbdea80148e8a556e3188d09f55c2e4676c5829fa5  runs/gate1_tpriv_v3/checkpoints/best.pt",
+    "3cae480e1490392993be7268ef844f95fcc144173f3f24a32b49a78c151d0f0f  runs/gate1_tpriv_v3/checkpoints/last.pt",
+    "f6c92cb7052ac054000c77cf251f2d5af971b2360d64c7403c57995a8d4e7a48  runs/gate1_teachers/checkpoints/T_rgb/best.pt",
+    "da61a2555fad80e45e449f8f809dfecf071c75ec34640abc4ad882927b56a440  runs/gate1_teachers/checkpoints/T_rgb/last.pt",
+    "32023df29f9a49b127bb63cb04a164d1410ec79b2353f4b2977d6be7ffd0ecc5  runs/gate1_teachers/checkpoints/T_gray/best.pt",
+    "939355b4ee8b32d6ef982be5d3dc864b0f382e58408f46310544b3e9a8fbcbcc  runs/gate1_teachers/checkpoints/T_gray/last.pt",
+    "154ee0f38721b310346522e1f93affc0a6c783a5ec2514244810b85208c546a6  runs/gate1_teachers/checkpoints/T_clean/best.pt",
+    "a2dda42bcf6e9c195f895548f0397e8ea9ba35ddd39b2ca6b797cde005c36748  runs/gate1_teachers/checkpoints/T_clean/last.pt",
+    "731bf20a01badb12901148307fdfebe62b59ec53069c832a3c42d6645d2547dd  runs/gate2_students_v2/calibration/fusion_calibrated.pt",
+    "70ca5d6f6e41b7224e7e0f7d254bba5966a034fba8abf4b625bf1ef19478684c  runs/gate2_students_v2/S0_baseline/checkpoints/best.pt",
+    "8391620e2ebb5a8d2d1d7cd8a88c64a4d07f943d710f2958075fe09a5bf71637  runs/gate2_students_v2/S0_baseline/checkpoints/last.pt",
+    "e145661d7a5dc621ca4ee3768e97dc638a8a9c9683150e94b5bada45934068f7  runs/gate2_students_v3/E0_rgb_distill_ctrl/checkpoints/best.pt",
+    "65c570fd3d18253ee304ea28a8a22891f7468843175da9f11ca90c77c2bfa8c8  runs/gate2_students_v3/E0_rgb_distill_ctrl/checkpoints/last.pt",
+    "50966ac8692b2ff06b97d8392dffb50f37505a92905baecb83607592c1f28f6a  runs/gate2_students_v3/E1_priv_uniform/checkpoints/best.pt",
+    "0f5c296467c02986895d7d3506b13dbbadcbc8a5a9954353f8aef03ab4159075  runs/gate2_students_v3/E1_priv_uniform/checkpoints/last.pt",
+    "dad3c1e8d2f69db280aa83e957b6a94cbcdbff568488cadff3d6ec903617d841  runs/gate2_students_v3/E2_priv_freq_H/checkpoints/best.pt",
+    "003e80cd2ec8349c4bf935e0917c41c1e3497f99abf2045cff2e58d2ac101a52  runs/gate2_students_v3/E2_priv_freq_H/checkpoints/last.pt",
+    "4c2f9be922b3fecb81165230b4d621872d039ad64576e4f66c69fcc7bc367e97  runs/gate2_students_v3/export/E2_priv_freq_H.ts",
+    "2726aa6fc9aa7ebb55913abf718fe6f345527e4bb30e612ec398c83506aff006  runs/rice1_zero_tuning/calibration/fusion_calibrated.pt",
+    "f054de982e1b91ca1cada5b315a1e50db1b99f78da0f1a81592f78f35209c2a2  runs/rice1_zero_tuning/teachers/T_priv_v3/checkpoints/best.pt",
+    "79ba5846a4145f1ec129deb822a9c55e7f7b3e410b5d327e5a95b3e5493e2eb1  runs/rice1_zero_tuning/teachers/T_priv_v3/checkpoints/last.pt",
+    "70699f3d38851efb9c9631a7c760cd652a227463376a2275a9eeb8dcffd0b1bf  runs/rice1_zero_tuning/teachers/T_rgb/checkpoints/best.pt",
+    "a9c90c0c6ca838c48e3185f83bc5f77c25c696a5ed56d3b8dcef7358677b0bbf  runs/rice1_zero_tuning/teachers/T_rgb/checkpoints/last.pt",
+    "339b3854ed2a4e45a7603a57bf27ec67f0616edbae507d85cefc093e479eaf30  runs/rice1_zero_tuning/students/S0_baseline/checkpoints/best.pt",
+    "a8e61f750569a66045b436332faebcf9f65a86770a74b346af823d8ec83c5bf3  runs/rice1_zero_tuning/students/S0_baseline/checkpoints/last.pt",
+    "87cd079f5e199c7bfa29ef65183871bcd1a313653983f6c5e8e4dfc2024221c4  runs/rice1_zero_tuning/students/E0_rgb_distill_ctrl/checkpoints/best.pt",
+    "5728d5efdbb3c4652468ade4bfcd8655765b7e2c8ad374251c7562618389ddfa  runs/rice1_zero_tuning/students/E0_rgb_distill_ctrl/checkpoints/last.pt",
+    "f05652e3b9c17f6fdfe2503c57de46f49ccb1bd14481f43b7d4639bcb40d4745  runs/rice1_zero_tuning/students/E1_priv_uniform/checkpoints/best.pt",
+    "4c5bb987b093efa90969978483fb81940ee0b2cfa878a10dff4041ddec5b223c  runs/rice1_zero_tuning/students/E1_priv_uniform/checkpoints/last.pt",
+    "d158c0198f7eb9b822b5b31bac96445b99f1c9d13df06b46614d459afd39129b  runs/rice1_zero_tuning/students/E2_priv_freq_H/checkpoints/best.pt",
+    "5a27b6a4fc2fc7d451b921a1ac2f134a8212ac624540bfa994be42cc18003a8b  runs/rice1_zero_tuning/students/E2_priv_freq_H/checkpoints/last.pt",
+    "d5f36d31c8262596b01ce28db3ac12f0084d79c5302cad45e9edbcb5f9ff5f0f  runs/rice1_zero_tuning/export/E2_priv_freq_H.ts"
+  ],
+  "latency_anomaly": {
+    "historical_s0_eager_ms": 3.5921,
+    "historical_e2_torchscript_ms": 2.05,
+    "historical_mixed_protocol_confirmed": true,
+    "current_s0_eager_ms": 3.797743837349117,
+    "current_e2_eager_ms": 3.781399754807353,
+    "current_e2_torchscript_ms": 2.0353244757279754,
+    "rice_report_text_ms": 22.7,
+    "rice_export_json_ms": 2.7000593720003963,
+    "explanation": "The earlier S0 and E2 numbers mixed eager and TorchScript execution. The 22.70 ms RICE report prose value conflicts with its export JSON record of 2.7001 ms."
+  },
+  "tables": {
+    "SateHaze1k": {
+      "best": {
+        "AOD-Net": {
+          "Thin": {
+            "count": 45,
+            "psnr": 19.63237559000651,
+            "ssim": 0.7951220075289408
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 20.525772221883138,
+            "ssim": 0.8819237920973036
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 16.118808449639214,
+            "ssim": 0.660596043533749
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 18.75898542050962,
+            "ssim": 0.7792139477199979
+          }
+        },
+        "GridDehazeNet": {
+          "Thin": {
+            "count": 45,
+            "psnr": 23.383330832587347,
+            "ssim": 0.849022552702162
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.446214124891494,
+            "ssim": 0.9094401597976685
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 19.90005323621962,
+            "ssim": 0.7421644965807597
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 22.909866064566152,
+            "ssim": 0.8335424030268633
+          }
+        },
+        "FFA-Net": {
+          "Thin": {
+            "count": 45,
+            "psnr": 23.14065645005968,
+            "ssim": 0.8480936831898159
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 26.076011996799046,
+            "ssim": 0.9129227823681302
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 20.40822253757053,
+            "ssim": 0.7426815032958984
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.20829699480975,
+            "ssim": 0.8345659896179481
+          }
+        },
+        "DehazeFormer-S": {
+          "Thin": {
+            "count": 45,
+            "psnr": 24.91759262084961,
+            "ssim": 0.852130220996009
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 26.29919514126248,
+            "ssim": 0.9194983720779419
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 22.275207392374675,
+            "ssim": 0.7485717217127482
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 24.497331718162254,
+            "ssim": 0.8400667715955663
+          }
+        },
+        "T_rgb": {
+          "Thin": {
+            "count": 45,
+            "psnr": 24.22754046122233,
+            "ssim": 0.8530139764149983
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.87824838426378,
+            "ssim": 0.9153835084703233
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.77528389824761,
+            "ssim": 0.7542543941073947
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.960357581244576,
+            "ssim": 0.8408839596642388
+          }
+        },
+        "T_priv_v3": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 27.451483917236327,
+            "ssim": 0.9155870146221585
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.8778685675727,
+            "ssim": 0.7505802379714118
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 24.15712725321452,
+            "ssim": 0.8491722702980041
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 24.49549324600785,
+            "ssim": 0.8384465076305249
+          }
+        },
+        "S0_baseline": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.092608896891274,
+            "ssim": 0.9140056954489814
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 22.16511274267126,
+            "ssim": 0.8203635493914286
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 19.718248070610894,
+            "ssim": 0.716539290216234
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 21.68448126051161,
+            "ssim": 0.8305456625090705
+          }
+        },
+        "E0_rgb_distill_ctrl": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.739177958170572,
+            "ssim": 0.9168350471390618
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.67269778781467,
+            "ssim": 0.8342775653909754
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.57162382337782,
+            "ssim": 0.7407022343741523
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 23.707291581895618,
+            "ssim": 0.845295414659712
+          }
+        },
+        "E1_priv_uniform": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.62973323398166,
+            "ssim": 0.9164826644791497
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.876115530508535,
+            "ssim": 0.8339879565768772
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.77698800828722,
+            "ssim": 0.7392196337381999
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 24.221625349256726,
+            "ssim": 0.846261571513282
+          }
+        },
+        "E2_priv_freq_H": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 26.015791744656035,
+            "ssim": 0.9181943125194973
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.93579524004901,
+            "ssim": 0.8331485938142847
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.58674290974935,
+            "ssim": 0.7355926672617594
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 24.204851065741646,
+            "ssim": 0.8456588016615973
+          }
+        }
+      },
+      "last": {
+        "AOD-Net": {
+          "Thin": {
+            "count": 45,
+            "psnr": 19.016322792900933,
+            "ssim": 0.7874513122770521
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 20.09452135297987,
+            "ssim": 0.8796295801798503
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 17.28806381225586,
+            "ssim": 0.6733841525183784
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 18.799635986045555,
+            "ssim": 0.7801550149917602
+          }
+        },
+        "GridDehazeNet": {
+          "Thin": {
+            "count": 45,
+            "psnr": 24.72106997172038,
+            "ssim": 0.8557604008250767
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.2297058529324,
+            "ssim": 0.9104941222402785
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.804000473022462,
+            "ssim": 0.7594127999411688
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.918258765891746,
+            "ssim": 0.8418891076688413
+          }
+        },
+        "FFA-Net": {
+          "Thin": {
+            "count": 45,
+            "psnr": 18.037753592597113,
+            "ssim": 0.7378324694103665
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 18.256375397576225,
+            "ssim": 0.7921046680874295
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 13.613273938496908,
+            "ssim": 0.479470686117808
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 16.635800976223415,
+            "ssim": 0.669802607871868
+          }
+        },
+        "DehazeFormer-S": {
+          "Thin": {
+            "count": 45,
+            "psnr": 24.948622724745007,
+            "ssim": 0.8501617405149672
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 27.360217878553602,
+            "ssim": 0.9211336347791884
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 22.45591295030382,
+            "ssim": 0.747507107257843
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 24.921584517867476,
+            "ssim": 0.8396008275173329
+          }
+        },
+        "T_rgb": {
+          "Thin": {
+            "count": 45,
+            "psnr": 24.22754046122233,
+            "ssim": 0.8530139764149983
+          },
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.87824838426378,
+            "ssim": 0.9153835084703233
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.77528389824761,
+            "ssim": 0.7542543941073947
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.960357581244576,
+            "ssim": 0.8408839596642388
+          }
+        },
+        "T_priv_v3": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 27.451483917236327,
+            "ssim": 0.9155870146221585
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 21.8778685675727,
+            "ssim": 0.7505802379714118
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 24.15712725321452,
+            "ssim": 0.8491722702980041
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 24.49549324600785,
+            "ssim": 0.8384465076305249
+          }
+        },
+        "S0_baseline": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.092608896891274,
+            "ssim": 0.9140056954489814
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 22.16511274267126,
+            "ssim": 0.8203635493914286
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 19.718248070610894,
+            "ssim": 0.716539290216234
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 21.68448126051161,
+            "ssim": 0.8305456625090705
+          }
+        },
+        "E0_rgb_distill_ctrl": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.689069747924805,
+            "ssim": 0.9135042362742953
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.055502616034612,
+            "ssim": 0.8277905141865766
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 20.778765826755098,
+            "ssim": 0.731430439154307
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 22.698672273423938,
+            "ssim": 0.8384368671311273
+          }
+        },
+        "E1_priv_uniform": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 25.65120112101237,
+            "ssim": 0.9129182471169366
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 22.89920829490379,
+            "ssim": 0.8267749168254711
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 20.430856408013238,
+            "ssim": 0.7297180533409119
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 22.615567355685762,
+            "ssim": 0.8376884500185648
+          }
+        },
+        "E2_priv_freq_H": {
+          "Moderate": {
+            "count": 45,
+            "psnr": 26.46157875061035,
+            "ssim": 0.9145466128985087
+          },
+          "Overall": {
+            "count": 135,
+            "psnr": 23.24704967074924,
+            "ssim": 0.8262612024943033
+          },
+          "Thick": {
+            "count": 45,
+            "psnr": 20.586638090345595,
+            "ssim": 0.7274863759676615
+          },
+          "Thin": {
+            "count": 45,
+            "psnr": 22.692932171291776,
+            "ssim": 0.8367506186167399
+          }
+        }
+      }
+    },
+    "RICE1": {
+      "best": {
+        "AOD-Net": {
+          "Overall": {
+            "count": 100,
+            "psnr": 24.007743129730226,
+            "ssim": 0.8451224607229233
+          }
+        },
+        "GridDehazeNet": {
+          "Overall": {
+            "count": 100,
+            "psnr": 29.841695652008056,
+            "ssim": 0.9262897020578384
+          }
+        },
+        "FFA-Net": {
+          "Overall": {
+            "count": 100,
+            "psnr": 31.38424280166626,
+            "ssim": 0.9384248346090317
+          }
+        },
+        "DehazeFormer-S": {
+          "Overall": {
+            "count": 100,
+            "psnr": 32.21846700668335,
+            "ssim": 0.9277831524610519
+          }
+        },
+        "T_rgb": {
+          "Overall": {
+            "count": 100,
+            "psnr": 31.002886447906494,
+            "ssim": 0.9306697994470596
+          }
+        },
+        "T_priv_v3": {
+          "Overall": {
+            "count": 100,
+            "psnr": 31.25761468887329,
+            "ssim": 0.9310231357812881
+          }
+        },
+        "S0_baseline": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.17104549407959,
+            "ssim": 0.9092339736223221
+          }
+        },
+        "E0_rgb_distill_ctrl": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.44863090515137,
+            "ssim": 0.89459068775177
+          }
+        },
+        "E1_priv_uniform": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.657058181762697,
+            "ssim": 0.9110033571720123
+          }
+        },
+        "E2_priv_freq_H": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.815206451416017,
+            "ssim": 0.9114482080936432
+          }
+        }
+      },
+      "last": {
+        "AOD-Net": {
+          "Overall": {
+            "count": 100,
+            "psnr": 24.08347496032715,
+            "ssim": 0.8472876018285751
+          }
+        },
+        "GridDehazeNet": {
+          "Overall": {
+            "count": 100,
+            "psnr": 29.472994842529296,
+            "ssim": 0.9279577922821045
+          }
+        },
+        "FFA-Net": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.499646682739257,
+            "ssim": 0.9360847717523575
+          }
+        },
+        "DehazeFormer-S": {
+          "Overall": {
+            "count": 100,
+            "psnr": 31.02471700668335,
+            "ssim": 0.9255266857147216
+          }
+        },
+        "T_rgb": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.051330547332764,
+            "ssim": 0.9273526167869568
+          }
+        },
+        "T_priv_v3": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.726527442932127,
+            "ssim": 0.9293858945369721
+          }
+        },
+        "S0_baseline": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.240992107391357,
+            "ssim": 0.9081853884458542
+          }
+        },
+        "E0_rgb_distill_ctrl": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.267616119384765,
+            "ssim": 0.8935869354009628
+          }
+        },
+        "E1_priv_uniform": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.657058181762697,
+            "ssim": 0.9110033571720123
+          }
+        },
+        "E2_priv_freq_H": {
+          "Overall": {
+            "count": 100,
+            "psnr": 30.44196159362793,
+            "ssim": 0.9097663563489914
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "satehaze1k": {
+      "AOD-Net": {
+        "dataset": "satehaze1k",
+        "model": "AOD-Net",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 93,
+        "params": 1761,
+        "amp": "none",
+        "batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 683.0749260559678,
+        "peak_gpu_allocated_mib": 1421.16943359375,
+        "best_validation_psnr": 18.433411757151287
+      },
+      "GridDehazeNet": {
+        "dataset": "satehaze1k",
+        "model": "GridDehazeNet",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 86,
+        "params": 958051,
+        "amp": "none",
+        "batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 1203.7670413032174,
+        "peak_gpu_allocated_mib": 7179.708984375,
+        "best_validation_psnr": 24.66239335801866
+      },
+      "FFA-Net": {
+        "dataset": "satehaze1k",
+        "model": "FFA-Net",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 68,
+        "params": 4455913,
+        "amp": "bf16",
+        "batch_size": 8,
+        "micro_batch_size": 2,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 5338.6516696615145,
+        "peak_gpu_allocated_mib": 6011.5576171875,
+        "best_validation_psnr": 24.441265212164986
+      },
+      "DehazeFormer-S": {
+        "dataset": "satehaze1k",
+        "model": "DehazeFormer-S",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 97,
+        "params": 1284884,
+        "amp": "none",
+        "batch_size": 8,
+        "micro_batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 2792.1408843146637,
+        "peak_gpu_allocated_mib": 12681.71533203125,
+        "best_validation_psnr": 25.42968071831597
+      }
+    },
+    "rice1": {
+      "AOD-Net": {
+        "dataset": "rice1",
+        "model": "AOD-Net",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 98,
+        "params": 1761,
+        "amp": "none",
+        "batch_size": 8,
+        "micro_batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 199.40157081838697,
+        "peak_gpu_allocated_mib": 1434.16943359375,
+        "best_validation_psnr": 25.565893936157227
+      },
+      "GridDehazeNet": {
+        "dataset": "rice1",
+        "model": "GridDehazeNet",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 95,
+        "params": 958051,
+        "amp": "none",
+        "batch_size": 8,
+        "micro_batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 592.0758783165365,
+        "peak_gpu_allocated_mib": 7179.70947265625,
+        "best_validation_psnr": 31.352481174468995
+      },
+      "FFA-Net": {
+        "dataset": "rice1",
+        "model": "FFA-Net",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 93,
+        "params": 4455913,
+        "amp": "bf16",
+        "batch_size": 8,
+        "micro_batch_size": 2,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 2524.3016753084958,
+        "peak_gpu_allocated_mib": 6011.5576171875,
+        "best_validation_psnr": 31.87317876815796
+      },
+      "DehazeFormer-S": {
+        "dataset": "rice1",
+        "model": "DehazeFormer-S",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 84,
+        "params": 1284884,
+        "amp": "none",
+        "batch_size": 8,
+        "micro_batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 1235.8814611695707,
+        "peak_gpu_allocated_mib": 12681.71533203125,
+        "best_validation_psnr": 33.08970022201538
+      }
+    }
+  },
+  "training_anomalies": [
+    {
+      "dataset": "SateHaze1k",
+      "model": "FFA-Net",
+      "epochs": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "train_loss": [
+        0.05017604504588663,
+        1590.523963938175,
+        0.14335956714828224,
+        0.14396106975847014,
+        0.14469419867165534,
+        0.143861908155183,
+        0.14420973368938647,
+        0.144065064560695,
+        0.14360909070819616,
+        0.14402717368348555,
+        0.1435612882578782,
+        0.1432915602025448,
+        0.14556079770566202,
+        0.14532046617173097,
+        0.14186851671148165,
+        0.14518063254289182,
+        0.14321048846285717,
+        0.1430092781197791,
+        0.14431695293123817,
+        0.14345193373075887,
+        0.14435994416913567,
+        0.14354402928010507,
+        0.14528868960983612,
+        0.14516913047169938,
+        0.1453050034778083,
+        0.14136939946854232
+      ],
+      "validation_psnr": [
+        19.554748810662165,
+        16.129854435390897,
+        16.124335066477457,
+        16.132705190446643,
+        16.125032541486952,
+        16.120026069217257,
+        16.11422807905409,
+        16.126020166609024,
+        16.114996348487008,
+        16.12034599516127,
+        16.125997479756673,
+        16.121062903934053,
+        16.12072106467353,
+        16.121227720048694,
+        16.124921554989285,
+        16.127118386162653,
+        16.132060485415987,
+        16.127428584628635,
+        16.121606233384874,
+        16.124796401129828,
+        16.12550686730279,
+        16.116836664411757,
+        16.12604431576199,
+        16.118995804256862,
+        16.124749109480117,
+        16.117904747856986
+      ],
+      "validation_ssim": [
+        0.7753508753246732,
+        0.6423867682615916,
+        0.6425073550807106,
+        0.6424471239248911,
+        0.6425147652626038,
+        0.6425156546963586,
+        0.6425052192476061,
+        0.6425177117188772,
+        0.6425154341591729,
+        0.642528357108434,
+        0.642525522576438,
+        0.6425318843788571,
+        0.6425337102678087,
+        0.6425383832719591,
+        0.6425374216503568,
+        0.6425288438796997,
+        0.6424766772323185,
+        0.642528400156233,
+        0.642543715900845,
+        0.6425418390168084,
+        0.6425462338659499,
+        0.6425421946578556,
+        0.6425518896844652,
+        0.642553002304501,
+        0.6425471577379439,
+        0.6425542871157328
+      ],
+      "note": "Abrupt instability began at epoch 74 and persisted through epoch 99. Best checkpoint remains epoch 68. Both best and last test metrics are reported, and the full epoch history is archived."
+    }
+  ],
+  "failed_attempts": [
+    {
+      "path": "runs/sota_and_figs/failed/satehaze1k_AOD-Net_attempt1",
+      "reason": "Epoch-0 checkpoint write completed but JSON stdout used an invalid flush keyword. Preserved without table inclusion."
+    },
+    {
+      "path": "runs/sota_and_figs/failed/satehaze1k_GridDehazeNet_preofficial",
+      "reason": "17-epoch trial used the preliminary grid implementation and was stopped when the architecture audit completed. Preserved and excluded from comparison."
+    },
+    {
+      "path": "runs/sota_and_figs/matrix_official.log",
+      "reason": "Initial official GridDehazeNet smoke exposed a center-grid index error. Corrected before the verified run."
+    },
+    {
+      "path": "runs/sota_and_figs/failed/satehaze1k_FFA-Net_batch2_attempt1",
+      "reason": "Stopped at epoch 2 to restore effective batch 8 and the same DataLoader augmentation trajectory as the other baselines. Preserved and excluded from comparison."
+    }
+  ],
+  "efficiency": {
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "torch": "2.7.1+cu128",
+    "protocol": {
+      "execution": "PyTorch Eager FP32 for every model",
+      "batch_size": 1,
+      "context": "torch.inference_mode()",
+      "warmup": 50,
+      "repeats": 200,
+      "synchronization": "torch.cuda.synchronize after each timed forward",
+      "torchscript": "E2 only, separately recorded at 256x256"
+    },
+    "rows": [
+      {
+        "model": "S0_baseline",
+        "parameters": 1511814,
+        "gmacs_256": 4.740786176,
+        "latency_256_ms": 3.797743837349117,
+        "latency_512_ms": 6.548193721100688,
+        "torchscript_ms": null,
+        "precision": "FP32",
+        "execution": "PyTorch Eager",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "runs/gate2_students_v2/S0_baseline/checkpoints/best.pt"
+      },
+      {
+        "model": "E2_priv_freq_H",
+        "parameters": 1511814,
+        "gmacs_256": 4.740786176,
+        "latency_256_ms": 3.781399754807353,
+        "latency_512_ms": 6.547360895201564,
+        "torchscript_ms": 2.0353244757279754,
+        "precision": "FP32",
+        "execution": "PyTorch Eager",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "runs/gate2_students_v3/E2_priv_freq_H/checkpoints/best.pt",
+        "torchscript_source": "runs/gate2_students_v3/export/E2_priv_freq_H.ts"
+      },
+      {
+        "model": "T_priv_v3",
+        "parameters": 3378254,
+        "gmacs_256": 10.45640448,
+        "latency_256_ms": 5.6302476627752185,
+        "latency_512_ms": 13.319891258142889,
+        "torchscript_ms": null,
+        "precision": "FP32",
+        "execution": "PyTorch Eager",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "runs/gate1_tpriv_v3/checkpoints/best.pt"
+      },
+      {
+        "model": "AOD-Net",
+        "parameters": 1761,
+        "gmacs_256": 0.114425856,
+        "latency_256_ms": 0.33864978700876236,
+        "latency_512_ms": 0.9613423608243465,
+        "torchscript_ms": null,
+        "precision": "FP32",
+        "execution": "PyTorch Eager",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/AOD-Net/best.pt"
+      },
+      {
+        "model": "GridDehazeNet",
+        "parameters": 958051,
+        "gmacs_256": 19.203620864,
+        "latency_256_ms": 6.565715917386115,
+        "latency_512_ms": 13.562432872131467,
+        "torchscript_ms": null,
+        "precision": "FP32",
+        "execution": "PyTorch Eager",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/GridDehazeNet/best.pt"
+      },
+      {
+        "model": "FFA-Net",
+        "parameters": 4455913,
+        "gmacs_256": 287.281572352,
+        "latency_256_ms": 18.05846532806754,
+        "latency_512_ms": 98.59923525713384,
+        "torchscript_ms": null,
+        "precision": "FP32",
+        "execution": "PyTorch Eager",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/FFA-Net/best.pt"
+      },
+      {
+        "model": "DehazeFormer-S",
+        "parameters": 1284884,
+        "gmacs_256": 15.474952928,
+        "latency_256_ms": 12.122491747140884,
+        "latency_512_ms": 24.40823163371533,
+        "torchscript_ms": null,
+        "precision": "FP32",
+        "execution": "PyTorch Eager",
+        "batch_size": 1,
+        "inference_mode": true,
+        "warmup": 50,
+        "repeats": 200,
+        "source": "runs/sota_and_figs/satehaze1k/DehazeFormer-S/best.pt"
+      }
+    ],
+    "comparison_note": "S0 and E2 share the same PureRGBStudent architecture. The earlier 3.59 ms S0 result used Eager while the earlier 2.05 ms E2 result used TorchScript. The current report uses unified Eager FP32 rows and separately reports E2 TorchScript."
+  },
+  "figures": {
+    "files": [
+      {
+        "png": "reports/paper_figures/fig_ablation_ladder.png",
+        "png_bytes": 124481,
+        "pdf": "reports/paper_figures/fig_ablation_ladder.pdf",
+        "pdf_bytes": 15666
+      },
+      {
+        "png": "reports/paper_figures/fig_efficiency_tradeoff.png",
+        "png_bytes": 129974,
+        "pdf": "reports/paper_figures/fig_efficiency_tradeoff.pdf",
+        "pdf_bytes": 19214
+      },
+      {
+        "png": "reports/paper_figures/fig_prior_weights.png",
+        "png_bytes": 108270,
+        "pdf": "reports/paper_figures/fig_prior_weights.pdf",
+        "pdf_bytes": 16889
+      },
+      {
+        "png": "reports/paper_figures/fig_qualitative_rice1.png",
+        "png_bytes": 3142767,
+        "pdf": "reports/paper_figures/fig_qualitative_rice1.pdf",
+        "pdf_bytes": 606075
+      },
+      {
+        "png": "reports/paper_figures/fig_qualitative_satehaze1k.png",
+        "png_bytes": 9952603,
+        "pdf": "reports/paper_figures/fig_qualitative_satehaze1k.pdf",
+        "pdf_bytes": 1728316
+      }
+    ],
+    "qualitative_samples": {
+      "rice1_qualitative_samples": [
+        {
+          "name": "364",
+          "subset": "RICE1",
+          "score": 5.586372375488281,
+          "metrics": {
+            "S0_baseline": [
+              34.30851364135742,
+              0.9719233512878418
+            ],
+            "E0": [
+              38.81788635253906,
+              0.9786858558654785
+            ],
+            "E2": [
+              39.90965270996094,
+              0.9772273898124695
+            ],
+            "DehazeFormer-S": [
+              34.323280334472656,
+              0.9696037173271179
+            ],
+            "E2 (Ours)": [
+              39.90965270996094,
+              0.9772273898124695
+            ]
+          },
+          "baseline_name": "DehazeFormer-S"
+        },
+        {
+          "name": "499",
+          "subset": "RICE1",
+          "score": 3.022184371948242,
+          "metrics": {
+            "S0_baseline": [
+              26.856216430664062,
+              0.9500758647918701
+            ],
+            "E0": [
+              29.907501220703125,
+              0.9581602811813354
+            ],
+            "E2": [
+              32.156822204589844,
+              0.9649087190628052
+            ],
+            "DehazeFormer-S": [
+              29.1346378326416,
+              0.9268131256103516
+            ],
+            "E2 (Ours)": [
+              32.156822204589844,
+              0.9649087190628052
+            ]
+          },
+          "baseline_name": "DehazeFormer-S"
+        }
+      ],
+      "satehaze1k_qualitative_samples": [
+        {
+          "name": "040",
+          "subset": "Moderate",
+          "score": 0.9461803436279297,
+          "metrics": {
+            "S0_baseline": [
+              23.73284149169922,
+              0.8491219282150269
+            ],
+            "E0": [
+              25.0078125,
+              0.857461154460907
+            ],
+            "E2": [
+              26.033288955688477,
+              0.8591105341911316
+            ],
+            "DehazeFormer-S": [
+              25.087108612060547,
+              0.8595594167709351
+            ],
+            "E2 (Ours)": [
+              26.033288955688477,
+              0.8591105341911316
+            ]
+          },
+          "baseline_name": "DehazeFormer-S"
+        },
+        {
+          "name": "005",
+          "subset": "Thick",
+          "score": 0.7381439208984375,
+          "metrics": {
+            "S0_baseline": [
+              21.149219512939453,
+              0.7519701719284058
+            ],
+            "E0": [
+              22.269079208374023,
+              0.7673147916793823
+            ],
+            "E2": [
+              22.865201950073242,
+              0.7664720416069031
+            ],
+            "DehazeFormer-S": [
+              22.127058029174805,
+              0.7698244452476501
+            ],
+            "E2 (Ours)": [
+              22.865201950073242,
+              0.7664720416069031
+            ]
+          },
+          "baseline_name": "DehazeFormer-S"
+        },
+        {
+          "name": "018",
+          "subset": "Thick",
+          "score": 0.6054191589355469,
+          "metrics": {
+            "S0_baseline": [
+              20.352954864501953,
+              0.7581803202629089
+            ],
+            "E0": [
+              21.886192321777344,
+              0.7780520915985107
+            ],
+            "E2": [
+              22.515846252441406,
+              0.777594268321991
+            ],
+            "DehazeFormer-S": [
+              21.91042709350586,
+              0.7821207046508789
+            ],
+            "E2 (Ours)": [
+              22.515846252441406,
+              0.777594268321991
+            ]
+          },
+          "baseline_name": "DehazeFormer-S"
+        }
+      ]
+    }
+  },
+  "raw_visual_pack": {
+    "path": "reports/raw_visual_pack.tar.gz",
+    "manifest": "reports/raw_visual_pack/manifest.json",
+    "samples": 15,
+    "satehaze1k_per_subset": 3,
+    "rice1": 6,
+    "contents_per_sample": [
+      "hazy.png",
+      "gt.png",
+      "s0.png",
+      "e0.png",
+      "e2.png",
+      "grid.png",
+      "ffa.png",
+      "dehazeformer.png",
+      "H_map.npy",
+      "per_image_metrics.json"
+    ],
+    "png_size": "512x512 RGB; PNG compression level 0"
+  }
+}

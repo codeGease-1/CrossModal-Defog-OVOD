@@ -1,0 +1,16 @@
+{
+  "dataset": "rice1",
+  "model": "AOD-Net",
+  "seed": 42,
+  "epochs": 100,
+  "best_epoch": 98,
+  "params": 1761,
+  "amp": "none",
+  "batch_size": 8,
+  "micro_batch_size": 8,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "elapsed_seconds": 199.40157081838697,
+  "peak_gpu_allocated_mib": 1434.16943359375,
+  "best_validation_psnr": 25.565893936157227
+}

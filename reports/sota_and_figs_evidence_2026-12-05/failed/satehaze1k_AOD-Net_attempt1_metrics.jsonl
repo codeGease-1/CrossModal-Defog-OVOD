@@ -1,0 +1,1 @@
+{"epoch": 0, "train_loss": 0.3228373055656751, "val": {"Mixed": {"count": 90, "psnr": 16.157028081681993, "ssim": 0.7028162479400635}}, "val_overall": {"count": 90, "psnr": 16.157028081681993, "ssim": 0.7028162479400635}, "lr": 0.0002, "elapsed_seconds": 7.672380495816469, "peak_gpu_allocated_mib": 1421.16943359375, "model": "AOD-Net", "dataset": "satehaze1k", "amp": "none"}

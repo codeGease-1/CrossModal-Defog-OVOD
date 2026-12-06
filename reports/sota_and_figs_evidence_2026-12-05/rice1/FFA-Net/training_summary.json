@@ -1,0 +1,16 @@
+{
+  "dataset": "rice1",
+  "model": "FFA-Net",
+  "seed": 42,
+  "epochs": 100,
+  "best_epoch": 93,
+  "params": 4455913,
+  "amp": "bf16",
+  "batch_size": 8,
+  "micro_batch_size": 2,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.0001,
+  "elapsed_seconds": 2524.3016753084958,
+  "peak_gpu_allocated_mib": 6011.5576171875,
+  "best_validation_psnr": 31.87317876815796
+}
