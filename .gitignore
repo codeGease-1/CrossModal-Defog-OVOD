@@ -7,3 +7,5 @@ runs/
 *.pth
 *.torchscript
 .venv/
+reports/raw_visual_pack/
+reports/raw_visual_pack.tar.gz
