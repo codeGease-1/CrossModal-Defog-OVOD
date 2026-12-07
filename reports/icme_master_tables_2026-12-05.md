@@ -158,19 +158,23 @@ E2\_priv\_freq\_H & 30.44 / 0.9098 \\
 
 ## Unified RTX 4090 efficiency benchmark
 
-All Eager measurements use FP32, batch 1, `torch.inference_mode()`, 50 warmups, and 200 timed forwards with `torch.cuda.synchronize()` after each forward. GMACs include convolution, linear, and window-attention QK/AV operations. Elementwise operations, pooling, and resize are excluded. E2 TorchScript is measured separately at 256×256.
+PyTorch 2.7.1+cu128, CUDA 12.8, cuDNN 90701. All seven Eager rows use FP32 with TF32 and autocast disabled, batch 1, `torch.inference_mode()`, 50 warmups, and the mean of 200 timed forwards per input size. Each timed forward includes `torch.cuda.synchronize()`. The T_priv row includes prior fusion and restoration. GMACs cover convolution, linear, and window-attention QK/AV operations. Elementwise operations, pooling, and resize are excluded from GMACs.
 
-| Model | Parameters (M) | GMACs @256 | Eager @256 (ms) | Eager @512 (ms) | E2 TorchScript @256 (ms) |
-|---|---:|---:|---:|---:|---:|
-| S0_baseline | 1.5118 | 4.7408 | 3.7977 | 6.5482 | — |
-| E2_priv_freq_H | 1.5118 | 4.7408 | 3.7814 | 6.5474 | 2.0353 |
-| T_priv_v3 | 3.3783 | 10.4564 | 5.6302 | 13.3199 | — |
-| AOD-Net | 0.0018 | 0.1144 | 0.3386 | 0.9613 | — |
-| GridDehazeNet | 0.9581 | 19.2036 | 6.5657 | 13.5624 | — |
-| FFA-Net | 4.4559 | 287.2816 | 18.0585 | 98.5992 | — |
-| DehazeFormer-S | 1.2849 | 15.4750 | 12.1225 | 24.4082 | — |
+| Model | Parameters (M) | GMACs @256 | Eager @256 (ms) | Eager @512 (ms) |
+|---|---:|---:|---:|---:|
+| S0_baseline | 1.5118 | 4.7408 | 3.4987 | 6.8603 |
+| E2_priv_freq_H | 1.5118 | 4.7408 | 3.4753 | 6.8484 |
+| T_priv_v3 | 3.3783 | 10.4564 | 5.6350 | 15.2121 |
+| AOD-Net | 0.0018 | 0.1144 | 0.2517 | 0.4344 |
+| GridDehazeNet | 0.9581 | 19.2036 | 15.9422 | 70.3017 |
+| FFA-Net | 4.4559 | 287.2816 | 18.0768 | 100.0004 |
+| DehazeFormer-S | 1.2849 | 15.4750 | 11.9416 | 27.1418 |
 
-S0 and E2 share the same 1,511,814-parameter `PureRGBStudent` architecture. The earlier 3.59 ms S0 result measured PyTorch Eager, while the earlier 2.05 ms E2 result measured TorchScript. The RICE report prose value of 22.70 ms also conflicts with its export record of 2.7001 ms. The current unified Eager rows are 3.7977 ms for S0 and 3.7814 ms for E2. E2 TorchScript is recorded separately at 2.0353 ms.
+S0 and E2 share 1,511,814 parameters and 4.7408 GMACs at 256 pixels. With alternating timing order, the E2-minus-S0 differences were -0.0234 ms at 256 and -0.0119 ms at 512 (-0.67% and -0.17%).
+
+The efficiency figure uses their shared Eager mean of 3.4870 ms for the two same-architecture markers. The table and JSON retain the individually measured Eager means.
+
+Separate E2 TorchScript results: **2.1630 ms at 256×256** and **5.3899 ms at 512×512**.
 
 Training records
 
@@ -221,3 +225,11 @@ Exact training times, peak GPU allocation, checkpoint hashes, and failure-attemp
 ## Raw visual material export
 
 Exported 15 ranked 512×512 samples under `reports/raw_visual_pack/`, with eight PNG images, one float32 `H_map.npy`, and per-image PSNR/SSIM JSON per sample. SateHaze1k contains three samples each for Thin, Moderate, and Thick ranked by E2−S0 PSNR. RICE1 contains six top-ranked samples. The pullable archive is `reports/raw_visual_pack.tar.gz`. See `reports/raw_visual_pack/manifest.json` for exact filenames and metrics.
+
+## Selection previews (2026-12-07)
+
+The candidate pack contains 12 RICE1 samples, six SateHaze1k Moderate samples, and six SateHaze1k Thick samples. Candidate ranking uses per-image E2–S0 PSNR gains on already evaluated test sets. ROI coordinates, H statistics, and metrics are in the pack manifest.
+
+- `reports/paper_figures/select_grid_rice1.png`
+- `reports/paper_figures/select_grid_satehaze1k.png`
+- `reports/raw_visual_pack/manifest.json`

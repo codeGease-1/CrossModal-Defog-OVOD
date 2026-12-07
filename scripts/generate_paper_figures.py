@@ -6,6 +6,7 @@ import torch
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from PIL import Image
 from pphd.data import RICE, SateHaze1k
@@ -17,36 +18,88 @@ OUT=Path('reports/paper_figures')
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.titlesize':9,'pdf.fonttype':42,'ps.fonttype':42})
 
 
-def load_json(path): return json.loads(Path(path).read_text())
+def load_json(path): return json.loads(Path(path).read_text(encoding='utf-8'))
 def save(fig,name):
     OUT.mkdir(parents=True,exist_ok=True)
     fig.savefig(OUT/f'{name}.png',dpi=300,bbox_inches='tight')
     fig.savefig(OUT/f'{name}.pdf',bbox_inches='tight')
     plt.close(fig)
 
-def plot_priors():
-    sate=load_json('reports/gate1_tpriv_v3_2026-12-04.json')['results']['teachers']['T_priv']['best']
-    rice=load_json('reports/rice1_zero_tuning_2026-12-04.json')
-    labels=['Thin','Moderate','Thick','RICE1\nmixed']
-    keys=['DCP','contrast','color']
-    weights=[]
-    for subset in ('Thin','Moderate','Thick'):
-        w=sate['weight_mean'][subset]
-        weights.append([w[k] for k in keys])
-    weights.append([x['mean'] for x in rice['fusion_weight_stats']])
-    h=[sate['H_distribution'][s]['mean'] for s in ('Thin','Moderate','Thick')]+[rice['h_stats']['mean']]
-    x=np.arange(len(labels)); width=.22
-    fig,ax=plt.subplots(figsize=(8.4,4.4))
-    palette=['#247BA0','#70C1B3','#F3A712']
-    for i,key in enumerate(keys): ax.bar(x+(i-1)*width,[r[i] for r in weights],width,label=key,color=palette[i])
-    ax.set_xticks(x,labels); ax.set_ylabel('Mean fusion weight'); ax.set_ylim(0,0.75)
-    ax.grid(axis='y',alpha=.2); ax.set_axisbelow(True)
-    ax2=ax.twinx(); ax2.plot(x,h,color='#C44536',marker='o',linewidth=2,label='H mean')
-    ax2.set_ylabel('Mean H'); ax2.set_ylim(0,1)
-    handles,labels1=ax.get_legend_handles_labels(); handles2,labels2=ax2.get_legend_handles_labels()
-    ax.legend(handles+handles2,labels1+labels2,frameon=False,ncol=4,loc='upper center',bbox_to_anchor=(.5,1.15))
-    ax.set_title('Three-prior fusion across haze levels and datasets',pad=30)
-    save(fig,'fig_prior_weights')
+NAVY, TEAL, AMBER, RED, GRAY = "#2B5B84", "#5BA49F", "#E5A035", "#C84B31", "#6C7A89"
+FAINT = "#B9C2CA"
+INK = "#26343F"
+LABELS = {
+    "S0_baseline": "Baseline (S0)",
+    "E0_rgb_distill_ctrl": "RGB-KD (E0)",
+    "E1_priv_uniform": "Priv-KD (E1)",
+    "E2_priv_freq_H": "Ours (E2)",
+    "T_priv_v3": "Teacher (T_priv)",
+    "T_rgb": "Teacher (T_rgb)",
+}
+
+
+def style_axis(ax):
+    ax.spines[["top", "right"]].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(GRAY)
+        ax.spines[side].set_linewidth(0.7)
+    ax.tick_params(colors=INK, labelsize=9, width=0.7)
+    ax.xaxis.label.set_color(INK)
+    ax.yaxis.label.set_color(INK)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", linestyle="--", linewidth=0.6, color=GRAY, alpha=0.25)
+
+
+def plot_priors(table):
+    prior = table["prior_weights"]
+    rows = prior["rows"]
+    assert [row["group"] for row in rows] == ["Thin", "Moderate", "Thick", "RICE1"]
+    h = [row["h_mean"] for row in rows]
+    x = np.arange(len(rows))
+    width = 0.22
+    fig, ax = plt.subplots(figsize=(7.4, 3.55))
+    style_axis(ax)
+    for i, (key, label, color) in enumerate(zip(
+        ("DCP", "contrast", "color"),
+        ("Dark channel", "Local contrast", "RGB color difference"),
+        (NAVY, TEAL, AMBER),
+    )):
+        ax.bar(x + (i - 1) * width, [row["weights"][key] for row in rows],
+               width, label=label, color=color, zorder=3)
+    ax.set_xticks(x, [row["group"] for row in rows])
+    ax.set(xlim=(-0.50, 4.08), ylim=(0, 0.70), ylabel="Mean fusion weight")
+    ax.set_yticks(np.arange(0, 0.71, 0.1))
+    ax.axvline(2.5, color=FAINT, linewidth=0.9, linestyle="--", zorder=2)
+    floor = prior["weight_floor"]
+    ax.axhline(floor, color=FAINT, linewidth=0.95, linestyle="--", zorder=4)
+    ax.annotate(f"Floor = {floor:.2f}", (4.01, floor), xytext=(0, 5), textcoords="offset points",
+                ha="right", va="bottom", color=GRAY)
+
+    for center, group in ((1, "SateHaze1k (Urban / Synthetic)"), (3.26, "RICE1 (Natural Cloud)")):
+        ax.text(center, 1.025, group, transform=ax.get_xaxis_transform(),
+                ha="center", va="bottom", color=GRAY, fontsize=9, clip_on=False)
+
+    ax_h = ax.twinx()
+    ax_h.spines[:].set_visible(False)
+    ax_h.set(ylabel="Mean H", ylim=(0.24, 0.69))
+    ax_h.set_yticks(np.arange(0.25, 0.66, 0.10))
+    ax_h.tick_params(axis="y", colors=INK, labelsize=9, width=0.7)
+    ax_h.yaxis.label.set_color(INK)
+    ax_h.plot(x[:3], h[:3], color=RED, marker="o", markeredgecolor="white",
+              linestyle="-", linewidth=1.55, markersize=6.2, zorder=5)
+    ax_h.plot(x[3:], h[3:], color=RED, marker="D", markeredgecolor="white",
+              linestyle="None", markersize=6.6, zorder=5)
+    for position, value in zip(x, h, strict=True):
+        ax_h.annotate(f"{value:.2f}", (position, value), xytext=(0, 8), textcoords="offset points",
+                      ha="center", va="bottom", color=RED,
+                      bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0}, zorder=6)
+
+    handles, labels = ax.get_legend_handles_labels()
+    handles.append(Line2D([], [], color=RED, marker="o", markeredgecolor="white", lw=1.55))
+    ax.legend(handles, labels + ["H mean"], loc="lower center", bbox_to_anchor=(0.5, 1.13),
+              ncol=4, frameon=False, columnspacing=1.4, handlelength=2)
+    save(fig, "fig_prior_weights")
+
 
 def ppsnr(pred,target):
     p,s=_metric_batch(pred,target)
@@ -164,48 +217,128 @@ def qualitative(dataset,result_path,name):
     save(fig,name)
     (OUT/f'{dataset}_qualitative_samples.json').write_text(json.dumps(selection,indent=2)+'\n')
 
-def efficiency_figure():
-    eff=load_json('runs/sota_and_figs/efficiency.json')
-    table=load_json('reports/icme_master_tables_2026-12-05.json')['tables']['SateHaze1k']['best']
-    rows={r['model']:r for r in eff['rows']}
-    e2=next(r for n,r in rows.items() if n.startswith('E2_priv_freq_H'))
-    items=[]
-    for name in ('AOD-Net','GridDehazeNet','FFA-Net','DehazeFormer-S','T_priv_v3 (Teacher)'):
-        lookup=name if name!='T_priv_v3 (Teacher)' else name
-        metric_key='T_priv_v3' if 'Teacher' in name else name
-        r=rows[lookup]; items.append((name,r['latency_256_ms'],table[metric_key]['Overall']['psnr'],r['parameters']/1e6))
-    for name in ('S0_baseline','E2_priv_freq_H'):
-        items.append((name,e2['latency_256_ms'],table[name]['Overall']['psnr'],table[name].get('parameters',1511814)/1e6))
-    fig,ax=plt.subplots(figsize=(8.8,5.2))
-    for name,x,y,p in items:
-        color='#C44536' if name=='E2_priv_freq_H' else ('#2A9D8F' if name=='T_priv_v3 (Teacher)' else '#457B9D')
-        ax.scatter(x,y,s=80+70*p,color=color,alpha=.8,edgecolor='white',linewidth=.8)
-        ax.annotate(name,(x,y),xytext=(5,5),textcoords='offset points',fontsize=8)
-    ax.set_xlabel('RTX 4090 latency, 256×256, FP32 (ms)')
-    ax.set_ylabel('SateHaze1k Overall PSNR (dB)')
-    ax.grid(alpha=0.2); ax.set_title('Accuracy versus latency with bubble area proportional to parameters')
-    save(fig,'fig_efficiency_tradeoff')
+def efficiency_figure(master):
+    eff = master["efficiency"]
+    table = master["tables"]["SateHaze1k"]["best"]
+    agreement = eff["student_agreement"]
+    if not agreement["within_tolerance"]:
+        raise ValueError("The two student timings must pass the same-latency check before sharing an x position")
+    student_names = ("S0_baseline", "E2_priv_freq_H")
+    shared = agreement["mean_256_ms"]
 
-def ladder_figure():
-    sate=load_json('reports/icme_master_tables_2026-12-05.json')['tables']['SateHaze1k']['best']
-    rice=load_json('reports/icme_master_tables_2026-12-05.json')['tables']['RICE1']['best']
-    steps=['S0_baseline','E0_rgb_distill_ctrl','E1_priv_uniform','E2_priv_freq_H']
-    fig,axes=plt.subplots(1,2,figsize=(11,4.2))
-    for ax,data,title in ((axes[0],sate,'SateHaze1k'),(axes[1],rice,'RICE1')):
-        for key,label,color,marker in [('S0_baseline','S0 → E2','#C44536','o'),('T_rgb','T_rgb → T_priv_v3','#457B9D','s')]:
-            if key=='S0_baseline':
-                xs=np.arange(4); vals=[data[n]['Overall']['psnr'] for n in steps]
-                ax.plot(xs,vals,color=color,marker=marker,label=label,linewidth=2)
-            elif 'T_priv_v3' in data:
-                ax.plot([0,1],[data['T_rgb']['Overall']['psnr'],data['T_priv_v3']['Overall']['psnr']],color=color,marker=marker,label=label,linewidth=2)
-                break
-        ax.set_title(title); ax.set_ylabel('PSNR (dB)'); ax.grid(alpha=.2); ax.legend(frameon=False)
-        ax.set_xticks(range(4),['S0','E0','E1','E2'],rotation=0)
-    save(fig,'fig_ablation_ladder')
+    def bubble_area(parameters_m):
+        return 22 + 43 * parameters_m
+
+    points = {}
+    for row in eff["rows"]:
+        if row["execution"] != "PyTorch Eager" or row["precision"] != "FP32":
+            raise ValueError(f"Unexpected timing protocol for {row['model']}")
+        name = row["model"]
+        latency = shared if name in student_names else row["latency_256_ms"]
+        points[name] = (latency, table[name]["Overall"]["psnr"], row["parameters"] / 1e6)
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.55))
+    style_axis(ax)
+    ax.set(xlabel="RTX 4090 Eager FP32 latency at 256×256 (ms)", ylabel="SateHaze1k PSNR (dB)",
+           xlim=(-0.65, max(p[0] for p in points.values()) + 3.0), ylim=(18.25, 25.50))
+    order = sorted(points.values(), key=lambda point: (point[0], -point[1]))
+    frontier = []
+    for point in order:
+        if not frontier or point[1] > frontier[-1][1]:
+            frontier.append(point)
+    ax.plot([p[0] for p in frontier], [p[1] for p in frontier], color=FAINT,
+            linestyle="--", linewidth=1.05, zorder=2)
+
+    label_positions = {
+        "AOD-Net": (10, 7, "left", "bottom"),
+        "S0_baseline": (9, -8, "left", "top"),
+        "E2_priv_freq_H": (-10, 6, "right", "bottom"),
+        "T_priv_v3": (8, 7, "left", "bottom"),
+        "GridDehazeNet": (-9, 10, "right", "bottom"),
+        "FFA-Net": (-10, -21, "right", "top"),
+        "DehazeFormer-S": (10, 6, "left", "bottom"),
+    }
+    label_artists = []
+    for name, (x, y, params) in points.items():
+        ours = name == "E2_priv_freq_H"
+        color = RED if ours else TEAL if name == "T_priv_v3" else GRAY if name == "S0_baseline" else NAVY
+        ax.scatter(x, y, marker="*" if ours else "o", s=bubble_area(params) * (2.65 if ours else 1),
+                   color=color, edgecolor="white", linewidth=0.8, zorder=5)
+        dx, dy, ha, va = label_positions[name]
+        label_artists.append(ax.annotate(LABELS.get(name, name), (x, y), xytext=(dx, dy),
+                             textcoords="offset points", ha=ha, va=va, fontsize=9,
+                             color=RED if ours else INK, fontweight="bold" if ours else "normal", zorder=6))
+
+    start, end = (points[name][1] for name in student_names)
+    ax.annotate("", xy=(shared, end), xytext=(shared, start),
+                arrowprops={"arrowstyle": "-|>", "color": RED, "linestyle": "--", "lw": 1.4,
+                            "shrinkA": 7, "shrinkB": 10}, zorder=4)
+    label_artists.append(ax.annotate(f"+{end - start:.2f} dB\n(Zero extra latency)",
+                         xy=(shared, (start + end) / 2), xytext=(9, 0), textcoords="offset points",
+                         va="center", color=RED, linespacing=1.3, zorder=6))
+    label_artists.append(ax.annotate("Better", xy=(0.05, 0.965), xytext=(0.11, 0.89),
+                         xycoords="axes fraction", textcoords="axes fraction", color=GRAY,
+                         arrowprops={"arrowstyle": "->", "color": GRAY, "linewidth": 0.85}, va="center"))
+    handles = [ax.scatter([], [], s=bubble_area(size), edgecolor=GRAY, facecolor="white", linewidth=0.8)
+               for size in (1, 3, 5)]
+    ax.legend(handles, ["1M", "3M", "5M"], title="Params", loc="lower right",
+              bbox_to_anchor=(0.985, 0.025), frameon=False, ncol=3, columnspacing=0.8,
+              handletextpad=0.35, title_fontsize=9)
+
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    bounds = ax.get_window_extent(renderer)
+    for label in label_artists:
+        bbox = label.get_window_extent(renderer)
+        if not (bounds.contains(bbox.x0, bbox.y0) and bounds.contains(bbox.x1, bbox.y1)):
+            raise ValueError(f"Label outside efficiency plot: {label.get_text()}")
+    save(fig, "fig_efficiency_tradeoff")
+
+
+def ladder_figure(master):
+    steps = ("S0_baseline", "E0_rgb_distill_ctrl", "E1_priv_uniform", "E2_priv_freq_H")
+    fig, axes = plt.subplots(1, 2, figsize=(10.65, 4.0), sharey=False)
+    fig.subplots_adjust(wspace=0.29)
+    for ax, dataset in zip(axes, ("SateHaze1k", "RICE1"), strict=True):
+        style_axis(ax)
+        table = master["tables"][dataset]["best"]
+        y = [table[name]["Overall"]["psnr"] for name in steps]
+        teachers = [(name, color, table[name]["Overall"]["psnr"])
+                    for name, color in (("T_rgb", "#505D68"), ("T_priv_v3", TEAL))]
+        span = max(value for _, _, value in teachers) - y[0]
+        ax.set(xlim=(-0.37, 5.18), ylim=(y[0] - 0.17 * span, y[0] + 1.32 * span),
+               title=dataset, ylabel="PSNR (dB)")
+        labels = [LABELS[name].replace(" (", "\n(") for name in steps]
+        ax.set_xticks(range(len(steps)), labels)
+        for name, color, value in teachers:
+            ax.axhline(value, color=color, linestyle="--", linewidth=1.05, zorder=2)
+            below = dataset == "SateHaze1k" and name == "T_rgb"
+            ax.annotate(f"{LABELS[name]} · {value:.2f}", (0.979, value),
+                        xycoords=ax.get_yaxis_transform(), xytext=(0, -8 if below else 3),
+                        textcoords="offset points", va="top" if below else "bottom", ha="right", color=color, zorder=4,
+                        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.1})
+        ax.plot(range(len(y)), y, marker="o", color=RED, linewidth=1.85, markersize=6.5,
+                markeredgecolor="white", zorder=5)
+        for x, value in enumerate(y):
+            ax.annotate(f"{value:.2f}", (x, value), xytext=(0, 8), textcoords="offset points",
+                        ha="center", va="bottom", color=RED, zorder=6,
+                        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
+        ax.text(0.035, 0.945, f"+{y[-1] - y[0]:.2f} dB", transform=ax.transAxes,
+                va="top", color=RED, fontweight="bold", fontsize=10)
+    save(fig, "fig_ablation_ladder")
+
 
 def main():
+    global OUT
     p=argparse.ArgumentParser(); p.add_argument('--sate-results',default='runs/sota_and_figs/satehaze1k_test_metrics.json'); p.add_argument('--rice-results',default='runs/sota_and_figs/rice1_test_metrics.json'); p.add_argument('--skip-qualitative',action='store_true')
-    a=p.parse_args(); plot_priors(); efficiency_figure(); ladder_figure()
+    p.add_argument("--master", type=Path, default=Path("reports/icme_master_tables_2026-12-05.json"))
+    p.add_argument("--output-dir", type=Path, default=OUT)
+    a = p.parse_args()
+    OUT = a.output_dir
+    master = load_json(a.master)
+    plot_priors(master)
+    ladder_figure(master)
+    efficiency_figure(master)
     if not a.skip_qualitative:
         qualitative('satehaze1k',a.sate_results,'fig_qualitative_satehaze1k')
         qualitative('rice1',a.rice_results,'fig_qualitative_rice1')
