@@ -1090,177 +1090,338 @@
     "files": [
       {
         "png": "reports/paper_figures/fig_ablation_ladder.png",
-        "png_bytes": 207038,
+        "png_bytes": 236046,
         "pdf": "reports/paper_figures/fig_ablation_ladder.pdf",
-        "pdf_bytes": 25101
+        "pdf_bytes": 62128
       },
       {
         "png": "reports/paper_figures/fig_efficiency_tradeoff.png",
-        "png_bytes": 153280,
+        "png_bytes": 159801,
         "pdf": "reports/paper_figures/fig_efficiency_tradeoff.pdf",
-        "pdf_bytes": 26869
+        "pdf_bytes": 63743
       },
       {
         "png": "reports/paper_figures/fig_prior_weights.png",
-        "png_bytes": 128743,
+        "png_bytes": 135194,
         "pdf": "reports/paper_figures/fig_prior_weights.pdf",
-        "pdf_bytes": 24142
+        "pdf_bytes": 48130
       },
       {
         "png": "reports/paper_figures/fig_qualitative_rice1.png",
-        "png_bytes": 3142767,
+        "png_bytes": 6118003,
         "pdf": "reports/paper_figures/fig_qualitative_rice1.pdf",
-        "pdf_bytes": 606075
+        "pdf_bytes": 5176801
       },
       {
         "png": "reports/paper_figures/fig_qualitative_satehaze1k.png",
-        "png_bytes": 9952603,
+        "png_bytes": 11394125,
         "pdf": "reports/paper_figures/fig_qualitative_satehaze1k.pdf",
-        "pdf_bytes": 1728316
+        "pdf_bytes": 9900404
       }
     ],
     "qualitative_samples": {
       "rice1_qualitative_samples": [
         {
-          "name": "364",
+          "dataset": "rice1",
           "subset": "RICE1",
-          "score": 5.586372375488281,
+          "sample": "134",
+          "rank": 7,
+          "filename": "134.png",
+          "path": "rice1/RICE1/134",
+          "e2_minus_s0_psnr_db": 2.862489700317383,
           "metrics": {
-            "S0_baseline": [
-              34.30851364135742,
-              0.9719233512878418
-            ],
-            "E0": [
-              38.81788635253906,
-              0.9786858558654785
-            ],
-            "E2": [
-              39.90965270996094,
-              0.9772273898124695
-            ],
-            "DehazeFormer-S": [
-              34.323280334472656,
-              0.9696037173271179
-            ],
-            "E2 (Ours)": [
-              39.90965270996094,
-              0.9772273898124695
-            ]
+            "S0": {
+              "psnr": 28.624601364135742,
+              "ssim": 0.8996186256408691
+            },
+            "E0": {
+              "psnr": 31.082963943481445,
+              "ssim": 0.8907102346420288
+            },
+            "E2": {
+              "psnr": 31.487091064453125,
+              "ssim": 0.9100067615509033
+            },
+            "GridDehazeNet": {
+              "psnr": 30.70542335510254,
+              "ssim": 0.9191374778747559
+            },
+            "FFA-Net": {
+              "psnr": 34.22306823730469,
+              "ssim": 0.9331324100494385
+            },
+            "DehazeFormer-S": {
+              "psnr": 32.49949645996094,
+              "ssim": 0.9223109483718872
+            }
           },
+          "roi": {
+            "x": 384,
+            "y": 304,
+            "width": 112,
+            "height": 112,
+            "mean_h": 0.38955247759277345,
+            "image_median_h": 0.3566051125526428,
+            "l1_improvement": 0.01926228743409855
+          },
+          "files": {
+            "hazy": "hazy.png",
+            "gt": "gt.png",
+            "S0": "s0.png",
+            "E0": "e0.png",
+            "E2": "e2.png",
+            "DehazeFormer-S": "dehazeformer.png",
+            "GridDehazeNet": "grid.png",
+            "FFA-Net": "ffa.png",
+            "H_map": "H_map.npy"
+          },
+          "rice_filter": {
+            "luminance_mean": 0.2888709306716919,
+            "mean_r": 0.2210970170875015,
+            "mean_g": 0.31323433063457173,
+            "mean_b": 0.24709847268542262,
+            "sobel_mean": 0.23104886710643768,
+            "sobel_rank": 46
+          },
+          "name": "134",
           "baseline_name": "DehazeFormer-S"
         },
         {
-          "name": "499",
+          "dataset": "rice1",
           "subset": "RICE1",
-          "score": 3.022184371948242,
+          "sample": "220",
+          "rank": 5,
+          "filename": "220.png",
+          "path": "rice1/RICE1/220",
+          "e2_minus_s0_psnr_db": 3.217866897583008,
           "metrics": {
-            "S0_baseline": [
-              26.856216430664062,
-              0.9500758647918701
-            ],
-            "E0": [
-              29.907501220703125,
-              0.9581602811813354
-            ],
-            "E2": [
-              32.156822204589844,
-              0.9649087190628052
-            ],
-            "DehazeFormer-S": [
-              29.1346378326416,
-              0.9268131256103516
-            ],
-            "E2 (Ours)": [
-              32.156822204589844,
-              0.9649087190628052
-            ]
+            "S0": {
+              "psnr": 24.998170852661133,
+              "ssim": 0.7942144274711609
+            },
+            "E0": {
+              "psnr": 27.23775863647461,
+              "ssim": 0.7389563918113708
+            },
+            "E2": {
+              "psnr": 28.21603775024414,
+              "ssim": 0.8028057813644409
+            },
+            "GridDehazeNet": {
+              "psnr": 25.605091094970703,
+              "ssim": 0.8618721961975098
+            },
+            "FFA-Net": {
+              "psnr": 31.167789459228516,
+              "ssim": 0.8903684616088867
+            },
+            "DehazeFormer-S": {
+              "psnr": 28.740692138671875,
+              "ssim": 0.8487212061882019
+            }
           },
+          "roi": {
+            "x": 32,
+            "y": 16,
+            "width": 112,
+            "height": 112,
+            "mean_h": 0.4243381111526254,
+            "image_median_h": 0.4156345725059509,
+            "l1_improvement": 0.028980298793575044
+          },
+          "files": {
+            "hazy": "hazy.png",
+            "gt": "gt.png",
+            "S0": "s0.png",
+            "E0": "e0.png",
+            "E2": "e2.png",
+            "DehazeFormer-S": "dehazeformer.png",
+            "GridDehazeNet": "grid.png",
+            "FFA-Net": "ffa.png",
+            "H_map": "H_map.npy"
+          },
+          "rice_filter": {
+            "luminance_mean": 0.41151297092437744,
+            "mean_r": 0.4211713129333923,
+            "mean_g": 0.4150524480906679,
+            "mean_b": 0.34801243101881596,
+            "sobel_mean": 0.3636302649974823,
+            "sobel_rank": 8
+          },
+          "name": "220",
           "baseline_name": "DehazeFormer-S"
         }
       ],
       "satehaze1k_qualitative_samples": [
         {
-          "name": "040",
+          "dataset": "satehaze1k",
           "subset": "Moderate",
-          "score": 0.9461803436279297,
+          "sample": "040",
+          "rank": 4,
+          "filename": "040.png",
+          "path": "satehaze1k/Moderate/040",
+          "e2_minus_s0_psnr_db": 2.300447463989258,
           "metrics": {
-            "S0_baseline": [
-              23.73284149169922,
-              0.8491219282150269
-            ],
-            "E0": [
-              25.0078125,
-              0.857461154460907
-            ],
-            "E2": [
-              26.033288955688477,
-              0.8591105341911316
-            ],
-            "DehazeFormer-S": [
-              25.087108612060547,
-              0.8595594167709351
-            ],
-            "E2 (Ours)": [
-              26.033288955688477,
-              0.8591105341911316
-            ]
+            "S0": {
+              "psnr": 23.73284149169922,
+              "ssim": 0.8491219282150269
+            },
+            "E0": {
+              "psnr": 25.0078125,
+              "ssim": 0.857461154460907
+            },
+            "E2": {
+              "psnr": 26.033288955688477,
+              "ssim": 0.8591105341911316
+            },
+            "GridDehazeNet": {
+              "psnr": 23.70270538330078,
+              "ssim": 0.8462240099906921
+            },
+            "FFA-Net": {
+              "psnr": 24.329265594482422,
+              "ssim": 0.852453887462616
+            },
+            "DehazeFormer-S": {
+              "psnr": 25.087108612060547,
+              "ssim": 0.8595594167709351
+            }
           },
+          "roi": {
+            "x": 336,
+            "y": 384,
+            "width": 112,
+            "height": 112,
+            "mean_h": 0.5350496627043515,
+            "image_median_h": 0.5251564979553223,
+            "l1_improvement": 0.05401310388284161
+          },
+          "files": {
+            "hazy": "hazy.png",
+            "gt": "gt.png",
+            "S0": "s0.png",
+            "E0": "e0.png",
+            "E2": "e2.png",
+            "DehazeFormer-S": "dehazeformer.png",
+            "GridDehazeNet": "grid.png",
+            "FFA-Net": "ffa.png",
+            "H_map": "H_map.npy"
+          },
+          "name": "040",
           "baseline_name": "DehazeFormer-S"
         },
         {
-          "name": "005",
+          "dataset": "satehaze1k",
           "subset": "Thick",
-          "score": 0.7381439208984375,
+          "sample": "004",
+          "rank": 3,
+          "filename": "004.png",
+          "path": "satehaze1k/Thick/004",
+          "e2_minus_s0_psnr_db": 2.520235061645508,
           "metrics": {
-            "S0_baseline": [
-              21.149219512939453,
-              0.7519701719284058
-            ],
-            "E0": [
-              22.269079208374023,
-              0.7673147916793823
-            ],
-            "E2": [
-              22.865201950073242,
-              0.7664720416069031
-            ],
-            "DehazeFormer-S": [
-              22.127058029174805,
-              0.7698244452476501
-            ],
-            "E2 (Ours)": [
-              22.865201950073242,
-              0.7664720416069031
-            ]
+            "S0": {
+              "psnr": 19.21484375,
+              "ssim": 0.7172996997833252
+            },
+            "E0": {
+              "psnr": 21.779861450195312,
+              "ssim": 0.7469751238822937
+            },
+            "E2": {
+              "psnr": 21.735078811645508,
+              "ssim": 0.7412042617797852
+            },
+            "GridDehazeNet": {
+              "psnr": 19.895227432250977,
+              "ssim": 0.7475491762161255
+            },
+            "FFA-Net": {
+              "psnr": 20.969636917114258,
+              "ssim": 0.7547418475151062
+            },
+            "DehazeFormer-S": {
+              "psnr": 23.148216247558594,
+              "ssim": 0.7593898773193359
+            }
           },
+          "roi": {
+            "x": 288,
+            "y": 368,
+            "width": 112,
+            "height": 112,
+            "mean_h": 0.5771845770995038,
+            "image_median_h": 0.565449059009552,
+            "l1_improvement": 0.05104919893446639
+          },
+          "files": {
+            "hazy": "hazy.png",
+            "gt": "gt.png",
+            "S0": "s0.png",
+            "E0": "e0.png",
+            "E2": "e2.png",
+            "DehazeFormer-S": "dehazeformer.png",
+            "GridDehazeNet": "grid.png",
+            "FFA-Net": "ffa.png",
+            "H_map": "H_map.npy"
+          },
+          "name": "004",
           "baseline_name": "DehazeFormer-S"
         },
         {
-          "name": "018",
+          "dataset": "satehaze1k",
           "subset": "Thick",
-          "score": 0.6054191589355469,
+          "sample": "030",
+          "rank": 1,
+          "filename": "030.png",
+          "path": "satehaze1k/Thick/030",
+          "e2_minus_s0_psnr_db": 3.1445140838623047,
           "metrics": {
-            "S0_baseline": [
-              20.352954864501953,
-              0.7581803202629089
-            ],
-            "E0": [
-              21.886192321777344,
-              0.7780520915985107
-            ],
-            "E2": [
-              22.515846252441406,
-              0.777594268321991
-            ],
-            "DehazeFormer-S": [
-              21.91042709350586,
-              0.7821207046508789
-            ],
-            "E2 (Ours)": [
-              22.515846252441406,
-              0.777594268321991
-            ]
+            "S0": {
+              "psnr": 18.545286178588867,
+              "ssim": 0.7008999586105347
+            },
+            "E0": {
+              "psnr": 21.82345199584961,
+              "ssim": 0.7340242266654968
+            },
+            "E2": {
+              "psnr": 21.689800262451172,
+              "ssim": 0.7277414202690125
+            },
+            "GridDehazeNet": {
+              "psnr": 19.353328704833984,
+              "ssim": 0.726600170135498
+            },
+            "FFA-Net": {
+              "psnr": 20.276111602783203,
+              "ssim": 0.7322079539299011
+            },
+            "DehazeFormer-S": {
+              "psnr": 23.101396560668945,
+              "ssim": 0.744356095790863
+            }
           },
+          "roi": {
+            "x": 384,
+            "y": 368,
+            "width": 112,
+            "height": 112,
+            "mean_h": 0.6223831075690307,
+            "image_median_h": 0.587975263595581,
+            "l1_improvement": 0.05873215177815379
+          },
+          "files": {
+            "hazy": "hazy.png",
+            "gt": "gt.png",
+            "S0": "s0.png",
+            "E0": "e0.png",
+            "E2": "e2.png",
+            "DehazeFormer-S": "dehazeformer.png",
+            "GridDehazeNet": "grid.png",
+            "FFA-Net": "ffa.png",
+            "H_map": "H_map.npy"
+          },
+          "name": "030",
           "baseline_name": "DehazeFormer-S"
         }
       ]

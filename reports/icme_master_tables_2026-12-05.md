@@ -197,7 +197,6 @@ The earlier RICE report text states 22.70 ms, while its adjacent export JSON rec
 
 Exact training times, peak GPU allocation, checkpoint hashes, and failure-attempt records are included in the JSON companion.
 
-
 ## Paper figures and selected samples
 
 - reports/paper_figures/fig_ablation_ladder.png and reports/paper_figures/fig_ablation_ladder.pdf
@@ -208,19 +207,18 @@ Exact training times, peak GPU allocation, checkpoint hashes, and failure-attemp
 
 ### rice1_qualitative_samples
 
-| Sample | Subset | Strongest baseline | E2 margin score (dB) |
+| Sample | Subset | Visual reference | E2 minus S0 PSNR (dB) |
 |---|---|---|---:|
-| 364 | RICE1 | DehazeFormer-S | 5.5864 |
-| 499 | RICE1 | DehazeFormer-S | 3.0222 |
+| 134 | RICE1 | DehazeFormer-S | +2.8625 |
+| 220 | RICE1 | DehazeFormer-S | +3.2179 |
 
 ### satehaze1k_qualitative_samples
 
-| Sample | Subset | Strongest baseline | E2 margin score (dB) |
+| Sample | Subset | Visual reference | E2 minus S0 PSNR (dB) |
 |---|---|---|---:|
-| 040 | Moderate | DehazeFormer-S | 0.9462 |
-| 005 | Thick | DehazeFormer-S | 0.7381 |
-| 018 | Thick | DehazeFormer-S | 0.6054 |
-
+| 040 | Moderate | DehazeFormer-S | +2.3004 |
+| 004 | Thick | DehazeFormer-S | +2.5202 |
+| 030 | Thick | DehazeFormer-S | +3.1445 |
 
 ## Raw visual material export
 

@@ -2,48 +2,53 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 import numpy as np
-import torch
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib import font_manager, patheffects
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from PIL import Image
-from pphd.data import RICE, SateHaze1k
-from pphd.engine.trainer import _metric_batch
-from pphd.baselines.models import build_baseline
-from pphd.models import PureRGBStudent, JointThreePriorFusion
 
-OUT=Path('reports/paper_figures')
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9,'axes.titlesize':9,'pdf.fonttype':42,'ps.fonttype':42})
+OUT = Path("reports/paper_figures")
+try:
+    font_manager.findfont("Times New Roman", fallback_to_default=False)
+    SERIF = "Times New Roman"
+except ValueError:
+    SERIF = "DejaVu Serif"
+plt.rcParams.update({
+    "font.family": SERIF, "font.size": 10, "axes.titlesize": 10,
+    "mathtext.fontset": "stix", "pdf.fonttype": 42, "ps.fonttype": 42,
+})
+
 
 
 def load_json(path): return json.loads(Path(path).read_text(encoding='utf-8'))
 def save(fig,name):
     OUT.mkdir(parents=True,exist_ok=True)
-    fig.savefig(OUT/f'{name}.png',dpi=300,bbox_inches='tight')
-    fig.savefig(OUT/f'{name}.pdf',bbox_inches='tight')
+    fig.savefig(OUT/f'{name}.png',dpi=300,bbox_inches='tight',pad_inches=0.06)
+    fig.savefig(OUT/f'{name}.pdf',dpi=300,bbox_inches='tight',pad_inches=0.06)
     plt.close(fig)
 
 NAVY, TEAL, AMBER, RED, GRAY = "#2B5B84", "#5BA49F", "#E5A035", "#C84B31", "#6C7A89"
 FAINT = "#B9C2CA"
-INK = "#26343F"
+INK = "#333333"
 LABELS = {
     "S0_baseline": "Baseline (S0)",
     "E0_rgb_distill_ctrl": "RGB-KD (E0)",
     "E1_priv_uniform": "Priv-KD (E1)",
     "E2_priv_freq_H": "Ours (E2)",
-    "T_priv_v3": "Teacher (T_priv)",
-    "T_rgb": "Teacher (T_rgb)",
+    "T_priv_v3": r"Teacher ($T_{\mathrm{priv}}$)",
+    "T_rgb": r"Teacher ($T_{\mathrm{rgb}}$)",
 }
 
 
 def style_axis(ax):
     ax.spines[["top", "right"]].set_visible(False)
     for side in ("left", "bottom"):
-        ax.spines[side].set_color(GRAY)
-        ax.spines[side].set_linewidth(0.7)
-    ax.tick_params(colors=INK, labelsize=9, width=0.7)
+        ax.spines[side].set_color(INK)
+        ax.spines[side].set_linewidth(0.8)
+    ax.tick_params(colors=INK, labelsize=9, width=0.8, length=3.5)
     ax.xaxis.label.set_color(INK)
     ax.yaxis.label.set_color(INK)
     ax.set_axisbelow(True)
@@ -81,9 +86,11 @@ def plot_priors(table):
 
     ax_h = ax.twinx()
     ax_h.spines[:].set_visible(False)
-    ax_h.set(ylabel="Mean H", ylim=(0.24, 0.69))
-    ax_h.set_yticks(np.arange(0.25, 0.66, 0.10))
-    ax_h.tick_params(axis="y", colors=INK, labelsize=9, width=0.7)
+    ax_h.spines["right"].set_visible(True)
+    ax_h.spines["right"].set(color=INK, linewidth=0.8)
+    ax_h.set(ylabel=r"Mean $H$", ylim=(0, 0.70))
+    ax_h.set_yticks(np.arange(0, 0.71, 0.10))
+    ax_h.tick_params(axis="y", colors=INK, labelsize=9, width=0.8, length=3.5)
     ax_h.yaxis.label.set_color(INK)
     ax_h.plot(x[:3], h[:3], color=RED, marker="o", markeredgecolor="white",
               linestyle="-", linewidth=1.55, markersize=6.2, zorder=5)
@@ -92,31 +99,42 @@ def plot_priors(table):
     for position, value in zip(x, h, strict=True):
         ax_h.annotate(f"{value:.2f}", (position, value), xytext=(0, 8), textcoords="offset points",
                       ha="center", va="bottom", color=RED,
-                      bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0}, zorder=6)
+                      path_effects=[patheffects.withStroke(linewidth=2.5, foreground="white")], zorder=6)
 
     handles, labels = ax.get_legend_handles_labels()
     handles.append(Line2D([], [], color=RED, marker="o", markeredgecolor="white", lw=1.55))
-    ax.legend(handles, labels + ["H mean"], loc="lower center", bbox_to_anchor=(0.5, 1.13),
+    ax.legend(handles, labels + [r"Mean $H$"], loc="lower center", bbox_to_anchor=(0.5, 1.13),
               ncol=4, frameon=False, columnspacing=1.4, handlelength=2)
     save(fig, "fig_prior_weights")
 
 
 def ppsnr(pred,target):
+    from pphd.engine.trainer import _metric_batch
+
     p,s=_metric_batch(pred,target)
     return float(p[0]),float(s[0])
 
 def get_student(path,device):
+    import torch
+    from pphd.models import PureRGBStudent
+
     model=PureRGBStudent().to(device).eval()
     state=torch.load(path,map_location='cpu',weights_only=False)
     model.load_state_dict(state['student'])
     return model
 
 def get_test_data(dataset,subset=None):
+    from pphd.data import RICE, SateHaze1k
+
     if dataset=='satehaze1k':
         return SateHaze1k('/root/gpufree-share/datasets/SateHaze1k',split='test',subsets=subset or 'all',crop_size=None,augment=False)
     return RICE('/root/gpufree-share/datasets/RICE',split='test',crop_size=None,augment=False,split_manifest='/root/gpufree-share/datasets/RICE/rice1_split_manifest_seed42.json')
 
 def select_samples(dataset, result_path, desired):
+    import torch
+    from pphd.baselines.models import build_baseline
+    from pphd.models import JointThreePriorFusion
+
     device=torch.device('cuda')
     result=load_json(result_path)
     base_name=max(result['models'],key=lambda n:load_json(Path('runs/sota_and_figs')/dataset/n/'training_summary.json')['best_validation_psnr'])
@@ -217,6 +235,106 @@ def qualitative(dataset,result_path,name):
     save(fig,name)
     (OUT/f'{dataset}_qualitative_samples.json').write_text(json.dumps(selection,indent=2)+'\n')
 
+FINAL_SAMPLES = {
+    "satehaze1k": (("Moderate", "040"), ("Thick", "004"), ("Thick", "030")),
+    "rice1": (("RICE1", "134"), ("RICE1", "220")),
+}
+QUALITATIVE_COLUMNS = (
+    ("hazy", "Hazy Input"),
+    ("H_map", r"Calibrated $H$"),
+    ("DehazeFormer-S", "DehazeFormer-S"),
+    ("S0", "Baseline (S0)"),
+    ("E0", "RGB-KD (E0)"),
+    ("E2", "Ours (E2)"),
+    ("gt", "Ground Truth"),
+)
+
+
+def offline_qualitative(dataset, raw_pack, selections):
+    column_width = 11.1 * (0.995 - 0.040) / (7 + 6 * 0.03)
+    panel_heights = [0.22] + [1, 0.55, 0.15, 0.13] * len(selections)
+    fig = plt.figure(figsize=(11.1, column_width * sum(panel_heights) * 1.008 / 0.98))
+    grid = fig.add_gridspec(
+        1 + 4 * len(selections), len(QUALITATIVE_COLUMNS),
+        height_ratios=panel_heights,
+        wspace=0.03, hspace=0.008, left=0.040, right=0.995, top=0.985, bottom=0.005,
+    )
+    for col, (_, label) in enumerate(QUALITATIVE_COLUMNS):
+        header = fig.add_subplot(grid[0, col])
+        header.text(0.5, 0.52, label, ha="center", va="center", fontweight="bold", fontsize=11)
+        header.axis("off")
+
+    records = []
+    for index, (subset, sample) in enumerate(selections):
+        folder = raw_pack / dataset / subset / sample
+        record = load_json(folder / "per_image_metrics.json")
+        roi = record["roi"]
+        h = np.load(folder / record["files"]["H_map"], allow_pickle=False)
+        y, x = roi["y"], roi["x"]
+        side = roi["width"]
+        height, width = h.shape
+        if (side != 112 or roi["height"] != side or min(x, y, width - x - side, height - y - side) < 16
+                or h[y:y + side, x:x + side].mean(dtype=np.float64) < np.median(h)
+                or roi["l1_improvement"] <= 0):
+            raise ValueError(f"{subset}/{sample} has an invalid archived ROI")
+        info = dict(record, name=sample, baseline_name="DehazeFormer-S")
+        records.append(info)
+
+        row = 1 + 4 * index
+        # Include context around the archived ROI while retaining 2.2× scale and a 0.55-panel-high view.
+        view_width, view_height = width / 2.2, height * 0.55 / 2.2
+        left = np.clip(x + side / 2 - view_width / 2, 0, width - view_width)
+        top = np.clip(y + side / 2 - view_height / 2, 0, height - view_height)
+        for col, (key, _) in enumerate(QUALITATIVE_COLUMNS):
+            main_ax = fig.add_subplot(grid[row, col])
+            main_ax.axis("off")
+            if key == "H_map":
+                image = main_ax.imshow(h, cmap="inferno", vmin=0, vmax=1, interpolation="nearest")
+                if index == len(selections) - 1:
+                    slot = fig.add_subplot(grid[row + 1, col])
+                    slot.axis("off")
+                    cax = slot.inset_axes([0.10, 0.54, 0.80, 0.15])
+                    cb = fig.colorbar(image, cax=cax, orientation="horizontal", ticks=(0.0, 0.5, 1.0))
+                    cb.outline.set(linewidth=0.8, edgecolor=INK)
+                    cb.ax.tick_params(colors=INK, labelsize=9, width=0.8, length=3, pad=1.5)
+                continue
+
+            with Image.open(folder / record["files"][key]) as png:
+                rgb = np.asarray(png.convert("RGB"))
+            if rgb.shape[:2] != h.shape:
+                raise ValueError(f"Unaligned image {folder / record['files'][key]}")
+            main_ax.imshow(rgb, interpolation="antialiased")
+            if key == "hazy":
+                main_ax.text(-0.075, 0.5, f"{subset} / {sample}", transform=main_ax.transAxes,
+                             rotation=90, ha="center", va="center", fontsize=9, color=INK)
+            main_ax.add_patch(Rectangle(
+                (x - 0.5, y - 0.5), side, side, fill=False, edgecolor="#B92724", linewidth=0.85,
+                path_effects=[patheffects.withStroke(linewidth=1.7, foreground="white")],
+            ))
+
+            zoom_ax = fig.add_subplot(grid[row + 1, col])
+            zoom_ax.imshow(rgb, interpolation="antialiased")
+            zoom_ax.set(xlim=(left - 0.5, left + view_width - 0.5),
+                        ylim=(top + view_height - 0.5, top - 0.5))
+            zoom_ax.axis("off")
+            if key in record["metrics"]:
+                metric = record["metrics"][key]
+                metric_ax = fig.add_subplot(grid[row + 2, col])
+                metric_ax.text(
+                    0.5, 0.54, f"{metric['psnr']:.2f} dB / {metric['ssim']:.4f}",
+                    ha="center", va="center", fontsize=9.5,
+                    color="#9C251E" if key == "E2" else INK,
+                    fontweight="bold" if key == "E2" else "normal",
+                )
+                metric_ax.axis("off")
+
+    save(fig, f"fig_qualitative_{dataset}")
+    (OUT / f"{dataset}_qualitative_samples.json").write_text(
+        json.dumps(records, indent=2) + "\n", encoding="utf-8",
+    )
+
+
+
 def efficiency_figure(master):
     eff = master["efficiency"]
     table = master["tables"]["SateHaze1k"]["best"]
@@ -254,8 +372,8 @@ def efficiency_figure(master):
         "S0_baseline": (9, -8, "left", "top"),
         "E2_priv_freq_H": (-10, 6, "right", "bottom"),
         "T_priv_v3": (8, 7, "left", "bottom"),
-        "GridDehazeNet": (-9, 10, "right", "bottom"),
-        "FFA-Net": (-10, -21, "right", "top"),
+        "GridDehazeNet": (-22, -19, "right", "top"),
+        "FFA-Net": (0, 25, "center", "bottom"),
         "DehazeFormer-S": (10, 6, "left", "bottom"),
     }
     label_artists = []
@@ -265,15 +383,17 @@ def efficiency_figure(master):
         ax.scatter(x, y, marker="*" if ours else "o", s=bubble_area(params) * (2.65 if ours else 1),
                    color=color, edgecolor="white", linewidth=0.8, zorder=5)
         dx, dy, ha, va = label_positions[name]
+        leader = (dict(arrowstyle="-", color="#666666", lw=0.7, shrinkB=np.sqrt(bubble_area(params))/2)
+                  if name in ("GridDehazeNet", "FFA-Net") else None)
         label_artists.append(ax.annotate(LABELS.get(name, name), (x, y), xytext=(dx, dy),
-                             textcoords="offset points", ha=ha, va=va, fontsize=9,
+                             textcoords="offset points", ha=ha, va=va, fontsize=9, arrowprops=leader,
                              color=RED if ours else INK, fontweight="bold" if ours else "normal", zorder=6))
 
     start, end = (points[name][1] for name in student_names)
     ax.annotate("", xy=(shared, end), xytext=(shared, start),
                 arrowprops={"arrowstyle": "-|>", "color": RED, "linestyle": "--", "lw": 1.4,
                             "shrinkA": 7, "shrinkB": 10}, zorder=4)
-    label_artists.append(ax.annotate(f"+{end - start:.2f} dB\n(Zero extra latency)",
+    label_artists.append(ax.annotate(r"$\Delta\mathrm{PSNR}$" + f" = +{end - start:.2f} dB\n(Zero extra latency)",
                          xy=(shared, (start + end) / 2), xytext=(9, 0), textcoords="offset points",
                          va="center", color=RED, linespacing=1.3, zorder=6))
     label_artists.append(ax.annotate("Better", xy=(0.05, 0.965), xytext=(0.11, 0.89),
@@ -306,31 +426,35 @@ def ladder_figure(master):
         teachers = [(name, color, table[name]["Overall"]["psnr"])
                     for name, color in (("T_rgb", "#505D68"), ("T_priv_v3", TEAL))]
         span = max(value for _, _, value in teachers) - y[0]
-        ax.set(xlim=(-0.37, 5.18), ylim=(y[0] - 0.17 * span, y[0] + 1.32 * span),
+        headroom = 1.47 if dataset == "RICE1" else 1.39
+        ax.set(xlim=(-0.35, 3.35), ylim=(y[0] - 0.17 * span, y[0] + headroom * span),
                title=dataset, ylabel="PSNR (dB)")
         labels = [LABELS[name].replace(" (", "\n(") for name in steps]
         ax.set_xticks(range(len(steps)), labels)
         for name, color, value in teachers:
             ax.axhline(value, color=color, linestyle="--", linewidth=1.05, zorder=2)
             below = dataset == "SateHaze1k" and name == "T_rgb"
-            ax.annotate(f"{LABELS[name]} · {value:.2f}", (0.979, value),
-                        xycoords=ax.get_yaxis_transform(), xytext=(0, -8 if below else 3),
-                        textcoords="offset points", va="top" if below else "bottom", ha="right", color=color, zorder=4,
-                        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.1})
+            ax.annotate(f"{LABELS[name]}: {value:.2f}", (0.979, value),
+                        xycoords=ax.get_yaxis_transform(), xytext=(0, -10 if below else 4),
+                        textcoords="offset points", va="top" if below else "bottom",
+                        ha="right", color=color, zorder=4)
         ax.plot(range(len(y)), y, marker="o", color=RED, linewidth=1.85, markersize=6.5,
                 markeredgecolor="white", zorder=5)
         for x, value in enumerate(y):
-            ax.annotate(f"{value:.2f}", (x, value), xytext=(0, 8), textcoords="offset points",
-                        ha="center", va="bottom", color=RED, zorder=6,
-                        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0})
-        ax.text(0.035, 0.945, f"+{y[-1] - y[0]:.2f} dB", transform=ax.transAxes,
-                va="top", color=RED, fontweight="bold", fontsize=10)
+            offset = 22 if dataset == "SateHaze1k" and x == 1 else 8
+            dx = -7 if dataset == "SateHaze1k" and x == 0 else 0
+            ax.annotate(f"{value:.2f}", (x, value), xytext=(dx, offset), textcoords="offset points",
+                        ha="center", va="bottom", color=RED, zorder=6)
+        ax.text(0.04, 0.965, f"Total Gain (S0 → E2): +{y[-1] - y[0]:.2f} dB",
+                transform=ax.transAxes, va="top", color=RED, fontweight="bold", fontsize=10,
+                bbox={"boxstyle": "square,pad=0.27", "facecolor": "none", "edgecolor": RED, "linewidth": 0.65})
     save(fig, "fig_ablation_ladder")
 
 
 def main():
     global OUT
     p=argparse.ArgumentParser(); p.add_argument('--sate-results',default='runs/sota_and_figs/satehaze1k_test_metrics.json'); p.add_argument('--rice-results',default='runs/sota_and_figs/rice1_test_metrics.json'); p.add_argument('--skip-qualitative',action='store_true')
+    p.add_argument("--raw-pack", type=Path, help="Render the final samples offline from the exported material")
     p.add_argument("--master", type=Path, default=Path("reports/icme_master_tables_2026-12-05.json"))
     p.add_argument("--output-dir", type=Path, default=OUT)
     a = p.parse_args()
@@ -339,7 +463,10 @@ def main():
     plot_priors(master)
     ladder_figure(master)
     efficiency_figure(master)
-    if not a.skip_qualitative:
+    if a.raw_pack and not a.skip_qualitative:
+        for dataset, selections in FINAL_SAMPLES.items():
+            offline_qualitative(dataset, a.raw_pack, selections)
+    elif not a.skip_qualitative:
         qualitative('satehaze1k',a.sate_results,'fig_qualitative_satehaze1k')
         qualitative('rice1',a.rice_results,'fig_qualitative_rice1')
     print('Figures saved to',OUT)
