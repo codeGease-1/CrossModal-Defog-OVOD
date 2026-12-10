@@ -62,7 +62,7 @@
       "sobel_rank": 46
     },
     "name": "134",
-    "baseline_name": "DehazeFormer-S"
+    "baseline_name": "GridDehazeNet / DehazeFormer-S"
   },
   {
     "dataset": "rice1",
@@ -127,6 +127,6 @@
       "sobel_rank": 8
     },
     "name": "220",
-    "baseline_name": "DehazeFormer-S"
+    "baseline_name": "GridDehazeNet / DehazeFormer-S"
   }
 ]

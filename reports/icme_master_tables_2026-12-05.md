@@ -209,16 +209,15 @@ Exact training times, peak GPU allocation, checkpoint hashes, and failure-attemp
 
 | Sample | Subset | Visual reference | E2 minus S0 PSNR (dB) |
 |---|---|---|---:|
-| 134 | RICE1 | DehazeFormer-S | +2.8625 |
-| 220 | RICE1 | DehazeFormer-S | +3.2179 |
+| 134 | RICE1 | GridDehazeNet / DehazeFormer-S | +2.8625 |
+| 220 | RICE1 | GridDehazeNet / DehazeFormer-S | +3.2179 |
 
 ### satehaze1k_qualitative_samples
 
 | Sample | Subset | Visual reference | E2 minus S0 PSNR (dB) |
 |---|---|---|---:|
-| 040 | Moderate | DehazeFormer-S | +2.3004 |
-| 004 | Thick | DehazeFormer-S | +2.5202 |
-| 030 | Thick | DehazeFormer-S | +3.1445 |
+| 040 | Moderate | GridDehazeNet / DehazeFormer-S | +2.3004 |
+| 023 | Thick | GridDehazeNet / DehazeFormer-S | +2.4415 |
 
 ## Raw visual material export
 

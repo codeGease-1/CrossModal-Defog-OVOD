@@ -6,7 +6,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager, patheffects
-from matplotlib.lines import Line2D
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 from PIL import Image
 
@@ -92,7 +93,7 @@ def plot_priors(table):
     ax_h.set_yticks(np.arange(0, 0.71, 0.10))
     ax_h.tick_params(axis="y", colors=INK, labelsize=9, width=0.8, length=3.5)
     ax_h.yaxis.label.set_color(INK)
-    ax_h.plot(x[:3], h[:3], color=RED, marker="o", markeredgecolor="white",
+    (h_line,) = ax_h.plot(x[:3], h[:3], color=RED, marker="o", markeredgecolor="white",
               linestyle="-", linewidth=1.55, markersize=6.2, zorder=5)
     ax_h.plot(x[3:], h[3:], color=RED, marker="D", markeredgecolor="white",
               linestyle="None", markersize=6.6, zorder=5)
@@ -102,7 +103,7 @@ def plot_priors(table):
                       path_effects=[patheffects.withStroke(linewidth=2.5, foreground="white")], zorder=6)
 
     handles, labels = ax.get_legend_handles_labels()
-    handles.append(Line2D([], [], color=RED, marker="o", markeredgecolor="white", lw=1.55))
+    handles.append(h_line)
     ax.legend(handles, labels + [r"Mean $H$"], loc="lower center", bbox_to_anchor=(0.5, 1.13),
               ncol=4, frameon=False, columnspacing=1.4, handlelength=2)
     save(fig, "fig_prior_weights")
@@ -236,27 +237,36 @@ def qualitative(dataset,result_path,name):
     (OUT/f'{dataset}_qualitative_samples.json').write_text(json.dumps(selection,indent=2)+'\n')
 
 FINAL_SAMPLES = {
-    "satehaze1k": (("Moderate", "040"), ("Thick", "004"), ("Thick", "030")),
+    "satehaze1k": (("Moderate", "040"), ("Thick", "023")),
     "rice1": (("RICE1", "134"), ("RICE1", "220")),
 }
 QUALITATIVE_COLUMNS = (
     ("hazy", "Hazy Input"),
     ("H_map", r"Calibrated $H$"),
+    ("GridDehazeNet", "GridDehazeNet"),
     ("DehazeFormer-S", "DehazeFormer-S"),
     ("S0", "Baseline (S0)"),
-    ("E0", "RGB-KD (E0)"),
     ("E2", "Ours (E2)"),
     ("gt", "Ground Truth"),
 )
 
 
+def panel_colorbar(fig, slot, scale, caption, ticks, labels):
+    slot.axis("off")
+    slot.text(0.5, 0.71, caption, ha="center", va="center", fontsize=9, color=INK)
+    cax = slot.inset_axes([0.12, 0.31, 0.76, 0.075])
+    bar = fig.colorbar(scale, cax=cax, orientation="horizontal", ticks=ticks)
+    bar.set_ticks(ticks, labels=labels)
+    bar.outline.set(linewidth=0.55, edgecolor=INK)
+    bar.ax.tick_params(colors=INK, labelsize=8, width=0.55, length=2.3, pad=1)
+
+
 def offline_qualitative(dataset, raw_pack, selections):
     column_width = 11.1 * (0.995 - 0.040) / (7 + 6 * 0.03)
-    panel_heights = [0.22] + [1, 0.55, 0.15, 0.13] * len(selections)
+    panel_heights = [0.22] + [1, 0.50, 0.45, 0.15, 0.13] * len(selections)
     fig = plt.figure(figsize=(11.1, column_width * sum(panel_heights) * 1.008 / 0.98))
     grid = fig.add_gridspec(
-        1 + 4 * len(selections), len(QUALITATIVE_COLUMNS),
-        height_ratios=panel_heights,
+        len(panel_heights), len(QUALITATIVE_COLUMNS), height_ratios=panel_heights,
         wspace=0.03, hspace=0.008, left=0.040, right=0.995, top=0.985, bottom=0.005,
     )
     for col, (_, label) in enumerate(QUALITATIVE_COLUMNS):
@@ -264,10 +274,17 @@ def offline_qualitative(dataset, raw_pack, selections):
         header.text(0.5, 0.52, label, ha="center", va="center", fontweight="bold", fontsize=11)
         header.axis("off")
 
+    # Error images use the 4× scale, while the colorbar gives errors in original RGB units.
+    error_scale = ScalarMappable(norm=Normalize(0, 0.25), cmap="turbo")
     records = []
     for index, (subset, sample) in enumerate(selections):
         folder = raw_pack / dataset / subset / sample
         record = load_json(folder / "per_image_metrics.json")
+        metrics = record["metrics"]
+        required = ("S0", "E0", "GridDehazeNet") if dataset == "satehaze1k" else ("S0", "E0")
+        if any(metrics["E2"]["psnr"] <= metrics[key]["psnr"] for key in required):
+            raise ValueError(f"{subset}/{sample} fails the PSNR selection rule")
+
         roi = record["roi"]
         h = np.load(folder / record["files"]["H_map"], allow_pickle=False)
         y, x = roi["y"], roi["x"]
@@ -277,62 +294,73 @@ def offline_qualitative(dataset, raw_pack, selections):
                 or h[y:y + side, x:x + side].mean(dtype=np.float64) < np.median(h)
                 or roi["l1_improvement"] <= 0):
             raise ValueError(f"{subset}/{sample} has an invalid archived ROI")
-        info = dict(record, name=sample, baseline_name="DehazeFormer-S")
-        records.append(info)
+        records.append(dict(record, name=sample, baseline_name="GridDehazeNet / DehazeFormer-S"))
 
-        row = 1 + 4 * index
-        # Include context around the archived ROI while retaining 2.2× scale and a 0.55-panel-high view.
-        view_width, view_height = width / 2.2, height * 0.55 / 2.2
-        left = np.clip(x + side / 2 - view_width / 2, 0, width - view_width)
-        top = np.clip(y + side / 2 - view_height / 2, 0, height - view_height)
+        # Use the same integer crop for all zooms and residuals, centered on the archived ROI.
+        view_width, view_height = round(width / 2.2), round(height * 0.50 / 2.2)
+        left = int(np.clip(x - (view_width - side) // 2, 0, width - view_width))
+        top = int(np.clip(y - (view_height - side) // 2, 0, height - view_height))
+        crop = np.s_[top:top + view_height, left:left + view_width]
+        if not (left <= x <= left + view_width - side and top <= y <= top + view_height - side):
+            raise ValueError(f"Zoom crop omits part of the ROI in {subset}/{sample}")
+
+        images = {}
+        for key, _ in QUALITATIVE_COLUMNS:
+            if key != "H_map":
+                path = folder / record["files"][key]
+                with Image.open(path) as png:
+                    images[key] = np.asarray(png.convert("RGB"), dtype=np.float32) / 255
+                if images[key].shape[:2] != h.shape:
+                    raise ValueError(f"Unaligned image {path}")
+        gt_crop = images["gt"][crop]
+
+        row = 1 + 5 * index
         for col, (key, _) in enumerate(QUALITATIVE_COLUMNS):
             main_ax = fig.add_subplot(grid[row, col])
             main_ax.axis("off")
-            if key == "H_map":
-                image = main_ax.imshow(h, cmap="inferno", vmin=0, vmax=1, interpolation="nearest")
-                if index == len(selections) - 1:
-                    slot = fig.add_subplot(grid[row + 1, col])
-                    slot.axis("off")
-                    cax = slot.inset_axes([0.10, 0.54, 0.80, 0.15])
-                    cb = fig.colorbar(image, cax=cax, orientation="horizontal", ticks=(0.0, 0.5, 1.0))
-                    cb.outline.set(linewidth=0.8, edgecolor=INK)
-                    cb.ax.tick_params(colors=INK, labelsize=9, width=0.8, length=3, pad=1.5)
-                continue
-
-            with Image.open(folder / record["files"][key]) as png:
-                rgb = np.asarray(png.convert("RGB"))
-            if rgb.shape[:2] != h.shape:
-                raise ValueError(f"Unaligned image {folder / record['files'][key]}")
-            main_ax.imshow(rgb, interpolation="antialiased")
-            if key == "hazy":
-                main_ax.text(-0.075, 0.5, f"{subset} / {sample}", transform=main_ax.transAxes,
-                             rotation=90, ha="center", va="center", fontsize=9, color=INK)
             main_ax.add_patch(Rectangle(
                 (x - 0.5, y - 0.5), side, side, fill=False, edgecolor="#B92724", linewidth=0.85,
                 path_effects=[patheffects.withStroke(linewidth=1.7, foreground="white")],
             ))
+            if key == "H_map":
+                h_image = main_ax.imshow(h, cmap="inferno", vmin=0, vmax=1, interpolation="nearest")
+                panel_colorbar(fig, fig.add_subplot(grid[row + 1, col]), h_image,
+                               "Haze Prior $H$\n(0.0–1.0, inferno)", (0, 0.5, 1), ("0.0", "0.5", "1.0"))
+                panel_colorbar(fig, fig.add_subplot(grid[row + 2, col]), error_scale,
+                               "4× Abs. Error\n(0.0–0.25, turbo)", (0, 0.125, 0.25), ("0.0", "0.125", "0.25"))
+                continue
 
+            main_ax.imshow(images[key], interpolation="antialiased")
+            if key == "hazy":
+                main_ax.text(-0.075, 0.5, f"{subset} / {sample}", transform=main_ax.transAxes,
+                             rotation=90, ha="center", va="center", fontsize=9, color=INK)
+            pred_crop = images[key][crop]
             zoom_ax = fig.add_subplot(grid[row + 1, col])
-            zoom_ax.imshow(rgb, interpolation="antialiased")
-            zoom_ax.set(xlim=(left - 0.5, left + view_width - 0.5),
-                        ylim=(top + view_height - 0.5, top - 0.5))
+            zoom_ax.imshow(pred_crop, interpolation="antialiased", aspect="auto")
             zoom_ax.axis("off")
-            if key in record["metrics"]:
-                metric = record["metrics"][key]
-                metric_ax = fig.add_subplot(grid[row + 2, col])
-                metric_ax.text(
-                    0.5, 0.54, f"{metric['psnr']:.2f} dB / {metric['ssim']:.4f}",
-                    ha="center", va="center", fontsize=9.5,
-                    color="#9C251E" if key == "E2" else INK,
-                    fontweight="bold" if key == "E2" else "normal",
-                )
-                metric_ax.axis("off")
+            if key == "hazy":
+                guide = fig.add_subplot(grid[row + 2, col])
+                guide.text(0.5, 0.5, "4× Zoom Error Map →", ha="center", va="center", fontsize=9, color=GRAY)
+                guide.axis("off")
+            if key not in metrics:
+                continue
+
+            residual = np.clip(np.mean(np.abs(pred_crop - gt_crop), axis=-1) * 4.0, 0, 1)
+            error_ax = fig.add_subplot(grid[row + 2, col])
+            error_ax.imshow(residual, cmap="turbo", vmin=0, vmax=1, interpolation="nearest", aspect="auto")
+            error_ax.axis("off")
+
+            metric = metrics[key]
+            metric_ax = fig.add_subplot(grid[row + 3, col])
+            metric_ax.text(0.5, 0.53, f"{metric['psnr']:.2f} dB / {metric['ssim']:.4f}",
+                           ha="center", va="center", fontsize=9.5, color="#9C251E" if key == "E2" else INK,
+                           fontweight="bold" if key == "E2" else "normal")
+            metric_ax.axis("off")
 
     save(fig, f"fig_qualitative_{dataset}")
     (OUT / f"{dataset}_qualitative_samples.json").write_text(
         json.dumps(records, indent=2) + "\n", encoding="utf-8",
     )
-
 
 
 def efficiency_figure(master):

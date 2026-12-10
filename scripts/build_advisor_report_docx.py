@@ -287,29 +287,36 @@ def build(master_path: Path, figure_dir: Path, destination: Path) -> None:
     rice_results = "、".join(f"{row['name']}（{row['e2_minus_s0_psnr_db']:+.2f} dB）" for row in rice_samples)
     figure(doc, figure_dir, "qualitative_rice1", 6.76, "图 4　RICE1 几何农田与厚云山地",
            f"入选 {rice_results}，括号内为 E2 较 S0 的逐图 PSNR 增益。"
-           "两例中 DehazeFormer-S 的整图 PSNR 均更高。红框和局部细节用于对照地块边界与山脊纹理。")
+           "两例中 DehazeFormer-S 的整图 PSNR 均更高。各复原模型的热图采用相同的局部区域和统一色阶，"
+           "显示逐像素 RGB 平均绝对误差乘以 4 后的结果。色条刻度以放大前的误差为单位，超过 0.25 的值饱和。")
 
     doc.add_page_break()
     sate_samples = sample_data["satehaze1k_qualitative_samples"]
-    sate_results = "、".join(f"{row['subset']} {row['name']}"
-                            f"（{row['e2_minus_s0_psnr_db']:+.2f} dB）" for row in sate_samples)
+    moderate, thick = sate_samples
+    m = thick["metrics"]
     figure(doc, figure_dir, "qualitative_satehaze1k", 6.76, "图 5　SateHaze1k 中雾和厚雾局部对照",
-           f"入选 {sate_results}，括号内为 E2 较 S0 的逐图 PSNR 增益。"
-           "两张 Thick 样本中 E2 的 PSNR 均低于 E0 和 DehazeFormer-S。"
-           "下方色条统一标定 H 的可视化范围。")
+           f"保留 {moderate['subset']}/{moderate['name']}（E2 较 S0 增加 "
+           f"{moderate['e2_minus_s0_psnr_db']:.2f} dB）。厚雾例选用 {thick['subset']}/{thick['name']}。"
+           f"其 PSNR 为 E2 {m['E2']['psnr']:.2f}、DehazeFormer-S {m['DehazeFormer-S']['psnr']:.2f}、"
+           f"E0 {m['E0']['psnr']:.2f}、GridDehazeNet {m['GridDehazeNet']['psnr']:.2f}、"
+           f"S0 {m['S0']['psnr']:.2f} dB。E2 较 S0 增加 {thick['e2_minus_s0_psnr_db']:.2f} dB。"
+           f"SSIM 为 E2 {m['E2']['ssim']:.4f}、E0 {m['E0']['ssim']:.4f}。")
     doc.add_heading("5 局限定位 ICME 论文大纲与提请导师拍板事项", level=1)
     doc.add_paragraph(
-        "局限。已有测试集曾用于前序实验，定性图选自 E2 对 S0 改善较显著的样本。"
+        "局限。已有测试集曾用于前序实验，SateHaze1k 展示样本按逐图 PSNR 筛选，量化结论以完整测试集为准。"
         "厚雾分档的 E2 相对 E1 有回落。当前材料支持同协议对比和部署取舍，独立确认需要新增冻结样本。"
     )
     doc.add_paragraph(
         "论文大纲。引言说明遥感去雾的部署约束，方法交代三线索融合和训练期特权蒸馏，"
         "实验按双数据集比较、分档消融、部署效率和定性案例展开，讨论说明 H 的物理解释边界与厚雾局限。"
     )
-    doc.add_paragraph(
-        "请导师拍板。是否以 E2 相对同构 S0 的收益作为论文主结论，"
-        "是否在正文同时展示 Thick 回落和次优定性案例，以及是否将独立场景验证列为投稿前补充实验。"
-    )
+    doc.add_heading("请导师拍板", level=2)
+    for index, question in enumerate((
+        "是否以 E2 相对同构 S0 的准确率与延迟取舍作为论文主结论？",
+        "正文是否同时保留 Thick 分档回落和 RICE1 中外部基线领先的案例？",
+        "是否把独立场景的冻结验证列为投稿前补充实验？",
+    ), 1):
+        doc.add_paragraph(f"{index}. {question}")
     assert len(doc.tables) == 4 and len(doc.inline_shapes) == 5
     destination.parent.mkdir(parents=True, exist_ok=True)
     doc.save(destination)
