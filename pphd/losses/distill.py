@@ -125,6 +125,26 @@ def _frequency_guidance_weights(
     return weights
 
 
+def _reliability_frequency_weights(
+    teacher_ll: torch.Tensor,
+    target_ll: torch.Tensor,
+    gamma: float,
+    guidance: torch.Tensor | None,
+    clear_mask: torch.Tensor | None,
+) -> torch.Tensor:
+    residual = (teacher_ll.detach().float() - target_ll.detach().float()).abs().mean(1, keepdim=True)
+    logits = -gamma * (residual - residual.amin(dim=(-2, -1), keepdim=True))
+    if guidance is not None:
+        h = F.interpolate(guidance.detach().float(), size=residual.shape[-2:], mode="bilinear", align_corners=False)
+        logits = logits + torch.log1p(h)
+    raw = (logits - logits.amax(dim=(-2, -1), keepdim=True)).exp()
+    weights = raw / raw.mean(dim=(-2, -1), keepdim=True)
+    if clear_mask is not None:
+        mask = clear_mask.to(device=weights.device, dtype=torch.bool).reshape(-1, 1, 1, 1)
+        weights = torch.where(mask, torch.ones_like(weights), weights)
+    return weights
+
+
 def _normalized_cosine_loss(
     prediction: torch.Tensor,
     target: torch.Tensor,
@@ -151,6 +171,19 @@ class PPHDDistillationLoss(nn.Module):
         super().__init__()
         options = options or {}
         self.options = options
+        self.ll_weighting = options.get("ll_weighting", "h")
+        self.ll_target = options.get("ll_target", "teacher")
+        self.hf_target = options.get("hf_target", "clean")
+        if self.ll_weighting not in {"h", "uniform", "reliability", "h_reliability"}:
+            raise ValueError(f"unknown LL weighting: {self.ll_weighting}")
+        if self.ll_target not in {"teacher", "clean"} or self.hf_target not in {"clean", "teacher"}:
+            raise ValueError("frequency targets must be 'teacher' or 'clean'")
+        if self.ll_weighting in {"reliability", "h_reliability"}:
+            self.ll_gamma = float(options.get("ll_reliability_gamma", 0))
+            if not math.isfinite(self.ll_gamma) or self.ll_gamma <= 0:
+                raise ValueError("LL reliability requires a finite positive ll_reliability_gamma")
+        if any(key in options for key in ("ll_weighting", "ll_target", "hf_target")) and not options.get("privileged_output_frequency_split"):
+            raise ValueError("LL/HF controls require privileged_output_frequency_split")
         self.pixel = CharbonnierLoss(options.get("charbonnier_epsilon", 1e-3))
         self.adapters = nn.ModuleDict()
         for option, name in (
@@ -260,15 +293,28 @@ class PPHDDistillationLoss(nn.Module):
                 lf_weights = _frequency_guidance_weights(
                     guidance, student_ll.shape[-2:], clear_mask, low_frequency=True
                 )
+                ll_target = teacher_ll
+                if self.ll_target == "clean":
+                    ll_target = _dwt_bands(target)[0]
+                if self.ll_weighting == "uniform":
+                    lf_weights = torch.ones_like(student_ll[:, :1])
+                elif self.ll_weighting in {"reliability", "h_reliability"}:
+                    h = guidance if self.ll_weighting == "h_reliability" else None
+                    if self.ll_weighting == "h_reliability" and h is None:
+                        raise ValueError("LL h_reliability weighting requires H guidance")
+                    lf_weights = _reliability_frequency_weights(
+                        teacher_ll, _dwt_bands(target)[0], self.ll_gamma, h, clear_mask
+                    )
                 value = _weighted_charbonnier(
-                    student_ll, teacher_ll, lf_weights, self.pixel.epsilon
+                    student_ll, ll_target, lf_weights, self.pixel.epsilon
                 )
                 losses["privileged_output_ll"] = value
                 total = total + options["privileged_output_weight"] * value
                 hf_gt_weight = options.get("lambda_hf_gt", 0.0)
                 if hf_gt_weight:
                     _, student_lh, student_hl, student_hh = _dwt_bands(prediction)
-                    _, target_lh, target_hl, target_hh = _dwt_bands(target)
+                    hf_reference = privileged_output.detach() if self.hf_target == "teacher" else target
+                    _, target_lh, target_hl, target_hh = _dwt_bands(hf_reference)
                     student_hf = torch.cat((student_lh, student_hl, student_hh), dim=1)
                     target_hf = torch.cat((target_lh, target_hl, target_hh), dim=1)
                     hf_weights = _frequency_guidance_weights(
@@ -277,7 +323,7 @@ class PPHDDistillationLoss(nn.Module):
                     value = _weighted_charbonnier(
                         student_hf, target_hf, hf_weights, self.pixel.epsilon
                     )
-                    losses["hf_gt"] = value
+                    losses["hf_teacher" if self.hf_target == "teacher" else "hf_gt"] = value
                     total = total + hf_gt_weight * value
             elif privileged_output is not None and options.get(
                 "privileged_output_weight", 0.0

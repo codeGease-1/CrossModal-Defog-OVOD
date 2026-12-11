@@ -1,0 +1,376 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "protocol": "Frozen eval-mode teachers and fusion, FP32, full frames, no augmentation or clean identity sampling. Rank H within each image on the Haar LL grid, split into equal-count quintiles with stable raster-order ties, and pool per-position errors across validation images. HF MSE averages squared coefficients across all three detail bands and channels. Calibration e_LL is RGB mean absolute error at one LL position. Gamma is calibrated on train only.",
+  "datasets": {
+    "SateHaze1k": {
+      "assets_sha256": {
+        "/root/gpufree-share/datasets/SateHaze1k/split_manifest_seed42.json": "04c1c5105c6ff926d9494c0fe256ef3f74e3a3ad8766cfa7c862faf003799879",
+        "/root/gpufree-share/CrossModal-Defog-OVOD/runs/gate2_students_v2/calibration/fusion_calibrated.pt": "731bf20a01badb12901148307fdfebe62b59ec53069c832a3c42d6645d2547dd",
+        "/root/gpufree-share/CrossModal-Defog-OVOD/runs/gate1_tpriv_v3/checkpoints/best.pt": "226ec281c816b0d37ed7ccdbdea80148e8a556e3188d09f55c2e4676c5829fa5",
+        "/root/gpufree-share/CrossModal-Defog-OVOD/runs/gate1_teachers/checkpoints/T_rgb/best.pt": "f6c92cb7052ac054000c77cf251f2d5af971b2360d64c7403c57995a8d4e7a48"
+      },
+      "splits": {
+        "train": {
+          "images": 810,
+          "e_LL": {
+            "pixels": 53084160,
+            "median": 0.040386300534009933,
+            "p75": 0.0710199698805809,
+            "p90": 0.11201439797878265,
+            "gamma_ln2_over_median": 17.162928304765998
+          }
+        },
+        "val": {
+          "images": 90,
+          "e_LL": {
+            "pixels": 5898240,
+            "median": 0.04062521457672119,
+            "p75": 0.07153959758579731,
+            "p90": 0.11350697129964836,
+            "gamma_ln2_over_median": 17.06199432500052
+          }
+        }
+      },
+      "sate_val_severity_proxy_cutoffs": [
+        0.19139112532138824,
+        0.28878732522328693
+      ],
+      "val_H_buckets": {
+        "Overall": {
+          "images": 90,
+          "buckets": {
+            "0–20%": {
+              "pixels": 1179720,
+              "priv_LL_L1": 0.048342467250396724,
+              "priv_LL_MSE": 0.004181159506366993,
+              "priv_HF_L1": 0.03281025837439293,
+              "priv_HF_MSE": 0.0021523242085341155,
+              "rgb_LL_L1": 0.0483340792096069,
+              "rgb_LL_MSE": 0.004170451612094111,
+              "rgb_HF_L1": 0.03287950175327108,
+              "rgb_HF_MSE": 0.002154359659368985
+            },
+            "20–40%": {
+              "pixels": 1179630,
+              "priv_LL_L1": 0.052407872793402734,
+              "priv_LL_MSE": 0.005019526822177288,
+              "priv_HF_L1": 0.03576612528438445,
+              "priv_HF_MSE": 0.0025988255742991524,
+              "rgb_LL_L1": 0.052585685826450304,
+              "rgb_LL_MSE": 0.004987531461629511,
+              "rgb_HF_L1": 0.035834071257111716,
+              "rgb_HF_MSE": 0.0026024759766040836
+            },
+            "40–60%": {
+              "pixels": 1179630,
+              "priv_LL_L1": 0.056901594807790945,
+              "priv_LL_MSE": 0.006283352236439196,
+              "priv_HF_L1": 0.036921911455179035,
+              "priv_HF_MSE": 0.0028675225507130073,
+              "rgb_LL_L1": 0.05649983945353684,
+              "rgb_LL_MSE": 0.006070994354059794,
+              "rgb_HF_L1": 0.03698863809268814,
+              "rgb_HF_MSE": 0.0028709849386856835
+            },
+            "60–80%": {
+              "pixels": 1179630,
+              "priv_LL_L1": 0.05992814009156033,
+              "priv_LL_MSE": 0.007140939339045025,
+              "priv_HF_L1": 0.03531021582803687,
+              "priv_HF_MSE": 0.002749145573865226,
+              "rgb_LL_L1": 0.05937993478879668,
+              "rgb_LL_MSE": 0.006962758506083769,
+              "rgb_HF_L1": 0.03536796078431496,
+              "rgb_HF_MSE": 0.002752737166674413
+            },
+            "80–100%": {
+              "pixels": 1179630,
+              "priv_LL_L1": 0.057243230995053386,
+              "priv_LL_MSE": 0.006449456132777602,
+              "priv_HF_L1": 0.027883411780080206,
+              "priv_HF_MSE": 0.0019106354917576946,
+              "rgb_LL_L1": 0.05645599418242393,
+              "rgb_LL_MSE": 0.0062200207699782024,
+              "rgb_HF_L1": 0.027935560301774794,
+              "rgb_HF_MSE": 0.00191053439717758
+            }
+          }
+        },
+        "Low proxy": {
+          "images": 33,
+          "buckets": {
+            "0–20%": {
+              "pixels": 432564,
+              "priv_LL_L1": 0.04186568028382048,
+              "priv_LL_MSE": 0.0030989967096760715,
+              "priv_HF_L1": 0.028178427566864634,
+              "priv_HF_MSE": 0.0014966961827904842,
+              "rgb_LL_L1": 0.04080643599498471,
+              "rgb_LL_MSE": 0.002879048770500797,
+              "rgb_HF_L1": 0.028173327879009773,
+              "rgb_HF_MSE": 0.0014902632452479287
+            },
+            "20–40%": {
+              "pixels": 432531,
+              "priv_LL_L1": 0.04045312909612438,
+              "priv_LL_MSE": 0.0028161817542659813,
+              "priv_HF_L1": 0.027469119544898057,
+              "priv_HF_MSE": 0.0014932513492054713,
+              "rgb_LL_L1": 0.040821545312048305,
+              "rgb_LL_MSE": 0.0028490757234399876,
+              "rgb_HF_L1": 0.02752586013944071,
+              "rgb_HF_MSE": 0.0014957443925396562
+            },
+            "40–60%": {
+              "pixels": 432531,
+              "priv_LL_L1": 0.040602341709647743,
+              "priv_LL_MSE": 0.002854165860317637,
+              "priv_HF_L1": 0.026926637523382483,
+              "priv_HF_MSE": 0.0014825273788901406,
+              "rgb_LL_L1": 0.04137262901333367,
+              "rgb_LL_MSE": 0.002951415028080415,
+              "rgb_HF_L1": 0.027019353898958074,
+              "rgb_HF_MSE": 0.0014889715210785223
+            },
+            "60–80%": {
+              "pixels": 432531,
+              "priv_LL_L1": 0.040879248573866774,
+              "priv_LL_MSE": 0.0029626861492128317,
+              "priv_HF_L1": 0.02508022338799259,
+              "priv_HF_MSE": 0.0013586274692081225,
+              "rgb_LL_L1": 0.04177076042976563,
+              "rgb_LL_MSE": 0.003070695323105459,
+              "rgb_HF_L1": 0.02514916418490888,
+              "rgb_HF_MSE": 0.0013612653111492224
+            },
+            "80–100%": {
+              "pixels": 432531,
+              "priv_LL_L1": 0.04066785082072808,
+              "priv_LL_MSE": 0.0029963903675084493,
+              "priv_HF_L1": 0.018699842353212353,
+              "priv_HF_MSE": 0.0008330396483840419,
+              "rgb_LL_L1": 0.04146594057121685,
+              "rgb_LL_MSE": 0.0030970724635327597,
+              "rgb_HF_L1": 0.018751349470078636,
+              "rgb_HF_MSE": 0.000834777317903095
+            }
+          }
+        },
+        "Middle proxy": {
+          "images": 31,
+          "buckets": {
+            "0–20%": {
+              "pixels": 406348,
+              "priv_LL_L1": 0.04964042978427867,
+              "priv_LL_MSE": 0.004292668156940839,
+              "priv_HF_L1": 0.035602625567832585,
+              "priv_HF_MSE": 0.002489694831981823,
+              "rgb_LL_L1": 0.05030226410567582,
+              "rgb_LL_MSE": 0.004431224321543188,
+              "rgb_HF_L1": 0.035654996953932074,
+              "rgb_HF_MSE": 0.0024908572489831266
+            },
+            "20–40%": {
+              "pixels": 406317,
+              "priv_LL_L1": 0.053892815558393585,
+              "priv_LL_MSE": 0.0052130706311991366,
+              "priv_HF_L1": 0.0394611603217747,
+              "priv_HF_MSE": 0.0030075260399518165,
+              "rgb_LL_L1": 0.05394048335668353,
+              "rgb_LL_MSE": 0.005201839897084286,
+              "rgb_HF_L1": 0.03951684259294405,
+              "rgb_HF_MSE": 0.003009216009294663
+            },
+            "40–60%": {
+              "pixels": 406317,
+              "priv_LL_L1": 0.06054230577870943,
+              "priv_LL_MSE": 0.007278356984581617,
+              "priv_HF_L1": 0.041436655495399544,
+              "priv_HF_MSE": 0.0033624047092910576,
+              "rgb_LL_L1": 0.059055781114086776,
+              "rgb_LL_MSE": 0.006749767018135979,
+              "rgb_HF_L1": 0.04149231434247282,
+              "rgb_HF_MSE": 0.003363844939745266
+            },
+            "60–80%": {
+              "pixels": 406317,
+              "priv_LL_L1": 0.061571818031005136,
+              "priv_LL_MSE": 0.007137432932198333,
+              "priv_HF_L1": 0.039126618525382136,
+              "priv_HF_MSE": 0.003047096899093181,
+              "rgb_LL_L1": 0.06012953168490721,
+              "rgb_LL_MSE": 0.006779099342609622,
+              "rgb_HF_L1": 0.03919192102355568,
+              "rgb_HF_MSE": 0.0030508776811777366
+            },
+            "80–100%": {
+              "pixels": 406317,
+              "priv_LL_L1": 0.0585492143732243,
+              "priv_LL_MSE": 0.006202371528725706,
+              "priv_HF_L1": 0.030675485985470312,
+              "priv_HF_MSE": 0.002088331769085623,
+              "rgb_LL_L1": 0.05611404530548148,
+              "rgb_LL_MSE": 0.005578958906753658,
+              "rgb_HF_L1": 0.03073476220035261,
+              "rgb_HF_MSE": 0.0020872305533314694
+            }
+          }
+        },
+        "High proxy": {
+          "images": 26,
+          "buckets": {
+            "0–20%": {
+              "pixels": 340808,
+              "priv_LL_L1": 0.05501543384065348,
+              "priv_LL_MSE": 0.005421721203405885,
+              "priv_HF_L1": 0.035359759668693105,
+              "priv_HF_MSE": 0.0025822178824826143,
+              "rgb_LL_L1": 0.05554171360592983,
+              "rgb_LL_MSE": 0.005498618526696338,
+              "rgb_HF_L1": 0.035543478162122354,
+              "rgb_HF_MSE": 0.002596042597367308
+            },
+            "20–40%": {
+              "pixels": 340782,
+              "priv_LL_L1": 0.06581069265092078,
+              "priv_LL_MSE": 0.007585316405307901,
+              "priv_HF_L1": 0.04189132156299803,
+              "priv_HF_MSE": 0.003514757689409111,
+              "rgb_LL_L1": 0.06590175942406709,
+              "rgb_LL_MSE": 0.007446203687058605,
+              "rgb_HF_L1": 0.041988111852201776,
+              "rgb_HF_MSE": 0.003522214486631706
+            },
+            "40–60%": {
+              "pixels": 340782,
+              "priv_LL_L1": 0.07324826065933912,
+              "priv_LL_MSE": 0.00944942928334675,
+              "priv_HF_L1": 0.0442252566283502,
+              "priv_HF_MSE": 0.004035349233568206,
+              "rgb_LL_L1": 0.07265229149390824,
+              "rgb_LL_MSE": 0.009221154552942791,
+              "rgb_HF_L1": 0.04427219250229455,
+              "rgb_HF_MSE": 0.004037438121308347
+            },
+            "60–80%": {
+              "pixels": 340782,
+              "priv_LL_L1": 0.08214580947467949,
+              "priv_LL_MSE": 0.012448287565072328,
+              "priv_HF_L1": 0.04374411070895064,
+              "priv_HF_MSE": 0.0041587842804659105,
+              "rgb_LL_L1": 0.08083629056066584,
+              "rgb_LL_MSE": 0.012121663087083118,
+              "rgb_HF_L1": 0.04377863464446643,
+              "rgb_HF_MSE": 0.004163360831394727
+            },
+            "80–100%": {
+              "pixels": 340782,
+              "priv_LL_L1": 0.07672407949618557,
+              "priv_LL_MSE": 0.011126794324296484,
+              "priv_HF_L1": 0.036210469115447376,
+              "priv_HF_MSE": 0.0030664846546101868,
+              "rgb_LL_L1": 0.07588953973454124,
+              "rgb_LL_MSE": 0.010948105842003604,
+              "rgb_HF_L1": 0.03625493332446948,
+              "rgb_HF_MSE": 0.003065242196227096
+            }
+          }
+        }
+      },
+      "recommended_gamma": 17.162928304765998
+    },
+    "RICE1": {
+      "assets_sha256": {
+        "/root/gpufree-share/datasets/RICE/rice1_split_manifest_seed42.json": "cc3f46e78cd3259bc7ed484849993648b2b17f8732346b92cab521e36cad9fb2",
+        "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_zero_tuning/calibration/fusion_calibrated.pt": "2726aa6fc9aa7ebb55913abf718fe6f345527e4bb30e612ec398c83506aff006",
+        "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_zero_tuning/teachers/T_priv_v3/checkpoints/T_priv/best.pt": "ae1c23d3bf8e8f47240192198f03bf771b8784c3a3a27900bc28316a29e82a62",
+        "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_zero_tuning/teachers/T_rgb/checkpoints/T_rgb/best.pt": "ba7676f19307fb4dbe9a08e4fd7f3c7bb30544672480d8d15130a3897ecfa09e"
+      },
+      "splits": {
+        "train": {
+          "images": 360,
+          "e_LL": {
+            "pixels": 23592960,
+            "median": 0.025838375091552734,
+            "p75": 0.047163646668195724,
+            "p90": 0.07679264396429064,
+            "gamma_ln2_over_median": 26.82626821941887
+          }
+        },
+        "val": {
+          "images": 40,
+          "e_LL": {
+            "pixels": 2621440,
+            "median": 0.029566572047770023,
+            "p75": 0.05734436959028244,
+            "p90": 0.09615837410092354,
+            "gamma_ln2_over_median": 23.44360987942882
+          }
+        }
+      },
+      "val_H_buckets": {
+        "Overall": {
+          "images": 40,
+          "buckets": {
+            "0–20%": {
+              "pixels": 524320,
+              "priv_LL_L1": 0.046004479587228975,
+              "priv_LL_MSE": 0.004512322544154594,
+              "priv_HF_L1": 0.009607184710330651,
+              "priv_HF_MSE": 0.00025242960398341637,
+              "rgb_LL_L1": 0.048077344437735446,
+              "rgb_LL_MSE": 0.0045814916650843,
+              "rgb_HF_L1": 0.009373376177853185,
+              "rgb_HF_MSE": 0.00023834116515078732
+            },
+            "20–40%": {
+              "pixels": 524280,
+              "priv_LL_L1": 0.043809503539032325,
+              "priv_LL_MSE": 0.004293631564896747,
+              "priv_HF_L1": 0.008307701747386343,
+              "priv_HF_MSE": 0.00019162238899723743,
+              "rgb_LL_L1": 0.043711854589772205,
+              "rgb_LL_MSE": 0.003767567353477885,
+              "rgb_HF_L1": 0.008155795492156507,
+              "rgb_HF_MSE": 0.00018204443696975773
+            },
+            "40–60%": {
+              "pixels": 524280,
+              "priv_LL_L1": 0.04180828386123828,
+              "priv_LL_MSE": 0.003959804597108374,
+              "priv_HF_L1": 0.007705013664656337,
+              "priv_HF_MSE": 0.0001621314910238239,
+              "rgb_LL_L1": 0.04235160040841554,
+              "rgb_LL_MSE": 0.0035153533170161418,
+              "rgb_HF_L1": 0.007602316327381108,
+              "rgb_HF_MSE": 0.00015648842214850646
+            },
+            "60–80%": {
+              "pixels": 524280,
+              "priv_LL_L1": 0.04348326503525918,
+              "priv_LL_MSE": 0.004333961836455535,
+              "priv_HF_L1": 0.007107175558029686,
+              "priv_HF_MSE": 0.0001379672580484434,
+              "rgb_LL_L1": 0.04357021748236501,
+              "rgb_LL_MSE": 0.003652204806980509,
+              "rgb_HF_L1": 0.00704170002724716,
+              "rgb_HF_MSE": 0.0001343562165768865
+            },
+            "80–100%": {
+              "pixels": 524280,
+              "priv_LL_L1": 0.04950531974184584,
+              "priv_LL_MSE": 0.006762658378583652,
+              "priv_HF_L1": 0.006210682276870016,
+              "priv_HF_MSE": 0.00010480465417793195,
+              "rgb_LL_L1": 0.0455452195568453,
+              "rgb_LL_MSE": 0.004061752916796111,
+              "rgb_HF_L1": 0.006176478171480397,
+              "rgb_HF_MSE": 0.00010403261952256485
+            }
+          }
+        }
+      },
+      "recommended_gamma": 26.82626821941887
+    }
+  }
+}

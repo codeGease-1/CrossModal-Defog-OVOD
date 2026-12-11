@@ -1,0 +1,119 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.7.1+cu128",
+  "images": [
+    "083",
+    "395",
+    "730",
+    "306",
+    "473",
+    "228",
+    "341",
+    "177"
+  ],
+  "shape": [
+    8,
+    3,
+    256,
+    256
+  ],
+  "gamma": 17.162928304765998,
+  "legacy_default_E2_losses_and_gradients_bitwise_equal": true,
+  "assets_sha256_verified_before_after": {
+    "/root/gpufree-share/CrossModal-Defog-OVOD/runs/gate1_tpriv_v3/checkpoints/best.pt": "226ec281c816b0d37ed7ccdbdea80148e8a556e3188d09f55c2e4676c5829fa5",
+    "/root/gpufree-share/CrossModal-Defog-OVOD/runs/gate2_students_v2/calibration/fusion_calibrated.pt": "731bf20a01badb12901148307fdfebe62b59ec53069c832a3c42d6645d2547dd"
+  },
+  "variants": {
+    "E2_legacy": {
+      "losses": {
+        "pixel": 0.27805447578430176,
+        "edge": 0.12824736535549164,
+        "privileged_enc_1": 0.9531143307685852,
+        "privileged_bottleneck": 0.9911415576934814,
+        "privileged_output_ll": 0.543770432472229,
+        "hf_gt": 0.04754967242479324,
+        "total": 0.5380244255065918
+      },
+      "finite_gradient_tensors": 174,
+      "steps": 1
+    },
+    "E2": {
+      "losses": {
+        "pixel": 0.27805447578430176,
+        "edge": 0.12824736535549164,
+        "privileged_enc_1": 0.9531143307685852,
+        "privileged_bottleneck": 0.9911415576934814,
+        "privileged_output_ll": 0.543770432472229,
+        "hf_gt": 0.04754967242479324,
+        "total": 0.5380244255065918
+      },
+      "finite_gradient_tensors": 174,
+      "steps": 1
+    },
+    "E2_no_LL_H": {
+      "losses": {
+        "pixel": 0.27805447578430176,
+        "edge": 0.12824736535549164,
+        "privileged_enc_1": 0.9531143307685852,
+        "privileged_bottleneck": 0.9911415576934814,
+        "privileged_output_ll": 0.5445556640625,
+        "hf_gt": 0.04754967242479324,
+        "total": 0.538102924823761
+      },
+      "finite_gradient_tensors": 174,
+      "steps": 1
+    },
+    "E2_HF_Tpriv": {
+      "losses": {
+        "pixel": 0.27805447578430176,
+        "edge": 0.12824736535549164,
+        "privileged_enc_1": 0.9531143307685852,
+        "privileged_bottleneck": 0.9911415576934814,
+        "privileged_output_ll": 0.543770432472229,
+        "hf_teacher": 0.02805616706609726,
+        "total": 0.5360750555992126
+      },
+      "finite_gradient_tensors": 174,
+      "steps": 1
+    },
+    "E2_LL_J": {
+      "losses": {
+        "pixel": 0.27805447578430176,
+        "edge": 0.12824736535549164,
+        "privileged_enc_1": 0.9531143307685852,
+        "privileged_bottleneck": 0.9911415576934814,
+        "privileged_output_ll": 0.5469567179679871,
+        "hf_gt": 0.04754967242479324,
+        "total": 0.538343071937561
+      },
+      "finite_gradient_tensors": 174,
+      "steps": 1
+    },
+    "E2_LL_rel": {
+      "losses": {
+        "pixel": 0.27805447578430176,
+        "edge": 0.12824736535549164,
+        "privileged_enc_1": 0.9531143307685852,
+        "privileged_bottleneck": 0.9911415576934814,
+        "privileged_output_ll": 0.5774884223937988,
+        "hf_gt": 0.04754967242479324,
+        "total": 0.5413962006568909
+      },
+      "finite_gradient_tensors": 174,
+      "steps": 1
+    },
+    "E2_LL_H_rel": {
+      "losses": {
+        "pixel": 0.27805447578430176,
+        "edge": 0.12824736535549164,
+        "privileged_enc_1": 0.9531143307685852,
+        "privileged_bottleneck": 0.9911415576934814,
+        "privileged_output_ll": 0.5772993564605713,
+        "hf_gt": 0.04754967242479324,
+        "total": 0.5413773059844971
+      },
+      "finite_gradient_tensors": 174,
+      "steps": 1
+    }
+  }
+}
