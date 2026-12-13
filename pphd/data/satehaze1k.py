@@ -114,6 +114,21 @@ def _manifest_samples(
     return samples
 
 
+def _load_train_val_cache() -> dict[str, Path]:
+    index = Path(__file__).resolve().parents[2] / "evidence/train_val_cache.json"
+    if not index.is_file():
+        return {}
+    recorded = json.loads(index.read_text(encoding="utf-8"))
+    cached = {source: Path(row["cache"]) for source, row in recorded.items()}
+    if not all(path.is_file() for path in cached.values()):
+        return {}
+    print(f"Phase 2B image cache ready for {len(cached)} verified Train/Val files", flush=True)
+    return cached
+
+
+_TRAIN_VAL_CACHE = _load_train_val_cache()
+
+
 class SateHaze1k(Dataset):
     """Aligned optical RGB pairs. Reads only the paired input and target paths."""
 
@@ -169,7 +184,7 @@ class SateHaze1k(Dataset):
 
     @staticmethod
     def _read_rgb(path: Path) -> torch.Tensor:
-        with Image.open(path) as image:
+        with Image.open(_TRAIN_VAL_CACHE.get(str(path), path)) as image:
             array = np.asarray(image.convert("RGB"), dtype=np.uint8).copy()
         return torch.from_numpy(array).permute(2, 0, 1).float().div_(255.0)
 

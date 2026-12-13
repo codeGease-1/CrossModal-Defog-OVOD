@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import time
 from pathlib import Path
 
 import numpy as np
@@ -46,9 +47,9 @@ def errors(predicted, reference):
 
 
 @torch.inference_mode()
-def evaluate(dataset, root, project, batch_size):
+def evaluate(dataset, root, project, batch_size, manifest=None, checkpoints=None):
     device = torch.device("cuda")
-    fusion_file, priv_file, rgb_file = sources(project, dataset)
+    fusion_file, priv_file, rgb_file = checkpoints or sources(project, dataset)
     fusion = JointThreePriorFusion(window_size=15, guided_radius=15, guided_eps=0.01, use_rgb_context=True).to(device)
     weights = torch.load(fusion_file, map_location=device, weights_only=False)
     fusion.load_state_dict(weights.get("fusion", weights))
@@ -56,11 +57,12 @@ def evaluate(dataset, root, project, batch_size):
     priv = load_teacher(PrivilegedTeacher, priv_file, device)
     rgb_teacher = load_teacher(RGBTeacher, rgb_file, device)
     rice = dataset == "RICE1"
-    manifest = root / ("rice1_split_manifest_seed42.json" if rice else "split_manifest_seed42.json")
+    manifest = manifest or root / ("rice1_split_manifest_seed42.json" if rice else "split_manifest_seed42.json")
     dataset_class = RICE if rice else SateHaze1k
     result = {"assets_sha256": {str(path): sha256_file(path) for path in (manifest, fusion_file, priv_file, rgb_file)}, "splits": {}}
     train_severity = []
     for split in ("train", "val"):
+        started = time.perf_counter()
         data = dataset_class(root, split=split, crop_size=None, augment=False, clear_fraction=0, split_manifest=manifest)
         loader = DataLoader(data, batch_size=batch_size, num_workers=4, pin_memory=True)
         summary = {}
@@ -96,7 +98,7 @@ def evaluate(dataset, root, project, batch_size):
                     row["images"] += 1
                     row["pixels"] += counts
                     row["total"] += sums[index]
-        result["splits"][split] = {"images": len(data), "e_LL": distributions(residual)}
+        result["splits"][split] = {"images": len(data), "e_LL": distributions(residual), "wall_seconds": time.perf_counter() - started}
         if split == "train" and not rice:
             cutoffs = np.percentile(train_severity, [100 / 3, 200 / 3])
             result["sate_val_severity_proxy_cutoffs"] = cutoffs.tolist()
@@ -114,15 +116,31 @@ def evaluate(dataset, root, project, batch_size):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("sate", "rice", "project", "output"):
+    for flag in ("sate", "project", "output"):
         parser.add_argument("--" + flag, type=Path, required=True)
+    parser.add_argument("--rice", type=Path, help="Also diagnose the historical RICE1 training and validation splits")
+    parser.add_argument("--sate-manifest", type=Path, help="Explicit SateHaze1k manifest")
+    parser.add_argument("--sate-checkpoints", type=Path, nargs=3, metavar=("H", "T_PRIV", "T_RGB"),
+                        help="Explicit SateHaze1k frozen H, privileged and RGB checkpoints")
     parser.add_argument("--batch-size", type=int, default=4)
     args = parser.parse_args()
+    if args.sate_manifest is not None:
+        args.sate_manifest = args.sate_manifest.resolve(strict=True)
     result = {
         "device": torch.cuda.get_device_name(),
         "protocol": "Frozen eval-mode teachers and fusion, FP32, full frames, no augmentation or clean identity sampling. Rank H within each image on the Haar LL grid, split into equal-count quintiles with stable raster-order ties, and pool per-position errors across validation images. HF MSE averages squared coefficients across all three detail bands and channels. Calibration e_LL is RGB mean absolute error at one LL position. Gamma is calibrated on train only.",
-        "datasets": {dataset: evaluate(dataset, getattr(args, key), args.project, args.batch_size) for dataset, key in (("SateHaze1k", "sate"), ("RICE1", "rice"))},
+        "datasets": {
+            "SateHaze1k": evaluate("SateHaze1k", args.sate, args.project, args.batch_size,
+                                 manifest=args.sate_manifest, checkpoints=args.sate_checkpoints),
+        },
     }
+    if args.rice is not None:
+        result["datasets"]["RICE1"] = evaluate("RICE1", args.rice, args.project, args.batch_size)
+    if args.sate_manifest is not None:
+        split = json.loads(args.sate_manifest.read_text(encoding="utf-8"))
+        for key in ("train", "val"):
+            if result["datasets"]["SateHaze1k"]["splits"][key]["images"] != split["counts"][key]:
+                raise ValueError(f"SateHaze1k {key} loader did not match the explicit manifest")
     with args.output.with_suffix(".json").open("x", encoding="utf-8") as out:
         json.dump(result, out, indent=2, ensure_ascii=False)
         out.write("\n")

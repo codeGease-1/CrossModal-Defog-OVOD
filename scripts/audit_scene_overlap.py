@@ -132,9 +132,18 @@ def audit(root, manifest, dataset):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sate", type=Path, required=True)
-    parser.add_argument("--rice", type=Path, required=True)
+    parser.add_argument("--rice", type=Path)
+    parser.add_argument("--scene-manifest", type=Path, help="Run the exhaustive 4090 SateHaze1k scene audit")
+    parser.add_argument("--cross-only", action="store_true", help="With --scene-manifest, check only cross-split pairs")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.scene_manifest is not None:
+        from scripts.satehaze1k_scene_scan import scene_main
+
+        scene_main(args)
+        return
+    if args.rice is None or args.cross_only:
+        parser.error("provide --rice for the original audit, or --scene-manifest for SateHaze1k only")
     report = [
         "# Phase 1 scene-overlap audit", "",
         "Both original split scripts shuffle image pairs. No source-scene or geographic grouping key is present. SateHaze1k train and validation have mixed and unlabelled haze severity. The tracked RICE1 manifest records filenames, paired paths and split membership.", "",

@@ -1,0 +1,51 @@
+mode: student
+name: E2_no_LL_H
+active_teachers:
+- privileged
+data:
+  root: /root/gpufree-share/datasets/SateHaze1k
+  subsets: all
+  train_split: train
+  eval_split: val
+  split_manifest: /root/gpufree-share/CrossModal-Defog-OVOD-satehaze1k_clean624/configs/satehaze1k_clean_split_manifest_seed42.json
+  crop_size: 256
+  clear_fraction: 0.05
+student:
+  base_dim: 32
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+teachers:
+  base_dim: 48
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+distillation:
+  edge_weight: 0.05
+  privileged_features: true
+  deep_feature_weight: 0.1
+  privileged_output_weight: 0.1
+  privileged_output_frequency_split: true
+  lambda_hf_gt: 0.1
+  use_h_guidance: true
+  spatial_beta: 0.0
+  clear_samples_uniform: true
+  ll_weighting: uniform
+training:
+  seed: 42
+  epochs: 100
+  batch_size: 8
+  num_workers: 8
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  output_dir: /root/gpufree-share/CrossModal-Defog-OVOD-satehaze1k_clean624_cos_from_last/runs/satehaze1k_clean624_cos_from_last/students/E2_no_LL_H
+  resume: null
+  scheduler: cosine
+  min_lr: 1.0e-06
+teacher_checkpoints:
+  privileged: /root/gpufree-share/CrossModal-Defog-OVOD-satehaze1k_clean624_cos/runs/satehaze1k_clean624_cos/T_priv/checkpoints/last.pt
+fusion_checkpoint: /root/gpufree-share/CrossModal-Defog-OVOD-satehaze1k_clean624/runs/satehaze1k_clean624/H/fusion_calibrated.pt

@@ -59,9 +59,33 @@ def _restore_rng(state: dict | None) -> None:
         return
     random.setstate(state["python"])
     np.random.set_state(state["numpy"])
-    torch.set_rng_state(state["torch"])
+    torch.set_rng_state(state["torch"].cpu())
     if "cuda" in state and torch.cuda.is_available():
-        torch.cuda.set_rng_state_all(state["cuda"])
+        torch.cuda.set_rng_state_all([rng.cpu() for rng in state["cuda"]])
+
+
+def build_training_scheduler(optimizer, training):
+    scheduler = training.get("scheduler")
+    if not scheduler or scheduler == "none":
+        return None
+    if isinstance(scheduler, dict):
+        if scheduler.get("type", "cosine") != "cosine":
+            raise ValueError("only cosine learning-rate scheduling is supported")
+        min_lr = scheduler.get("eta_min", 1e-6)
+    elif scheduler == "cosine":
+        min_lr = training.get("min_lr", 1e-6)
+    else:
+        raise ValueError("scheduler must be 'none' or 'cosine'")
+    return torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=training.get("epochs", 100), eta_min=min_lr
+    )
+
+
+def restore_training_scheduler(scheduler, state):
+    if scheduler is not None:
+        if "scheduler" not in state:
+            raise ValueError("resume checkpoint has no scheduler state")
+        scheduler.load_state_dict(state["scheduler"])
 
 
 def _charbonnier_edge(
@@ -479,7 +503,6 @@ def run_training(config_path: str | Path) -> None:
     output_dir = Path(os.path.expandvars(training["output_dir"]))
     log_path = output_dir / "metrics.jsonl"
     start_epoch = 0
-    scheduler = None
 
     if config["mode"] == "teachers":
         fusion, all_teachers = _teacher_suite(config)
@@ -518,23 +541,7 @@ def run_training(config_path: str | Path) -> None:
             lr=training.get("learning_rate", 2e-4),
             weight_decay=training.get("weight_decay", 1e-4),
         )
-        scheduler_config = training.get("scheduler")
-        if scheduler_config:
-            if scheduler_config.get("type", "cosine") != "cosine":
-                raise ValueError("only cosine learning-rate scheduling is supported")
-            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
-                optimizer,
-                T_max=training.get("epochs", 100),
-                eta_min=scheduler_config.get("eta_min", 1e-6),
-            )
         trainer = TeacherTrainer(fusion, teachers, optimizer, device)
-        if training.get("resume"):
-            state = load_checkpoint(os.path.expandvars(training["resume"]), device)
-            start_epoch = trainer.restore(state)
-            if scheduler is not None:
-                if "scheduler" not in state:
-                    raise ValueError("resume checkpoint has no scheduler state")
-                scheduler.load_state_dict(state["scheduler"])
     elif config["mode"] == "student":
         active_names = config.get("active_teachers", [])
         teacher_config = config.get("teachers", {})
@@ -603,11 +610,14 @@ def run_training(config_path: str | Path) -> None:
             config.get("distillation", {}),
             device,
         )
-        if training.get("resume"):
-            state = load_checkpoint(os.path.expandvars(training["resume"]), device)
-            start_epoch = trainer.restore(state)
     else:
         raise ValueError("mode must be teachers or student")
+
+    scheduler = build_training_scheduler(optimizer, training)
+    if training.get("resume"):
+        state = load_checkpoint(os.path.expandvars(training["resume"]), device)
+        start_epoch = trainer.restore(state)
+        restore_training_scheduler(scheduler, state)
 
     teacher_metric_names = {
         "privileged": "T_priv",
@@ -702,6 +712,9 @@ def run_training(config_path: str | Path) -> None:
             "peak_gpu_allocated_mib": peak_allocated_mib,
             "peak_gpu_reserved_mib": peak_reserved_mib,
         }
+        if scheduler is not None:
+            scheduler.step()
+            record["next_learning_rate"] = scheduler.get_last_lr()[0]
         print(json.dumps(record, ensure_ascii=False, sort_keys=True))
         _log_record(log_path, record)
 
@@ -731,8 +744,6 @@ def run_training(config_path: str | Path) -> None:
                     artifact["best_validation_psnr"] = teacher_scores[metric_name]
                     save_checkpoint(teacher_dir / "best.pt", artifact)
 
-        if scheduler is not None:
-            scheduler.step()
         state = trainer.checkpoint_state(epoch)
         state["best_psnr"] = best_psnr
         state["best_psnr_by_teacher"] = best_psnr_by_teacher

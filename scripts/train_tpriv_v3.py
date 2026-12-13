@@ -2,17 +2,26 @@ import argparse
 import hashlib
 import json
 import os
-import random
 import time
 from pathlib import Path
 
-import numpy as np
 import torch
 import yaml
 from torch.utils.data import DataLoader
 
 from pphd.data import SateHaze1k
-from pphd.engine.trainer import _calibrate_training_prior_scales, _metric_batch, _seed_everything, _to_device, _log_record, save_checkpoint
+from pphd.engine.trainer import (
+    _log_record,
+    _metric_batch,
+    _restore_rng,
+    _rng_checkpoint,
+    _seed_everything,
+    _to_device,
+    build_training_scheduler,
+    load_checkpoint,
+    restore_training_scheduler,
+    save_checkpoint,
+)
 from pphd.losses.distill import CharbonnierLoss, edge_loss
 from pphd.models import JointThreePriorFusion, PrivilegedTeacher
 from pphd.models.blocks import parameter_count
@@ -69,16 +78,31 @@ def main():
 
     model = PrivilegedTeacher(config["teachers"]["base_dim"], tuple(config["teachers"]["depths"])).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=train_cfg["learning_rate"], weight_decay=train_cfg["weight_decay"])
+    scheduler = build_training_scheduler(optimizer, train_cfg)
     pixel_loss = CharbonnierLoss()
     out = Path(train_cfg["output_dir"])
     out.mkdir(parents=True, exist_ok=True)
     log_path = out / "metrics.jsonl"
-    log_path.write_text("")
+    start_epoch = 0
+    best_psnr = float("-inf")
+    if train_cfg.get("resume"):
+        state = load_checkpoint(os.path.expandvars(train_cfg["resume"]), device)
+        if "optimizer" not in state:
+            raise ValueError("resume requires a training checkpoint with optimizer state")
+        if state_hash(state["fusion"]) != frozen_hash:
+            raise ValueError("resume checkpoint has a different frozen fusion state")
+        model.load_state_dict(state["model"])
+        optimizer.load_state_dict(state["optimizer"])
+        restore_training_scheduler(scheduler, state)
+        _restore_rng(state["rng"])
+        start_epoch = state["epoch"] + 1
+        best_psnr = state["best_validation_psnr"]
+    else:
+        log_path.write_text("")
     torch.cuda.reset_peak_memory_stats(device)
     run_started = time.perf_counter()
-    best_psnr = float("-inf")
 
-    for epoch in range(train_cfg["epochs"]):
+    for epoch in range(start_epoch, train_cfg["epochs"]):
         model.train()
         epoch_start = time.perf_counter()
         loss_sum, steps = 0.0, 0
@@ -105,12 +129,22 @@ def main():
             "peak_gpu_allocated_mib": torch.cuda.max_memory_allocated(device) / 1024**2,
             "peak_gpu_reserved_mib": torch.cuda.max_memory_reserved(device) / 1024**2,
         }
+        if scheduler is not None:
+            scheduler.step()
+            record["next_learning_rate"] = scheduler.get_last_lr()[0]
         print(json.dumps(record, sort_keys=True), flush=True)
         _log_record(log_path, record)
         artifact = {"teacher_name": "T_priv_v3", "epoch": epoch, "step": (epoch + 1) * steps,
                     "model": {k: v.detach().cpu().clone() for k, v in model.state_dict().items()},
                     "fusion": {k: v.detach().cpu().clone() for k, v in fusion.state_dict().items()},
                     "validation_by_subset": val, "validation_overall_psnr": overall}
+        if scheduler is not None:
+            artifact.update(
+                optimizer=optimizer.state_dict(),
+                scheduler=scheduler.state_dict(),
+                rng=_rng_checkpoint(),
+                best_validation_psnr=max(best_psnr, overall),
+            )
         save_checkpoint(out / "checkpoints" / "last.pt", artifact)
         if overall > best_psnr:
             best_psnr = overall
