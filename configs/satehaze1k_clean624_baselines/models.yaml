@@ -1,0 +1,30 @@
+dataset: satehaze1k
+root: /root/gpufree-share/datasets/SateHaze1k
+manifest: /root/gpufree-share/CrossModal-Defog-OVOD/configs/satehaze1k_clean_split_manifest_seed42.json
+seed: 42
+epochs: 100
+crop_size: 256
+batch_size: 8
+workers: 8
+learning_rate: 0.0002
+weight_decay: 0.0001
+optimizer: AdamW
+scheduler: constant
+selection: validation_overall_psnr
+models:
+  AOD-Net:
+    amp: none
+    micro_batch_size: 8
+    output: /root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/AOD-Net
+  GridDehazeNet:
+    amp: none
+    micro_batch_size: 8
+    output: /root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/GridDehazeNet
+  FFA-Net:
+    amp: bf16
+    micro_batch_size: 2
+    output: /root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/FFA-Net
+  DehazeFormer-S:
+    amp: none
+    micro_batch_size: 8
+    output: /root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/DehazeFormer-S

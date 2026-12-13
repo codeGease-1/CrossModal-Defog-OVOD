@@ -1,0 +1,1487 @@
+{
+  "rice1_locked": {
+    "T_rgb": {
+      "arm": "T_rgb",
+      "role": "teachers",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "count": 100,
+            "psnr": 31.47828275680542,
+            "ssim": 0.9266725939512253
+          },
+          "sha256": "ce9a16887e6402755de97f0a5a16245981ea0a62cd5462bb10e8a2b388d3c3ae"
+        },
+        "best": {
+          "epoch": 93,
+          "metrics": {
+            "count": 100,
+            "psnr": 31.46780843734741,
+            "ssim": 0.9263942748308182
+          },
+          "sha256": "a611c25fafbdaa8f2c3b31ecb30287b7e7bf49c37c3212f6b04a077a0d0dafa5"
+        }
+      },
+      "best_epoch": 93,
+      "best_val_psnr": 32.95265817642212,
+      "last_five_val_psnr": [
+        32.88911933898926,
+        32.88183541297913,
+        32.844506931304934,
+        32.926464796066284,
+        32.889230489730835
+      ],
+      "last_five_val_range": 0.0819578647613497,
+      "time": {
+        "seconds": 887.7986443387344,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/teachers/T_rgb/training_from_0_1797164667927613245.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 0.9902014549728483,
+        "seconds_per_train_epoch": 5.390803639600054
+      }
+    },
+    "T_priv": {
+      "arm": "T_priv",
+      "role": "teachers",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "count": 100,
+            "psnr": 31.518796348571776,
+            "ssim": 0.9260958588123321
+          },
+          "sha256": "b23d900d8c720724d3a514626e180c59c17496f06a16279cb6c093f0a6f3516e"
+        },
+        "best": {
+          "epoch": 93,
+          "metrics": {
+            "count": 100,
+            "psnr": 31.49989336013794,
+            "ssim": 0.9258057582378387
+          },
+          "sha256": "9adcf56602ae83bda27404231c7383c3fc4d189c0c8ec1c5970302c64b88b3a3"
+        }
+      },
+      "best_epoch": 93,
+      "best_val_psnr": 33.034105682373045,
+      "last_five_val_psnr": [
+        33.006875324249265,
+        32.99716877937317,
+        32.95763201713562,
+        33.01526737213135,
+        32.99686851501465
+      ],
+      "last_five_val_range": 0.0576353549957247,
+      "time": {
+        "seconds": 840.8291096109897,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/teachers/T_priv/training_from_0_1797165557046421273.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 1.0986133054457605,
+        "seconds_per_train_epoch": 5.574373534889892
+      }
+    },
+    "S0": {
+      "arm": "S0",
+      "role": "students",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "count": 100,
+            "psnr": 29.919385681152345,
+            "ssim": 0.8920083224773407
+          },
+          "sha256": "a41cdc903c4cd6d8287a06c220f3139b83bc65d0cbcc83ce8a788e0c007b88f8"
+        },
+        "best": {
+          "epoch": 88,
+          "metrics": {
+            "count": 100,
+            "psnr": 29.896167888641358,
+            "ssim": 0.8913587886095047
+          },
+          "sha256": "18d0af1f3af2fd8d771f600da6e13712fccefa95b2a9125401e9de3f30f19ad3"
+        }
+      },
+      "best_epoch": 88,
+      "best_val_psnr": 30.691805124282837,
+      "last_five_val_psnr": [
+        30.612730312347413,
+        30.63443593978882,
+        30.66249008178711,
+        30.659899854660033,
+        30.665137147903444
+      ],
+      "last_five_val_range": 0.052406835556030984,
+      "time": {
+        "seconds": 492.7731409519911,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/students/S0/training_from_0_1797166398543101747.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 0.7356091081630438,
+        "seconds_per_train_epoch": 3.712792708426714
+      }
+    },
+    "E0": {
+      "arm": "E0",
+      "role": "students",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "count": 100,
+            "psnr": 29.91224401473999,
+            "ssim": 0.8791903573274612
+          },
+          "sha256": "2c874e8db2ea7f5dbea21619eb77bc4483088bb0714f6fcd769b7b6c98120d82"
+        },
+        "best": {
+          "epoch": 93,
+          "metrics": {
+            "count": 100,
+            "psnr": 29.916790618896485,
+            "ssim": 0.8789622044563293
+          },
+          "sha256": "2775d164cab1f5272a501558b099a12130066c70addfd066f0290f906240974f"
+        }
+      },
+      "best_epoch": 93,
+      "best_val_psnr": 31.093757915496827,
+      "last_five_val_psnr": [
+        31.040006113052367,
+        31.059747409820556,
+        31.05842294692993,
+        31.079186487197877,
+        31.055287837982178
+      ],
+      "last_five_val_range": 0.039180374145509234,
+      "time": {
+        "seconds": 785.0203450927511,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/students/E0/training_from_0_1797166891413490451.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 0.9464915080927312,
+        "seconds_per_train_epoch": 5.462635433068499
+      }
+    },
+    "E1": {
+      "arm": "E1",
+      "role": "students",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "count": 100,
+            "psnr": 29.902810230255128,
+            "ssim": 0.8784001684188842
+          },
+          "sha256": "1a57ef2a1c5620132f0f6263c17acb4b1cb45320127f3176d72a33bfb218ae8b"
+        },
+        "best": {
+          "epoch": 93,
+          "metrics": {
+            "count": 100,
+            "psnr": 29.927041912078856,
+            "ssim": 0.8780944418907165
+          },
+          "sha256": "106cd0eb33300922980f090e10c3b9831118231048581804c1a05240d82ff03e"
+        }
+      },
+      "best_epoch": 93,
+      "best_val_psnr": 31.249078369140626,
+      "last_five_val_psnr": [
+        31.199106311798097,
+        31.23230199813843,
+        31.218123960494996,
+        31.22365379333496,
+        31.209731340408325
+      ],
+      "last_five_val_range": 0.03319568634033132,
+      "time": {
+        "seconds": 987.7839428065345,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/students/E1/training_from_0_1797167677018046410.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 0.8994547388888896,
+        "seconds_per_train_epoch": 5.521309781977907
+      }
+    },
+    "E2": {
+      "arm": "E2",
+      "role": "students",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "count": 100,
+            "psnr": 30.042655715942384,
+            "ssim": 0.8800651037693024
+          },
+          "sha256": "af7ef9aa59cb3d86c362a574ea48f86e2ca59a25781c80d5b184fdf20c77fb2f"
+        },
+        "best": {
+          "epoch": 93,
+          "metrics": {
+            "count": 100,
+            "psnr": 30.078366413116456,
+            "ssim": 0.8798240166902542
+          },
+          "sha256": "3d54f69094ec822f7b0e2a9f363ca077c36f0b63eb0764daac99578b858b5851"
+        }
+      },
+      "best_epoch": 93,
+      "best_val_psnr": 31.319672870635987,
+      "last_five_val_psnr": [
+        31.21559042930603,
+        31.260216522216798,
+        31.250740242004394,
+        31.258563327789307,
+        31.24321641921997
+      ],
+      "last_five_val_range": 0.04462609291076802,
+      "time": {
+        "seconds": 801.8900337722152,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/students/E2/training_from_0_1797168665228192557.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 0.9271071560867131,
+        "seconds_per_train_epoch": 5.5814312190469355
+      }
+    },
+    "E2_LL_J": {
+      "arm": "E2_LL_J",
+      "role": "students",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "count": 100,
+            "psnr": 29.986404514312746,
+            "ssim": 0.8786886358261108
+          },
+          "sha256": "c51a03610b05bad80301b2d7b97c2d64d0692f449e9346d6b7d7c179e9c6bbd6"
+        },
+        "best": {
+          "epoch": 93,
+          "metrics": {
+            "count": 100,
+            "psnr": 30.021233654022218,
+            "ssim": 0.8784661453962326
+          },
+          "sha256": "495560a726d286841150327784ddafeff595f6982c20485ab9fbb8e278d8f03d"
+        }
+      },
+      "best_epoch": 93,
+      "best_val_psnr": 31.207477712631224,
+      "last_five_val_psnr": [
+        31.119454860687256,
+        31.12878794670105,
+        31.147825622558592,
+        31.14966654777527,
+        31.141350746154785
+      ],
+      "last_five_val_range": 0.030211687088012695,
+      "time": {
+        "seconds": 789.6234915442765,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/students/E2_LL_J/training_from_0_1797169467203258717.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 0.7570969254523515,
+        "seconds_per_train_epoch": 5.4169262310303745
+      }
+    }
+  },
+  "rice1_H": {
+    "metrics": {
+      "train": {
+        "images": 360,
+        "H": 0.3612101111147139,
+        "DCP": 0.2599447339773178,
+        "contrast": 0.3722430066102081,
+        "rgb_color_difference": 0.3678122885525227
+      },
+      "val": {
+        "images": 40,
+        "H": 0.37314678318798544,
+        "DCP": 0.2686651565134525,
+        "contrast": 0.3710566066205502,
+        "rgb_color_difference": 0.3602782677859068
+      },
+      "test": {
+        "images": 100,
+        "H": 0.34819377452135086,
+        "DCP": 0.2601411032676697,
+        "contrast": 0.4450820305943489,
+        "rgb_color_difference": 0.2947768969833851
+      }
+    },
+    "fusion_sha256": "32fcbb5fcb6fca987401e10700ad504b849df43d75eeacf364f9db314a818f99",
+    "calibration_wall": {
+      "seconds": 51.84498000331223,
+      "logs": [
+        "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/H/training_from_0_1797164613308272927.log"
+      ],
+      "basis": "complete command wall"
+    },
+    "calibration_report": {
+      "checkpoint": "/root/gpufree-share/CrossModal-Defog-OVOD/runs/rice1_cos_locked/H/fusion_calibrated.pt",
+      "epochs": 15,
+      "final_state_sha256": "b0c7c1aab170d6fc2aa7961f331cd4d21b97324e39ef4dfd21b302ef1e9b5fd4",
+      "first_epoch_loss": 0.06972053746382395,
+      "initial_state_sha256": "8f296cdcf64f427e8643f0cd6626bdcd26a42629edf49fd018a5b19e52b951fd",
+      "last_epoch_loss": 0.03547266841762596,
+      "parameter_delta_l2": 6.221591472625732,
+      "parameters": 2459,
+      "scale_calibration": {
+        "color_median": 0.05137254297733307,
+        "contrast_median": 0.009987622499465942,
+        "k_color": 13.492561340332031,
+        "k_contrast": 69.40061950683594,
+        "train_input_images": 360,
+        "train_input_pixels": 94371840
+      },
+      "seconds": 38.31848322600126,
+      "steps": 675,
+      "training_images": 360
+    }
+  },
+  "rice1_archived_external": {
+    "models": {
+      "AOD-Net": {
+        "test": {
+          "last": {
+            "count": 100,
+            "psnr": 24.08347496032715,
+            "ssim": 0.8472876018285751
+          },
+          "best": {
+            "count": 100,
+            "psnr": 24.007743129730226,
+            "ssim": 0.8451224607229233
+          }
+        },
+        "checkpoint_sha256": {
+          "best": "d80543c4ee3e79a68c5b3b1b0281fc5b04bc2dde8cfc2ae16b026d0646bb0206",
+          "last": "7b6225ee36837e5083d9a9cf131125d2a765c93d2472750a8197ed41b5dbe645"
+        },
+        "test_membership_verified": true,
+        "optimization": {
+          "dataset": "rice1",
+          "model": "AOD-Net",
+          "seed": 42,
+          "epochs": 100,
+          "best_epoch": 98,
+          "params": 1761,
+          "amp": "none",
+          "batch_size": 8,
+          "micro_batch_size": 8,
+          "learning_rate": 0.0002,
+          "weight_decay": 0.0001,
+          "elapsed_seconds": 199.40157081838697,
+          "peak_gpu_allocated_mib": 1434.16943359375,
+          "best_validation_psnr": 25.565893936157227
+        }
+      },
+      "GridDehazeNet": {
+        "test": {
+          "last": {
+            "count": 100,
+            "psnr": 29.472994842529296,
+            "ssim": 0.9279577922821045
+          },
+          "best": {
+            "count": 100,
+            "psnr": 29.841695652008056,
+            "ssim": 0.9262897020578384
+          }
+        },
+        "checkpoint_sha256": {
+          "best": "6cc5de38c48e4c6f85704c53ef1d34094f19489563f2ba9acf9a7b634630a83c",
+          "last": "bbc738da64a8154fd7c79434170897bb42e60b67ee57b3d1a5bd58b6cd9e7dab"
+        },
+        "test_membership_verified": true,
+        "optimization": {
+          "dataset": "rice1",
+          "model": "GridDehazeNet",
+          "seed": 42,
+          "epochs": 100,
+          "best_epoch": 95,
+          "params": 958051,
+          "amp": "none",
+          "batch_size": 8,
+          "micro_batch_size": 8,
+          "learning_rate": 0.0002,
+          "weight_decay": 0.0001,
+          "elapsed_seconds": 592.0758783165365,
+          "peak_gpu_allocated_mib": 7179.70947265625,
+          "best_validation_psnr": 31.352481174468995
+        }
+      },
+      "FFA-Net": {
+        "test": {
+          "last": {
+            "count": 100,
+            "psnr": 30.499646682739257,
+            "ssim": 0.9360847717523575
+          },
+          "best": {
+            "count": 100,
+            "psnr": 31.38424280166626,
+            "ssim": 0.9384248346090317
+          }
+        },
+        "checkpoint_sha256": {
+          "best": "4904e36f5639f95af4c05ac89a11d6e5e466f3301b443333cc04f9c724b05067",
+          "last": "db2b4a666f5f7ea0f1a63e737957ad48f84c76fbfcba3b63141e77fc3e7b8142"
+        },
+        "test_membership_verified": true,
+        "optimization": {
+          "dataset": "rice1",
+          "model": "FFA-Net",
+          "seed": 42,
+          "epochs": 100,
+          "best_epoch": 93,
+          "params": 4455913,
+          "amp": "bf16",
+          "batch_size": 8,
+          "micro_batch_size": 2,
+          "learning_rate": 0.0002,
+          "weight_decay": 0.0001,
+          "elapsed_seconds": 2524.3016753084958,
+          "peak_gpu_allocated_mib": 6011.5576171875,
+          "best_validation_psnr": 31.87317876815796
+        }
+      },
+      "DehazeFormer-S": {
+        "test": {
+          "last": {
+            "count": 100,
+            "psnr": 31.02471700668335,
+            "ssim": 0.9255266857147216
+          },
+          "best": {
+            "count": 100,
+            "psnr": 32.21846700668335,
+            "ssim": 0.9277831524610519
+          }
+        },
+        "checkpoint_sha256": {
+          "best": "4db3827fd6299adcad8f2e17be8e0972b75a90feb66aa851c27174c8ac230a08",
+          "last": "fab4890e3b740636f523514a2c0fd51f447b542cc364b948edf3d7f290ff3bda"
+        },
+        "test_membership_verified": true,
+        "optimization": {
+          "dataset": "rice1",
+          "model": "DehazeFormer-S",
+          "seed": 42,
+          "epochs": 100,
+          "best_epoch": 84,
+          "params": 1284884,
+          "amp": "none",
+          "batch_size": 8,
+          "micro_batch_size": 8,
+          "learning_rate": 0.0002,
+          "weight_decay": 0.0001,
+          "elapsed_seconds": 1235.8814611695707,
+          "peak_gpu_allocated_mib": 12681.71533203125,
+          "best_validation_psnr": 33.08970022201538
+        }
+      }
+    },
+    "protocol": {
+      "split": "sealed_test_after_all_training",
+      "batch_size": 1,
+      "precision": "FP32",
+      "metric_aggregation": "per-image arithmetic mean"
+    },
+    "training_manifest_hash_logged_by_each_run": false,
+    "training_path_sources": [
+      "configs/sota_and_figs/rice1.yaml",
+      "scripts/run_sota_matrix.sh"
+    ]
+  },
+  "sate624_external": {
+    "AOD-Net": {
+      "model": "AOD-Net",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 19.341795349121092,
+              "ssim": 0.8712135805024042
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 15.66101917690701,
+              "ssim": 0.6540306078063117
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 18.72941665649414,
+              "ssim": 0.786535296175215
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 17.910743727507413,
+              "ssim": 0.7705931614946436
+            }
+          },
+          "sha256": "69ab4d27bd42f28a83bbd2d25e99f430d75b0ec0ab67bea2ff5a4582cba1a4b9"
+        },
+        "best": {
+          "epoch": 92,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 19.973562876383465,
+              "ssim": 0.8776028633117676
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 15.763285001118978,
+              "ssim": 0.6549669769075182
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 19.133714124891494,
+              "ssim": 0.7906981309254965
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 18.290187334131314,
+              "ssim": 0.7744226570482607
+            }
+          },
+          "sha256": "57811c0f2f4e344995e5d0d6d002d0f28929bf66ea9f42b78d2bb60e7e2599e5"
+        }
+      },
+      "best_epoch": 92,
+      "best_val_psnr": 17.88462885120247,
+      "last_five_val_psnr": [
+        17.469194466554665,
+        17.57382668724543,
+        17.82735106311267,
+        17.82829164553292,
+        17.784374659574485
+      ],
+      "last_five_val_range": 0.35909717897825644,
+      "time": {
+        "seconds": 328.89370214007795,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/AOD-Net/training_from_0_1797170337040596675.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 0.8520898893103004,
+        "seconds_per_train_epoch": 2.3772459836211057
+      },
+      "optimization": {
+        "dataset": "satehaze1k",
+        "model": "AOD-Net",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 91,
+        "params": 1761,
+        "amp": "none",
+        "batch_size": 8,
+        "micro_batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 323.1965400930494,
+        "peak_gpu_allocated_mib": 1434.16943359375,
+        "best_validation_psnr": 17.88462885120247
+      }
+    },
+    "GridDehazeNet": {
+      "model": "GridDehazeNet",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 24.640445242987738,
+              "ssim": 0.8993541558583578
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 20.130708440144858,
+              "ssim": 0.7298486762576633
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 23.041403834025065,
+              "ssim": 0.841947779390547
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 22.60418583905255,
+              "ssim": 0.8237168705021892
+            }
+          },
+          "sha256": "2a48a24b3082965c61be358820f08e8f226098fb885ca5d038e1c547ba17f986"
+        },
+        "best": {
+          "epoch": 94,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 24.410068978203668,
+              "ssim": 0.8999006589253743
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 20.283836788601345,
+              "ssim": 0.7384654680887858
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 23.85218120151096,
+              "ssim": 0.847042633427514
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 22.848695656105324,
+              "ssim": 0.8284695868138914
+            }
+          },
+          "sha256": "43a8d5f9eeac7ab005b485085f21aab346611b2c172148a0a23d833016286acd"
+        }
+      },
+      "best_epoch": 94,
+      "best_val_psnr": 24.63621793819379,
+      "last_five_val_psnr": [
+        23.915508982501454,
+        24.48710109614119,
+        23.743296405937098,
+        23.494235823426067,
+        23.917617121829263
+      ],
+      "last_five_val_range": 0.9928652727151217,
+      "time": {
+        "seconds": 1288.118232130073,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/GridDehazeNet/training_from_0_1797170673449077486.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 3.3694466710463167,
+        "seconds_per_train_epoch": 9.387012250181288
+      },
+      "optimization": {
+        "dataset": "satehaze1k",
+        "model": "GridDehazeNet",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 93,
+        "params": 958051,
+        "amp": "none",
+        "batch_size": 8,
+        "micro_batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 1279.3548179129139,
+        "peak_gpu_allocated_mib": 7179.70947265625,
+        "best_validation_psnr": 24.63621793819379
+      }
+    },
+    "FFA-Net": {
+      "model": "FFA-Net",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 24.40603158738878,
+              "ssim": 0.8973357359568278
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 20.640979385375978,
+              "ssim": 0.7388723929723103
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 23.256943681504993,
+              "ssim": 0.8459978063901266
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 22.767984884756583,
+              "ssim": 0.8274019784397549
+            }
+          },
+          "sha256": "58c870305f26e265a31147890b850568a73406e7e46f6eec011d1ea2f871c0cb"
+        },
+        "best": {
+          "epoch": 88,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 25.30113215976291,
+              "ssim": 0.9064839906162686
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 20.073908954196504,
+              "ssim": 0.7386656483014424
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 22.226602681477864,
+              "ssim": 0.8409920122888354
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 22.533881265145755,
+              "ssim": 0.8287138837355155
+            }
+          },
+          "sha256": "a2b01de3d7055aa50ee1d54cadd56f738036c9b2e6cb6a121a1a07fa22ad5c18"
+        }
+      },
+      "best_epoch": 88,
+      "best_val_psnr": 24.490380818330788,
+      "last_five_val_psnr": [
+        23.619919257827952,
+        23.55810057966015,
+        24.04745676547666,
+        24.321947810016102,
+        24.230379780636557
+      ],
+      "last_five_val_range": 0.7638472303559531,
+      "time": {
+        "seconds": 5479.688246017322,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/FFA-Net/training_from_0_1797171971297096112.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 20.940680748643352,
+        "seconds_per_train_epoch": 33.75411205216311
+      },
+      "optimization": {
+        "dataset": "satehaze1k",
+        "model": "FFA-Net",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 87,
+        "params": 4455913,
+        "amp": "bf16",
+        "batch_size": 8,
+        "micro_batch_size": 2,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 5473.770399511792,
+        "peak_gpu_allocated_mib": 6011.5576171875,
+        "best_validation_psnr": 24.490380818330788
+      },
+      "val_psnr_curve": [
+        16.59760321846491,
+        16.769039648997634,
+        17.677619378777997,
+        17.99081663542156,
+        17.108484141434296,
+        18.529308373415017,
+        19.03800056554094,
+        18.770640270619452,
+        19.7012591120563,
+        20.113930038259,
+        20.770412915869603,
+        19.592716500728944,
+        20.56088044371786,
+        20.245204466807692,
+        18.86224619346329,
+        20.910977774028538,
+        20.82576496389848,
+        21.11716181115259,
+        20.25374609307398,
+        20.879198593429372,
+        21.27682371984554,
+        20.985670862318596,
+        21.181109440477588,
+        21.232492483114893,
+        21.33522993401636,
+        21.615690195107764,
+        21.802112603489356,
+        20.594488331034214,
+        21.16273700738255,
+        21.37576373015778,
+        21.659667353086835,
+        21.549731158003024,
+        22.025009686433815,
+        22.137441538557223,
+        21.97564727445192,
+        21.667890476275094,
+        22.044647591023505,
+        22.301628100721143,
+        22.482681081264833,
+        21.99401897720144,
+        22.640570218050026,
+        20.892441411561602,
+        22.251634380485438,
+        22.248725456527517,
+        22.380546919907196,
+        22.67318121994598,
+        22.42583385902115,
+        22.708712614035303,
+        22.89562356924709,
+        23.304462638082384,
+        23.234219720092,
+        22.953153380864784,
+        22.53723249556143,
+        22.809408501733706,
+        22.368272383001788,
+        22.262666678126855,
+        23.455534391765354,
+        23.4085550066791,
+        22.687867587125755,
+        23.450447553320775,
+        23.699659830407253,
+        23.885666847229004,
+        23.428024823152565,
+        22.85133769844152,
+        23.421955229360847,
+        23.551498714881607,
+        23.85266275043729,
+        23.19400229635118,
+        23.942331205440475,
+        23.576188847988465,
+        23.81151930893524,
+        24.00660209414325,
+        23.633291425584236,
+        23.192543452299095,
+        23.448043207579023,
+        22.653483052796954,
+        23.244500872455067,
+        23.678682870502712,
+        22.416153618052036,
+        24.44312560407421,
+        23.476696279984488,
+        23.49053805387473,
+        24.168502735186227,
+        24.03408213506771,
+        23.807267925407313,
+        24.083065322682828,
+        24.19459147392949,
+        24.490380818330788,
+        24.170312640033192,
+        24.223162494128264,
+        24.089241921147213,
+        23.6820518517796,
+        23.625545079195046,
+        24.168062185939355,
+        24.23372034483318,
+        23.619919257827952,
+        23.55810057966015,
+        24.04745676547666,
+        24.321947810016102,
+        24.230379780636557
+      ]
+    },
+    "DehazeFormer-S": {
+      "model": "DehazeFormer-S",
+      "test": {
+        "last": {
+          "epoch": 100,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 26.080146408081056,
+              "ssim": 0.9199849194950528
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 22.36022139655219,
+              "ssim": 0.7475830594698588
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 25.323788028293187,
+              "ssim": 0.8514732559521992
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 24.588051944308813,
+              "ssim": 0.839680411639037
+            }
+          },
+          "sha256": "9ca5808a6b558e1bb56b3a0618bdcafaa4445baf564667c26072f05906921f33"
+        },
+        "best": {
+          "epoch": 89,
+          "metrics": {
+            "Moderate": {
+              "count": 45,
+              "psnr": 25.926699786716036,
+              "ssim": 0.9179188741577996
+            },
+            "Thick": {
+              "count": 45,
+              "psnr": 22.444800482855904,
+              "ssim": 0.7465341673956977
+            },
+            "Thin": {
+              "count": 45,
+              "psnr": 25.024914126926,
+              "ssim": 0.8498513393931919
+            },
+            "Overall": {
+              "count": 135,
+              "psnr": 24.46547146549931,
+              "ssim": 0.8381014603155631
+            }
+          },
+          "sha256": "621120db8008916430c16842e0608837633115000febd933801e07c3e0cb2112"
+        }
+      },
+      "best_epoch": 89,
+      "best_val_psnr": 25.110578802567495,
+      "last_five_val_psnr": [
+        24.979247358780874,
+        24.84551614447485,
+        25.02533154547969,
+        24.341625708567946,
+        24.910808816740783
+      ],
+      "last_five_val_range": 0.683705836911745,
+      "time": {
+        "seconds": 2612.2746432665735,
+        "logs": [
+          "/root/gpufree-share/CrossModal-Defog-OVOD/runs/satehaze1k_clean624_baselines/DehazeFormer-S/training_from_0_1797177483112593181.log"
+        ],
+        "basis": "complete command wall",
+        "seconds_per_validation_epoch": 6.414003360019997,
+        "seconds_per_train_epoch": 19.61744825379923
+      },
+      "optimization": {
+        "dataset": "satehaze1k",
+        "model": "DehazeFormer-S",
+        "seed": 42,
+        "epochs": 100,
+        "best_epoch": 88,
+        "params": 1284884,
+        "amp": "none",
+        "batch_size": 8,
+        "micro_batch_size": 8,
+        "learning_rate": 0.0002,
+        "weight_decay": 0.0001,
+        "elapsed_seconds": 2606.866782770492,
+        "peak_gpu_allocated_mib": 12681.71533203125,
+        "best_validation_psnr": 25.110578802567495
+      }
+    }
+  },
+  "sate624_pphd_three_seed": {
+    "last": {
+      "S0": {
+        "Thin": {
+          "psnr": {
+            "mean": 19.377824529012045,
+            "std": 0.0719018326691394
+          },
+          "ssim": {
+            "mean": 0.8094431470941614,
+            "std": 0.0008465465871487885
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 23.483929372716833,
+            "std": 0.16985017880064426
+          },
+          "ssim": {
+            "mean": 0.9059257335133023,
+            "std": 0.0025143020527741036
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 17.038117401688186,
+            "std": 0.5039166552347184
+          },
+          "ssim": {
+            "mean": 0.6803233716222975,
+            "std": 0.007742317499301824
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 19.966623767805686,
+            "std": 0.10500291182668119
+          },
+          "ssim": {
+            "mean": 0.7985640840765871,
+            "std": 0.0016926337453133488
+          }
+        }
+      },
+      "E0": {
+        "Thin": {
+          "psnr": {
+            "mean": 21.066822320443613,
+            "std": 0.11978859691722556
+          },
+          "ssim": {
+            "mean": 0.8232722595885947,
+            "std": 0.000919244151474592
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 24.95501357184516,
+            "std": 0.038722755118647034
+          },
+          "ssim": {
+            "mean": 0.9143394492290638,
+            "std": 0.00034566668793425536
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 19.37669992800112,
+            "std": 0.16403653404323776
+          },
+          "ssim": {
+            "mean": 0.711454877588484,
+            "std": 0.002755824902389401
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 21.799511940096632,
+            "std": 0.08619763373652885
+          },
+          "ssim": {
+            "mean": 0.8163555288020475,
+            "std": 0.0011139023777294785
+          }
+        }
+      },
+      "E1": {
+        "Thin": {
+          "psnr": {
+            "mean": 21.100962645919235,
+            "std": 0.1337911806644725
+          },
+          "ssim": {
+            "mean": 0.8240225076675415,
+            "std": 0.0011802067422317793
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 25.173324938173646,
+            "std": 0.42490920430267276
+          },
+          "ssim": {
+            "mean": 0.9137261858692876,
+            "std": 0.000919768372743066
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 19.66955882884838,
+            "std": 0.026226498277565072
+          },
+          "ssim": {
+            "mean": 0.7153417874265601,
+            "std": 0.0011236487935069946
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 21.98128213764709,
+            "std": 0.1839591961114796
+          },
+          "ssim": {
+            "mean": 0.8176968269877963,
+            "std": 0.0007299278129685871
+          }
+        }
+      },
+      "E2_LL_J": {
+        "Thin": {
+          "psnr": {
+            "mean": 21.15737919277615,
+            "std": 0.13342112380916957
+          },
+          "ssim": {
+            "mean": 0.8247896702201278,
+            "std": 0.0013651227877377518
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 25.133887919673214,
+            "std": 0.1140540606011374
+          },
+          "ssim": {
+            "mean": 0.9145546052190993,
+            "std": 0.0006545126230197108
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 19.75484681306062,
+            "std": 0.1455218051948406
+          },
+          "ssim": {
+            "mean": 0.7169174958158422,
+            "std": 0.001128184542829712
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 22.015371308503326,
+            "std": 0.06764796430710074
+          },
+          "ssim": {
+            "mean": 0.8187539237516898,
+            "std": 0.000757863800787455
+          }
+        }
+      }
+    },
+    "best": {
+      "S0": {
+        "Thin": {
+          "psnr": {
+            "mean": 18.681427270394785,
+            "std": 0.13842236760991145
+          },
+          "ssim": {
+            "mean": 0.802061446066256,
+            "std": 0.00283554370919723
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 23.03134447733561,
+            "std": 0.314436519396098
+          },
+          "ssim": {
+            "mean": 0.9024797095192804,
+            "std": 0.003824062620561126
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 16.671735579879197,
+            "std": 0.21354333238196282
+          },
+          "ssim": {
+            "mean": 0.6746996751538029,
+            "std": 0.00439606469465567
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 19.46150244253653,
+            "std": 0.0924137415466485
+          },
+          "ssim": {
+            "mean": 0.793080276913113,
+            "std": 0.0022891419054682145
+          }
+        }
+      },
+      "E0": {
+        "Thin": {
+          "psnr": {
+            "mean": 20.3942999098036,
+            "std": 0.5820775742713844
+          },
+          "ssim": {
+            "mean": 0.8182748189678899,
+            "std": 0.004319068768623391
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 24.587998100563333,
+            "std": 0.48694922152843084
+          },
+          "ssim": {
+            "mean": 0.9123902100103872,
+            "std": 0.00219249873348685
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 18.886075789840135,
+            "std": 0.406232471435374
+          },
+          "ssim": {
+            "mean": 0.7062921802202861,
+            "std": 0.004560098827810757
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 21.289457933402357,
+            "std": 0.4639993130914102
+          },
+          "ssim": {
+            "mean": 0.8123190697328544,
+            "std": 0.003122213153790189
+          }
+        }
+      },
+      "E1": {
+        "Thin": {
+          "psnr": {
+            "mean": 20.593738527651187,
+            "std": 0.460414827913127
+          },
+          "ssim": {
+            "mean": 0.8202817563657407,
+            "std": 0.0036286049193343254
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 24.953126808449074,
+            "std": 0.6278079588843497
+          },
+          "ssim": {
+            "mean": 0.9129576078167668,
+            "std": 0.0017892985054835753
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 19.32644280327691,
+            "std": 0.31122030442145304
+          },
+          "ssim": {
+            "mean": 0.7121130439970229,
+            "std": 0.002377964800172143
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 21.624436046459056,
+            "std": 0.4291639888775099
+          },
+          "ssim": {
+            "mean": 0.8151174693931769,
+            "std": 0.0024765520300472988
+          }
+        }
+      },
+      "E2_LL_J": {
+        "Thin": {
+          "psnr": {
+            "mean": 20.618439299971968,
+            "std": 0.5081395333577439
+          },
+          "ssim": {
+            "mean": 0.8208062070387381,
+            "std": 0.004343131475091999
+          }
+        },
+        "Moderate": {
+          "psnr": {
+            "mean": 24.91026419180411,
+            "std": 0.326804583539808
+          },
+          "ssim": {
+            "mean": 0.9135180045057226,
+            "std": 0.0007954981367444623
+          }
+        },
+        "Thick": {
+          "psnr": {
+            "mean": 19.336794111463757,
+            "std": 0.3415190505464639
+          },
+          "ssim": {
+            "mean": 0.712650681425024,
+            "std": 0.004065219915005245
+          }
+        },
+        "Overall": {
+          "psnr": {
+            "mean": 21.62183253441328,
+            "std": 0.33423772845946875
+          },
+          "ssim": {
+            "mean": 0.8156582976564949,
+            "std": 0.0027238726014791118
+          }
+        }
+      }
+    }
+  },
+  "rrshid_cross_split": {
+    "domain": "RRSHID",
+    "images": {
+      "train": 2441,
+      "val": 308,
+      "test": 304
+    },
+    "pairs": {
+      "train--val": {
+        "cross_pairs_checked": 751828,
+        "exact_decoded_rgb_pairs": 0,
+        "additional_translation_pairs": 1091,
+        "confirmed_pairs": 1091,
+        "unique_images_with_match": {
+          "train": 902,
+          "val": 308
+        }
+      },
+      "train--test": {
+        "cross_pairs_checked": 742064,
+        "exact_decoded_rgb_pairs": 0,
+        "additional_translation_pairs": 1068,
+        "confirmed_pairs": 1068,
+        "unique_images_with_match": {
+          "train": 875,
+          "test": 304
+        }
+      },
+      "val--test": {
+        "cross_pairs_checked": 93632,
+        "exact_decoded_rgb_pairs": 0,
+        "additional_translation_pairs": 125,
+        "confirmed_pairs": 125,
+        "unique_images_with_match": {
+          "val": 113,
+          "test": 108
+        }
+      }
+    },
+    "procedure": "Exact decoded RGB equality and full-resolution integer phase-correlation peak verification using the same nonwrapping SateHaze1k thresholds. Minimum overlap 0.20, luma cosine 0.94 and both gradient cosines at least 0.65.",
+    "seconds": 102.28590471483767
+  },
+  "rrshid_4090_projection": {
+    "arms": {
+      "H": {
+        "source": "RICE1 H calibration",
+        "epochs": 15,
+        "steps_per_epoch": 306,
+        "seconds_per_train_step": 0.05676812329777965,
+        "seconds": 274.0921827141196,
+        "source_val_clock_seconds": 274.0921827141196
+      },
+      "T_rgb": {
+        "source": "RICE1",
+        "epochs": 100,
+        "steps_per_epoch": 611,
+        "seconds_per_train_step": 0.05989781821777838,
+        "source_seconds_per_val_image": 0.024755036374321207,
+        "residual_seconds_per_epoch": 2.4969813488144426,
+        "seconds": 4100.068608069976,
+        "source_val_clock_seconds": 4671.9099483167965
+      },
+      "T_priv": {
+        "source": "RICE1",
+        "epochs": 100,
+        "steps_per_epoch": 611,
+        "seconds_per_train_step": 0.0619374837209988,
+        "source_seconds_per_val_image": 0.027465332636144014,
+        "residual_seconds_per_epoch": 1.7353042557742446,
+        "seconds": 4169.39374222876,
+        "source_val_clock_seconds": 4803.842926123687
+      },
+      "S0": {
+        "source": "RICE1",
+        "epochs": 100,
+        "steps_per_epoch": 306,
+        "seconds_per_train_step": 0.08250650463170475,
+        "source_seconds_per_val_image": 0.018390227704076095,
+        "residual_seconds_per_epoch": 0.4793295929301531,
+        "seconds": 2714.2367543445666,
+        "source_val_clock_seconds": 3139.0510143087245
+      },
+      "E0": {
+        "source": "RICE1",
+        "epochs": 100,
+        "steps_per_epoch": 306,
+        "seconds_per_train_step": 0.12139189851263331,
+        "source_seconds_per_val_image": 0.02366228770231828,
+        "residual_seconds_per_epoch": 1.4410765097662808,
+        "seconds": 4040.8993607710586,
+        "source_val_clock_seconds": 4587.498206694611
+      },
+      "E1": {
+        "source": "RICE1",
+        "epochs": 100,
+        "steps_per_epoch": 306,
+        "seconds_per_train_step": 0.12269577293284238,
+        "source_seconds_per_val_image": 0.02248636847222224,
+        "residual_seconds_per_epoch": 3.4570749071985483,
+        "seconds": 4273.3431797009425,
+        "source_val_clock_seconds": 4792.778291409277
+      },
+      "E2_LL_J": {
+        "source": "RICE1",
+        "epochs": 100,
+        "steps_per_epoch": 306,
+        "seconds_per_train_step": 0.12037613846734166,
+        "source_seconds_per_val_image": 0.01892742313630879,
+        "residual_seconds_per_epoch": 1.722211758960039,
+        "seconds": 4001.4721711462357,
+        "source_val_clock_seconds": 4438.6956455949685
+      },
+      "DehazeFormer-S": {
+        "source": "SateHaze1k clean624",
+        "epochs": 100,
+        "steps_per_epoch": 306,
+        "seconds_per_train_step": 0.25150574684357985,
+        "source_seconds_per_val_image": 0.04059495797481011,
+        "residual_seconds_per_epoch": 0.09129481884651014,
+        "seconds": 8017.786511704232,
+        "source_val_clock_seconds": 8955.530040922346
+      }
+    },
+    "seconds": 31591.29251067989,
+    "source_val_clock_seconds": 35663.39825608453
+  },
+  "phase3c_sources": {
+    "checked_Asia_Shanghai": "2026-12-13",
+    "candidates": [
+      {
+        "name": "ED-Former (2026)",
+        "assessment": "First compact reproduction candidate. The authors report 0.866 M parameters and publish Train/Test entry points, RS-Haze configs, paired loading and checkpoint digests. The authors say a formal license is pending. Verify CUDA compatibility and the reuse terms before adoption.",
+        "sources": {
+          "paper": "https://www.sciencedirect.com/science/article/pii/S0923596526001578",
+          "repository": "https://github.com/2697166190a-beep/ED-Former",
+          "author_card": "https://huggingface.co/chenjinrong/ED-Former"
+        }
+      },
+      {
+        "name": "DSCH-Net (TGRS 2026)",
+        "assessment": "Second candidate after entry-point cleanup. Released Train.py imports option, data_utils, metrics, perceptual and DSCH_Net. Several names differ from the published file listing. The architecture silently switches from Mamba to a depthwise-convolution fallback if mamba_ssm is missing. Pin the operator and test the repaired imports before comparing numbers.",
+        "sources": {
+          "paper": "https://ieeexplore.ieee.org/document/11488354/",
+          "repository": "https://github.com/CPEKMUTT/DSCH-Net",
+          "train": "https://raw.githubusercontent.com/CPEKMUTT/DSCH-Net/main/Train.py",
+          "model": "https://raw.githubusercontent.com/CPEKMUTT/DSCH-Net/main/DSCH-Net.py"
+        }
+      },
+      {
+        "name": "C2AIR (WACV 2024)",
+        "assessment": "The authors provide the PyTorch architecture and an inference checkpoint. The no-checkpoint branch in test.py still calls torch.load on args.model_file, and its evaluator scores quantized Y-channel images. A same-split RGB comparison needs a validated from-scratch entry and harmonized metrics.",
+        "sources": {
+          "paper": "https://openaccess.thecvf.com/content/WACV2024/html/Kulkarni_C2AIR_Consolidated_Compact_Aerial_Image_Haze_Removal_WACV_2024_paper.html",
+          "repository": "https://github.com/AshutoshKulkarni4998/C2AIR",
+          "evaluation": "https://raw.githubusercontent.com/AshutoshKulkarni4998/C2AIR/main/test.py"
+        }
+      }
+    ]
+  }
+}

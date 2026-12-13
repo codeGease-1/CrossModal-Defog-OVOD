@@ -1,0 +1,33 @@
+{
+  "checked_Asia_Shanghai": "2026-12-13",
+  "candidates": [
+    {
+      "name": "ED-Former (2026)",
+      "assessment": "First compact reproduction candidate. The authors report 0.866 M parameters and publish Train/Test entry points, RS-Haze configs, paired loading and checkpoint digests. The authors say a formal license is pending. Verify CUDA compatibility and the reuse terms before adoption.",
+      "sources": {
+        "paper": "https://www.sciencedirect.com/science/article/pii/S0923596526001578",
+        "repository": "https://github.com/2697166190a-beep/ED-Former",
+        "author_card": "https://huggingface.co/chenjinrong/ED-Former"
+      }
+    },
+    {
+      "name": "DSCH-Net (TGRS 2026)",
+      "assessment": "Second candidate after entry-point cleanup. Released Train.py imports option, data_utils, metrics, perceptual and DSCH_Net. Several names differ from the published file listing. The architecture silently switches from Mamba to a depthwise-convolution fallback if mamba_ssm is missing. Pin the operator and test the repaired imports before comparing numbers.",
+      "sources": {
+        "paper": "https://ieeexplore.ieee.org/document/11488354/",
+        "repository": "https://github.com/CPEKMUTT/DSCH-Net",
+        "train": "https://raw.githubusercontent.com/CPEKMUTT/DSCH-Net/main/Train.py",
+        "model": "https://raw.githubusercontent.com/CPEKMUTT/DSCH-Net/main/DSCH-Net.py"
+      }
+    },
+    {
+      "name": "C2AIR (WACV 2024)",
+      "assessment": "The authors provide the PyTorch architecture and an inference checkpoint. The no-checkpoint branch in test.py still calls torch.load on args.model_file, and its evaluator scores quantized Y-channel images. A same-split RGB comparison needs a validated from-scratch entry and harmonized metrics.",
+      "sources": {
+        "paper": "https://openaccess.thecvf.com/content/WACV2024/html/Kulkarni_C2AIR_Consolidated_Compact_Aerial_Image_Haze_Removal_WACV_2024_paper.html",
+        "repository": "https://github.com/AshutoshKulkarni4998/C2AIR",
+        "evaluation": "https://raw.githubusercontent.com/AshutoshKulkarni4998/C2AIR/main/test.py"
+      }
+    }
+  ]
+}
