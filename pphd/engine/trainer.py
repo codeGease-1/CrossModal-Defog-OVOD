@@ -68,16 +68,28 @@ def build_training_scheduler(optimizer, training):
     scheduler = training.get("scheduler")
     if not scheduler or scheduler == "none":
         return None
+    hold_epochs = training.get("hold_epochs", 0)
     if isinstance(scheduler, dict):
         if scheduler.get("type", "cosine") != "cosine":
             raise ValueError("only cosine learning-rate scheduling is supported")
         min_lr = scheduler.get("eta_min", 1e-6)
+        hold_epochs = scheduler.get("hold_epochs", hold_epochs)
     elif scheduler == "cosine":
         min_lr = training.get("min_lr", 1e-6)
     else:
         raise ValueError("scheduler must be 'none' or 'cosine'")
-    return torch.optim.lr_scheduler.CosineAnnealingLR(
-        optimizer, T_max=training.get("epochs", 100), eta_min=min_lr
+    epochs = training.get("epochs", 100)
+    if type(hold_epochs) is not int or not 0 <= hold_epochs < epochs:
+        raise ValueError("hold_epochs must be an integer in [0, epochs)")
+    lr_scheduler = torch.optim.lr_scheduler
+    if hold_epochs == 0:
+        return lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=min_lr)
+    hold = lr_scheduler.ConstantLR(optimizer, factor=1.0, total_iters=hold_epochs)
+    anneal = lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=epochs - hold_epochs, eta_min=min_lr
+    )
+    return lr_scheduler.SequentialLR(
+        optimizer, schedulers=[hold, anneal], milestones=[hold_epochs]
     )
 
 
