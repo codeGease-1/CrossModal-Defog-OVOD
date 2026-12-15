@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 import yaml
 from PIL import Image
 
-from pphd.data import RICE, SateHaze1k
+from pphd.data import SateHaze1k, paired_dataset_class
 from pphd.losses import PPHDDistillationLoss
 from pphd.losses.distill import CharbonnierLoss, edge_loss, ssim_loss
 from pphd.models import (
@@ -383,7 +383,7 @@ def _loaders(config: dict):
     data_config = config["data"]
     root = os.path.expandvars(data_config["root"])
     dataset_kind = data_config.get("dataset", "satehaze1k").lower()
-    dataset_cls = RICE if dataset_kind == "rice" else SateHaze1k
+    dataset_cls = paired_dataset_class(dataset_kind)
     subsets = data_config.get("subsets", "all")
     split_manifest = data_config.get("split_manifest")
     common_kwargs = {
@@ -431,7 +431,7 @@ def _loaders(config: dict):
 def _calibrate_training_prior_scales(config: dict, fusion, device) -> dict:
     data_config = config["data"]
     dataset_kind = data_config.get("dataset", "satehaze1k").lower()
-    dataset_cls = RICE if dataset_kind == "rice" else SateHaze1k
+    dataset_cls = paired_dataset_class(dataset_kind)
     dataset_kwargs = {
         "root": os.path.expandvars(data_config["root"]),
         "split": data_config.get("train_split", "train"),

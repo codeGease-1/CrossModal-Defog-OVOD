@@ -75,6 +75,9 @@ def _manifest_samples(
 class RICE(Dataset):
     """Paired optical RICE1 loader. It reads only cloud and label directories."""
 
+    dataset_name = "RICE"
+    _load_samples = staticmethod(_manifest_samples)
+
     def __init__(
         self,
         root: str | Path,
@@ -87,7 +90,7 @@ class RICE(Dataset):
     ) -> None:
         self.root = Path(root)
         if split not in {"train", "val", "test"}:
-            raise ValueError("RICE split must be train, val, or test")
+            raise ValueError(f"{self.dataset_name} split must be train, val, or test")
         if not 0.0 <= clear_fraction <= 1.0:
             raise ValueError("clear_fraction must be between 0 and 1")
         self.crop_size = (crop_size, crop_size) if isinstance(crop_size, int) else crop_size
@@ -98,9 +101,9 @@ class RICE(Dataset):
         self._base_seed = seed
         self._worker_seed = None
         self._rng = random.Random(seed)
-        self.samples = _manifest_samples(self.root, split, split_manifest)
+        self.samples = self._load_samples(self.root, split, split_manifest)
         if not self.samples:
-            raise FileNotFoundError(f"no RICE pairs found for split {split}")
+            raise FileNotFoundError(f"no {self.dataset_name} pairs found for split {split}")
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -140,7 +143,7 @@ class RICE(Dataset):
         clear_identity = self.clear_fraction > 0 and self._rng.random() < self.clear_fraction
         input_rgb = target.clone() if clear_identity else self._read_rgb(input_path)
         if input_rgb.shape != target.shape:
-            raise ValueError(f"unaligned RICE pair dimensions for {name}")
+            raise ValueError(f"unaligned {self.dataset_name} pair dimensions for {name}")
         input_rgb, target = self._aligned_crop(input_rgb, target)
         if self.augment:
             if self._rng.random() < 0.5:

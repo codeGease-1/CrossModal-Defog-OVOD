@@ -10,7 +10,7 @@ import torch.nn.functional as F
 import yaml
 from torch.utils.data import DataLoader
 
-from pphd.data import RICE, SateHaze1k
+from pphd.data import SateHaze1k, paired_dataset_class
 from pphd.engine.trainer import _calibrate_training_prior_scales, _seed_everything
 from pphd.models import JointThreePriorFusion
 from pphd.models.blocks import parameter_count
@@ -47,7 +47,7 @@ def main():
     initial_state = {name: value.detach().cpu().clone() for name, value in model.state_dict().items()}
     initial_hash = state_hash(initial_state)
 
-    dataset_cls = RICE if data_config.get("dataset", "satehaze1k").lower() == "rice" else SateHaze1k
+    dataset_cls = paired_dataset_class(data_config.get("dataset", "satehaze1k"))
     dataset_kwargs = {
         "root": root,
         "split": "train",
