@@ -241,6 +241,9 @@ class DehazeFormerS(nn.Module):
 
 
 def build_baseline(name: str) -> nn.Module:
+    if name == "MixDehazeNet-S":
+        from .mixdehazenet_adapter import MixDehazeNetRGB
+        return MixDehazeNetRGB()
     if name == "DehazeFormer-S":
         from .dehazeformer_official import dehazeformer_s
         return dehazeformer_s()

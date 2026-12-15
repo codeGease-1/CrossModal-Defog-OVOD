@@ -1,0 +1,26 @@
+mode: external
+name: MixDehazeNet-S
+data:
+  dataset: rrshid
+  root: /tmp/phase3c2_external_sota_closure/rrshid/data
+  train_split: train
+  eval_split: val
+  split_manifest: /root/gpufree-share/CrossModal-Defog-OVOD/configs/rrshid_clean_cluster_split_seed42.json
+  crop_size: 256
+  clear_fraction: 0.05
+training:
+  output_dir: /root/gpufree-share/CrossModal-Defog-OVOD/runs/rrshid_cluster_baselines/MixDehazeNet-S
+  seed: 42
+  epochs: 100
+  batch_size: 8
+  micro_batch_size: 8
+  num_workers: 8
+  optimizer: AdamW
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  scheduler: cosine
+  min_lr: 2.0e-06
+  amp: fp16
+  loss: upstream_l1_plus_0.1_resnet152_contrast
+  best_selection: validation_per_image_psnr
+recipe_source: 90a04740bf9d4443a0ac8f78d8bca3c5f81650cc
