@@ -24,6 +24,9 @@ from pphd.models import (
 )
 
 
+from pphd.paired_veil import PairedVeil, prior_guidance
+
+
 def freeze_module(module: torch.nn.Module) -> None:
     module.eval()
     for parameter in module.parameters():
@@ -269,7 +272,7 @@ class StudentDistillationTrainer:
         self,
         student: PureRGBStudent,
         criterion: PPHDDistillationLoss,
-        fusion: JointThreePriorFusion | None,
+        fusion: JointThreePriorFusion | PairedVeil | None,
         teachers: dict[str, torch.nn.Module],
         optimizer: torch.optim.Optimizer,
         distillation: dict,
@@ -296,7 +299,7 @@ class StudentDistillationTrainer:
             needs_guidance = bool(self.distillation.get("use_h_guidance", False))
             if needs_guidance and self.fusion is None:
                 raise ValueError("H-weighted distillation requires a calibrated prior fusion checkpoint")
-            guidance = self.fusion(rgb) if needs_guidance else None
+            guidance = prior_guidance(self.fusion, rgb, target) if needs_guidance else None
             teacher_values = {}
             if "privileged" in self.teachers:
                 result = self.teachers["privileged"](
@@ -569,6 +572,15 @@ def run_training(config_path: str | Path) -> None:
         separate_checkpoints = config.get("teacher_checkpoints", {})
         fusion_checkpoint = config.get("fusion_checkpoint")
         legacy_checkpoint = config.get("teacher_checkpoint")
+        paired_scale = config.get("paired_veil_scale")
+        if paired_scale is not None:
+            if fusion_checkpoint or legacy_checkpoint or "privileged" not in active_names:
+                raise ValueError("paired guidance needs a separately loaded privileged teacher and no legacy fusion")
+            if not config.get("distillation", {}).get("use_h_guidance"):
+                raise ValueError("paired guidance requires use_h_guidance")
+            fusion = PairedVeil(paired_scale).to(device)
+        if config.get("distillation", {}).get("aux_veil_weight", 0) and paired_scale is None:
+            raise ValueError("aux_veil_weight requires paired guidance")
         if active_names or fusion_checkpoint or legacy_checkpoint:
             candidate_fusion, all_teachers = _teacher_suite(config)
             if fusion_checkpoint or legacy_checkpoint:
@@ -596,6 +608,10 @@ def run_training(config_path: str | Path) -> None:
                         model_state = teacher_state.get("teachers", {}).get(name)
                     if model_state is None:
                         raise ValueError(f"No model state found for teacher {name}")
+                    if name == "privileged" and paired_scale is not None:
+                        prior_state = teacher_state.get("fusion", {})
+                        if set(prior_state) != {"scale"} or not torch.equal(prior_state["scale"], fusion.scale):
+                            raise ValueError("privileged checkpoint has a different paired-veil calibration")
                     teacher.load_state_dict(model_state)
                 elif legacy_teacher_state is not None:
                     teacher.load_state_dict(legacy_teacher_state["teachers"][name])

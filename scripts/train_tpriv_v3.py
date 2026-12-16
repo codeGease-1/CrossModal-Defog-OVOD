@@ -25,6 +25,7 @@ from pphd.engine.trainer import (
 from pphd.losses.distill import CharbonnierLoss, edge_loss
 from pphd.models import JointThreePriorFusion, PrivilegedTeacher
 from pphd.models.blocks import parameter_count
+from pphd.paired_veil import PairedVeil, drop_privileged, prior_guidance
 
 
 def state_hash(state):
@@ -41,7 +42,7 @@ def evaluate(model, fusion, loader, device):
     with torch.inference_mode():
         for batch in loader:
             rgb, target, _ = _to_device(batch, device)
-            pred = model(rgb, fusion(rgb))
+            pred = model(rgb, prior_guidance(fusion, rgb, target))
             psnr, ssim = _metric_batch(pred, target)
             for index, subset in enumerate(batch["subset"]):
                 row = totals.setdefault(subset, [0.0, 0.0, 0])
@@ -66,10 +67,20 @@ def main():
     train_loader = DataLoader(train_set, batch_size=train_cfg["batch_size"], shuffle=True, num_workers=train_cfg["num_workers"], pin_memory=True)
     val_loader = DataLoader(val_set, batch_size=1, shuffle=False, num_workers=train_cfg["num_workers"], pin_memory=True)
 
-    fusion = JointThreePriorFusion(**config["teachers"]["fusion"]).to(device)
-    cal_path = Path(config["fusion_checkpoint"])
-    cal = torch.load(cal_path, map_location=device, weights_only=False)
-    fusion.load_state_dict(cal["fusion"])
+    fusion = JointThreePriorFusion(**config["teachers"]["fusion"])
+    paired_scale = config.get("paired_veil_scale")
+    dropout = float(train_cfg.get("priv_dropout_prob", 0.0))
+    if not 0 <= dropout <= 1 or (dropout and paired_scale is None):
+        raise ValueError("priv_dropout_prob requires paired guidance and a probability between 0 and 1")
+    cal_path = None
+    if paired_scale is None:
+        cal_path = Path(config["fusion_checkpoint"])
+        cal = torch.load(cal_path, map_location=device, weights_only=False)
+        fusion.to(device).load_state_dict(cal["fusion"])
+    else:
+        if config.get("fusion_checkpoint"):
+            raise ValueError("paired guidance does not use a fusion checkpoint")
+        fusion = PairedVeil(paired_scale).to(device)
     for p in fusion.parameters():
         p.requires_grad_(False)
         p.grad = None
@@ -109,7 +120,7 @@ def main():
         for batch in train_loader:
             rgb, target, _ = _to_device(batch, device)
             with torch.no_grad():
-                guidance = fusion(rgb)
+                guidance = drop_privileged(prior_guidance(fusion, rgb, target), dropout)
             optimizer.zero_grad(set_to_none=True)
             prediction = model(rgb, guidance)
             loss = pixel_loss(prediction, target) + 0.05 * edge_loss(prediction, target)
@@ -155,7 +166,7 @@ def main():
     report = {"epochs": train_cfg["epochs"], "training_seconds": time.perf_counter() - run_started,
               "peak_gpu_allocated_mib": torch.cuda.max_memory_allocated(device) / 1024**2,
               "peak_gpu_reserved_mib": torch.cuda.max_memory_reserved(device) / 1024**2,
-              "fusion_checkpoint": str(cal_path), "fusion_sha256_before": frozen_hash,
+              "fusion_checkpoint": str(cal_path) if cal_path is not None else None, "fusion_sha256_before": frozen_hash,
               "fusion_sha256_after": final_hash, "fusion_hash_unchanged": frozen_hash == final_hash,
               "teacher_parameters": parameter_count(model), "fusion_parameters": parameter_count(fusion)}
     (out / "training_report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

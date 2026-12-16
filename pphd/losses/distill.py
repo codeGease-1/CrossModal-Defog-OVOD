@@ -200,6 +200,20 @@ class PPHDDistillationLoss(nn.Module):
             self.adapters["clean_dec_1"] = MiniKTM(
                 student_channels["dec_1"], teacher_channels["dec_1"]
             )
+        self.aux_veil_weight = float(options.get("aux_veil_weight", 0.0))
+        if not math.isfinite(self.aux_veil_weight) or self.aux_veil_weight < 0:
+            raise ValueError("aux_veil_weight must be finite and nonnegative")
+        self.aux_veil_head = None
+        if self.aux_veil_weight:
+            channels = student_channels["bottleneck"]
+            # Keep the sampler and common trainable tensors on the baseline RNG stream.
+            with torch.random.fork_rng(devices=[]):
+                self.aux_veil_head = nn.Sequential(
+                    nn.Conv2d(channels, channels // 2, 3, padding=1),
+                    nn.GELU(),
+                    nn.Conv2d(channels // 2, 1, 1),
+                    nn.Sigmoid(),
+                )
 
     def forward(
         self,
@@ -361,5 +375,14 @@ class PPHDDistillationLoss(nn.Module):
                     value = self.pixel(prediction, gray_output)
                 losses["gray_output"] = value
                 total = total + options["gray_output_weight"] * value
+        if self.aux_veil_head is not None:
+            if student_features is None or guidance is None:
+                raise ValueError("auxiliary veil supervision requires student features and paired guidance")
+            predicted_veil = self.aux_veil_head(student_features["bottleneck"])
+            veil_target = F.interpolate(
+                guidance.detach(), size=predicted_veil.shape[-2:], mode="bilinear", align_corners=False
+            )
+            losses["aux_veil"] = self.pixel(predicted_veil, veil_target)
+            total = total + self.aux_veil_weight * losses["aux_veil"]
         losses["total"] = total
         return losses
