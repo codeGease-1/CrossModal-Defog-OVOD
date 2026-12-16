@@ -302,8 +302,13 @@ class StudentDistillationTrainer:
             guidance = prior_guidance(self.fusion, rgb, target) if needs_guidance else None
             teacher_values = {}
             if "privileged" in self.teachers:
+                teacher_guide = guidance
+                if self.distillation.get("zero_teacher_veil", False):
+                    if not isinstance(self.fusion, PairedVeil) or guidance is None:
+                        raise ValueError("zero_teacher_veil requires paired guidance")
+                    teacher_guide = torch.zeros_like(guidance)
                 result = self.teachers["privileged"](
-                    rgb, guidance, return_features=True
+                    rgb, teacher_guide, return_features=True
                 )
                 teacher_values["privileged_output"], teacher_values[
                     "privileged_features"

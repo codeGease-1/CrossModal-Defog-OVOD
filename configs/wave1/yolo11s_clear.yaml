@@ -1,0 +1,13 @@
+epochs: 15
+imgsz: 640
+batch: 16
+amp: true
+workers: 8
+seed: 42
+device: 0
+optimizer: auto
+plots: false
+save: true
+val: true
+cache: false
+deterministic: true
