@@ -1,0 +1,25 @@
+mode: external
+name: GridDehazeNet
+data:
+  dataset: satehaze1k
+  root: /tmp/wave1/overlap_data
+  train_split: train
+  eval_split: val
+  split_manifest: /root/gpufree-share/CrossModal-Defog-OVOD/configs/satehaze1k_overlap118_exp_seed42.json
+  crop_size: 256
+  clear_fraction: 0.05
+training:
+  output_dir: /root/gpufree-share/CrossModal-Defog-OVOD/runs/wave2_final/sate_GridDehazeNet_ov118_123
+  seed: 123
+  epochs: 100
+  batch_size: 8
+  micro_batch_size: 8
+  num_workers: 8
+  optimizer: AdamW
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  scheduler: constant
+  amp: none
+  loss: archived_charbonnier_plus_0.05_edge
+  best_selection: validation_per_image_psnr
+recipe_source: configs/satehaze1k_clean624_baselines/models.yaml

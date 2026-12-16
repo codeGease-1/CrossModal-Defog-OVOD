@@ -1,0 +1,48 @@
+mode: student
+name: E0_u80
+active_teachers:
+- rgb
+data:
+  dataset: rrshid
+  root: /tmp/rrshid_cluster_u80_dee72b199ff2/dataset
+  train_split: train
+  eval_split: val
+  split_manifest: /root/gpufree-share/CrossModal-Defog-OVOD/configs/rrshid_clean_cluster_split_seed42.json
+  crop_size: 256
+  clear_fraction: 0.05
+student:
+  base_dim: 32
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+teachers:
+  base_dim: 48
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+distillation:
+  edge_weight: 0.05
+  rgb_teacher_features: true
+  deep_feature_weight: 0.1
+  rgb_output_weight: 0.1
+  use_h_guidance: false
+  spatial_beta: 0.0
+  clear_samples_uniform: true
+training:
+  seed: 2026
+  epochs: 100
+  batch_size: 8
+  num_workers: 8
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  output_dir: /root/gpufree-share/CrossModal-Defog-OVOD/runs/wave2_final/rrshid_E0_u80_2026
+  resume: null
+  scheduler: cosine
+  min_lr: 1.0e-06
+  hold_epochs: 80
+teacher_checkpoints:
+  rgb: /root/gpufree-share/CrossModal-Defog-OVOD/runs/rrshid_cluster_u80/T_rgb_hold80/checkpoints/T_rgb/last.pt
