@@ -1,0 +1,49 @@
+mode: student
+name: E1_u80
+active_teachers:
+- privileged
+data:
+  root: /tmp/phase3c2_external_sota_closure/sate/data
+  subsets: all
+  train_split: train
+  eval_split: val
+  split_manifest: /root/gpufree-share/CrossModal-Defog-OVOD/configs/satehaze1k_clean_split_manifest_seed42.json
+  crop_size: 256
+  clear_fraction: 0.05
+student:
+  base_dim: 32
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+teachers:
+  base_dim: 48
+  depths:
+  - 1
+  - 1
+  - 1
+  - 2
+distillation:
+  edge_weight: 0.05
+  privileged_features: true
+  deep_feature_weight: 0.1
+  privileged_output_weight: 0.1
+  use_h_guidance: true
+  spatial_beta: 0.0
+  clear_samples_uniform: true
+training:
+  seed: 123
+  epochs: 100
+  batch_size: 8
+  num_workers: 8
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  output_dir: /root/gpufree-share/CrossModal-Defog-OVOD/runs/wave2_final/sate_E1_u80_123
+  resume: null
+  scheduler: cosine
+  min_lr: 1.0e-06
+  hold_epochs: 80
+teacher_checkpoints:
+  privileged: /root/gpufree-share/CrossModal-Defog-OVOD/runs/unified_hold80/sate/T_priv_hold80/checkpoints/last.pt
+fusion_checkpoint: /root/gpufree-share/CrossModal-Defog-OVOD-satehaze1k_clean624/runs/satehaze1k_clean624/H/fusion_calibrated.pt
