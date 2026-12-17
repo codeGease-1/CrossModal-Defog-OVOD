@@ -59,55 +59,55 @@ def head(x,y,key,title):
 
 
 def scene(d,folder):
-    canvas(288)
+    canvas(318)
     head(1,7,"a","Overlapping satellite crops")
-    head(215,7,"b","Registered pairs")
+    head(256,7,"b","Registered pairs")
     pair=d["examples"][0]
     train,test=[np.asarray(Image.open(folder/img["file"]).convert("RGB")) for img in pair["images"]]
     stride=-pair["dx"]
     assert pair["dy"]==0 and 0<stride<train.shape[1]
     h,w=train.shape[:2]
     mosaic=np.concatenate((test[:,:stride],train),axis=1)
-    a=axis(2,25,198,117)
+    a=axis(2,33,138*(w+stride)/h,138)
     a.imshow(mosaic,extent=(0,w+stride,h,0),interpolation="none")
     a.axis("off")
     for x,color,label in [(0,A,"Test"),(stride,B,"Train")]:
         a.add_patch(Rectangle((x,0),w,h,fc="none",ec=color,lw=1.4,clip_on=False))
         a.text(x+w/2,h+9,label,va="top",ha="center",color=color)
     a.add_patch(Rectangle((stride,0),w-stride,h,fc="none",hatch="//",ec=R,lw=.8))
-    a.annotate("",(0,-11),(stride,-11),annotation_clip=False,
+    a.annotate("",(0,-17),(stride,-17),annotation_clip=False,
                arrowprops=dict(arrowstyle="<->",lw=.8,shrinkA=0,shrinkB=0))
-    a.text(stride+7,-11,f"Stride {stride} px",va="center")
-    for x,c,label in [(342,B,"Train"),(393,A,"Test"),(440,R,"Overlap")]:
+    a.text(stride+7,-17,f"Stride {stride} px",va="center")
+    for x,c,label in [(363,B,"Train"),(406,A,"Test"),(443,R,"Overlap")]:
         fig.add_artist(Rectangle((x/W,1-10/H),12/W,6/H,transform=fig.transFigure,
                                  fc="none",ec=c,ls="--" if c==R else "-",lw=1))
         txt(x+16,7,label)
     for i,p in enumerate(d["examples"]):
-        y=20+i*68
+        y=33+i*72
         for j,img in enumerate(p["images"]):
             path=folder/img["file"]
             assert hashlib.sha256(path.read_bytes()).hexdigest()==img["sha256"]
-            a=axis(216+68*j,y,61,61)
+            a=axis(256+73*j,y,66,66)
             with Image.open(path) as im:
                 a.imshow(np.asarray(im),extent=(0,im.width,im.height,0),interpolation="none")
                 a.add_patch(Rectangle((0,0),im.width,im.height,fc="none",ec=[B,A][j],lw=1.3,clip_on=False))
                 x0,y0,w,h=img["box_xywh"]
                 a.add_patch(Rectangle((x0,y0),w,h,fc="none",ec=R,lw=1.2,ls="--",clip_on=False))
             a.axis("off")
-        txt(357,y+9,p["dataset"],bold=True)
-        txt(357,y+23,f'(dx, dy) = ({p["dx"]}, {p["dy"]}) px')
-        txt(357,y+37,f'Overlap {p["area"]:.2%}')
-        txt(357,y+51,f'Luma/Grad r  {p["luma"]:.4f} / {p["gradient"]:.4f}')
-    head(1,166,"c","RRSHID (9 clusters)")
-    head(320,166,"d","Test overlap coverage (%)")
+        txt(405,y+18,p["dataset"],bold=True)
+        txt(405,y+33,f'(dx, dy) = ({p["dx"]}, {p["dy"]}) px')
+        txt(405,y+48,f'Overlap {p["area"]:.2%}')
+
+    head(1,195,"c","RRSHID (9 clusters)")
+    head(320,195,"d","Test overlap coverage (%)")
     for i,(c,n) in enumerate(zip([B,T,A],["Train","Val","Test"])):
-        txt(155+i*48,166,"■",8,c)
-        txt(166+i*48,166,n)
+        txt(155+i*48,195,"■",8,c)
+        txt(166+i*48,195,n)
     for j,title in enumerate(["Official","Scene-disjoint"]):
-        a=axis(21+j*141,194,133,91)
+        a=axis(21+j*141,222,133,81)
         a.set(xlim=(0,1),ylim=(8.5,-.5))
         a.axis("off")
-        txt(85+j*144,183,title,8,INK,True,"center")
+        txt(85+j*144,212,title,8,INK,True,"center")
         for i,row in enumerate(d["clusters"]):
             left=0
             for key,n,c in zip(SPLITS,row["official"],[B,T,A]):
@@ -115,18 +115,18 @@ def scene(d,folder):
                 a.barh(i,width,height=.70,left=left,color=c)
                 left+=width
             if j==0:
-                a.text(-.035,i,"C"+str(row["cluster"]),va="center",ha="right",size=8)
+                a.text(-.035,i,"C"+str(row["cluster"]),va="center",ha="right",size=7.4)
 
-    a=axis(331,182,174,84,"y")
+    a=axis(338,222,167,81,"y")
     for i,((n,m),c) in enumerate(zip(d["coverage"],[R,A,G])):
         pct=100*n/m
         a.bar(i,pct,width=.47,color=c)
         a.text(i,pct+4,f"{n}/{m}\n{pct:.1f}%",ha="center",va="bottom",size=8)
     a.set(xlim=(-.55,2.55),ylim=(0,135),yticks=[0,50,100],xticks=range(3),
           xticklabels=["RRSHID","SateHaze1k*","RICE1¹"])
-def dots(a,x,stats,c,vertical=True):
+def dots(a,x,stats,c,vertical=True,jitter=1):
     m,sd=stats["mean"],stats["sd"]
-    shift=x+np.array([-.13,.055,.18] if vertical else [-.27,.16,.31])
+    shift=x+jitter*np.array([-.13,.055,.18] if vertical else [-.27,.16,.31])
     vals=stats["values"]
     a.scatter(*( (shift,vals) if vertical else (vals,shift) ),s=10,fc=c,alpha=.83,
               ec="white",lw=.35,zorder=5)
@@ -136,53 +136,60 @@ def dots(a,x,stats,c,vertical=True):
 
 
 def intervention(d):
-    canvas(196)
+    canvas(224)
     head(1,7,"a","Teacher intervention")
-    head(165,7,"b","Student PSNR")
-    head(309,7,"c","Paired gains")
+    head(168,7,"b","Student PSNR")
+    head(319,7,"c","Paired gains")
     txt(499,21,"W:L",align="center")
-    a=axis(28,37,126,111,"y")
+    a=axis(28,38,123,155,"y")
     for i,(label,c) in enumerate(zip(["Normal","Zero","Shuffled"],[B,V,A])):
         for j,row in enumerate(d["teacher_val"]):
             x=j+(i-1)*.26
             a.bar(x,row[i],width=.235,color=c,label=label if not j else None)
             if i:
-                a.text(x,row[i]+.32,f"{row[i]-row[0]:.2f}".replace("-","−"),
-                       ha="center",rotation=90,va="bottom")
-    a.set(ylim=(15,29),yticks=range(15,30,2),ylabel="Val PSNR (dB)",xticks=[0,1],
+                a.text(x+(.09 if j else 0),row[i]+(1.36 if i==2 and not j else .43),f"{row[i]-row[0]:.2f}".replace("-","−"),
+                       ha="center",fontsize=6.6,va="bottom")
+    a.set(xlim=(-.46,1.89),ylim=(15,29),yticks=range(15,30,2),ylabel="Val PSNR (dB)",xticks=[0,1],
           xticklabels=["Prior\nTeacher","Oracle\nTeacher"])
     a.legend(ncol=3,loc="lower center",bbox_to_anchor=(.42,1),columnspacing=.6,
              handlelength=.8,handletextpad=.3,borderaxespad=0)
     ref=a.axhline(d["rgb_val"],lw=.55,ls="--",color="black",zorder=3)
-    a.add_artist(a.get_legend())
-    a.legend([ref],[f'RGB Teacher ({d["rgb_val"]:.2f} dB)'],loc="upper center",
-             bbox_to_anchor=(.42,-.22),handlelength=1.6,handletextpad=.4)
-    b=axis(193,37,101,111,"y")
+    a.text(1.0,d["rgb_val"]-.26,f'RGB: {d["rgb_val"]:.2f}',transform=a.get_yaxis_transform(),
+           ha="right",va="top",fontsize=6.5,color="black")
+
+
+    b=axis(183,38,125,155,"y")
     b.set_ylabel("Test PSNR (dB)",labelpad=2)
-    txt(240,23,"3 seeds, mean ± SD",align="center")
+
     for i,(n,v) in enumerate(d["students"].items()):
         dots(b,i,v,COL[n])
     b.set(ylim=(20.35,23.65),xlim=(-.6,4.55),yticks=[21,22,23],xticks=range(5))
-    b.set_xticklabels(["RGB Student",E,P,O,Z],rotation=44,ha="right",rotation_mode="anchor")
+    b.set_xticklabels(["RGB\nStudent","RGB-\nKD","Prior-\nKD","Oracle-\nKD","Zero-\nKD"],fontsize=6.4)
     b.annotate("",(.52,d["students"][S]["mean"]),(.52,d["students"][E]["mean"]),
                arrowprops=dict(arrowstyle="<->",lw=1,color=B))
     b.text(.70,21.76,f'+{d["gain"]:.2f} dB',size=8,color=B,weight="bold")
 
-    c=axis(399,30,85,136,"x")
+    c=axis(373,38,114,155,"x")
     bound=max(max(abs(x) for x in s["values"]+[s["mean"]+s["sd"],s["mean"]-s["sd"]]) for s in d["pairs"])
-    c.set(xlim=(-bound*1.12,bound*.68),ylim=(4.5,-.5),yticks=[],xticks=[-.6,-.3,0,.3],xlabel="ΔPSNR (dB)")
+    c.set(xlim=(-bound*1.12,bound*.68),ylim=(7,-.5),yticks=[],xticks=[-.6,-.3,0,.3],xlabel="ΔPSNR (dB)")
     c.set_xticklabels(["−0.6","−0.3","0","+0.3"])
     c.spines["left"].set_visible(False)
 
     c.axvline(0,ls="--",lw=.8,color=R)
     c.tick_params(labelsize=7.2)
+    txt(319,43,"SateHaze1k",7.5,bold=True)
+    txt(319,132,"RRSHID",7.5,bold=True)
+    fig.add_artist(Line2D([318/W,505/W],[1-121/H]*2,transform=fig.transFigure,color=V,lw=.4))
     for i,v in enumerate(d["pairs"]):
-        domain="SateHaze1k" if v["domain"]=="sate" else "RRSHID"
-        y=30+(i+.5)*136/5
-        txt(306,y-4.6,domain+(" (Thick)" if v["tier"]=="Thick" else ""))
-        txt(306,y+4.6,v["left"]+" − "+v["right"],7.5)
+        level=[.65,1.68,2.71,4.96,6.05][i]
+        y=38+(level+.5)*155/7.5
+        label=(v["left"]+" − "+v["right"]).replace("-KD","") if i<3 else v["tier"].capitalize()
+        txt(319,y,label,7.1)
+
+
+
         txt(499,y,f'{v["wins"]}:{v["losses"]}',align="center")
-        dots(c,i,v,COL[v["left"]],False)
+        dots(c,level,v,COL[v["left"]],False)
 
 
 def callout(a,x,y,tx,ty,text,color=INK,align="left"):
@@ -191,11 +198,11 @@ def callout(a,x,y,tx,ty,text,color=INK,align="left"):
 
 
 def efficiency(d):
-    canvas(192)
+    canvas(224)
     head(1,7,"a","RRSHID restoration")
     head(265,7,"b","HazyDet v2 blind test")
     data=d["restoration"]
-    a=axis(35,30,210,134,"both")
+    a=axis(35,36,206,158,"both")
     a.set(xlim=(0,80),ylim=(21.26,22.19),yticks=[21.4,21.6,21.8,22],xticks=[0,20,40,60,80],
           ylabel="Test PSNR (dB, Last)",xlabel="512 × 512 latency (ms, FP32, RTX 4090)")
     labels={S:(12,21.34),E:(12,22.11),P:(11,21.79),MIX:(35,21.97),DF:(35,21.79),GRID:(44,21.37)}
@@ -215,12 +222,12 @@ def efficiency(d):
     a.annotate("",(x_gain,high),(x_gain,low),
                arrowprops=dict(arrowstyle="<->",lw=.8,color=B,shrinkA=0,shrinkB=0))
     a.text(7,(high+low)/2,f"{high-low:+.2f} dB",rotation=90,ha="center",va="center",color=B)
-    handles=[Line2D([],[],marker="o",mfc="none",mec=G,ls="none",ms=np.sqrt(k*scale),label=f"{k}M") for k in (1,3,5)]
-    a.legend(handles=handles,ncol=3,handletextpad=.3,columnspacing=.5,handlelength=1.4,loc="upper right")
-    txt(143,20,"● 3 seeds ± SD     ○ 1 seed",align="center")
-    a.text(18,21.6,f'{d["savings"][MIX]:.1f}% lower latency vs MixDehazeNet-S\n{d["savings"][DF]:.1f}% vs DehazeFormer-S',
-           color=B,fontsize=7.5,va="center")
-    b=axis(292,30,211,134,"both")
+    handles=[Line2D([],[],marker="o",mfc="none",mec=G,ls="none",ms=np.sqrt(k*scale)*.78,label=f"{k}M") for k in (1,3,5)]
+    a.legend(handles=handles,ncol=3,handletextpad=.3,columnspacing=.5,handlelength=1.4,loc="center right",bbox_to_anchor=(1,.39),fontsize=7)
+    txt(138,25,"● 3 seeds ± SD     ○ 1 seed",align="center")
+
+
+    b=axis(296,36,207,158,"both")
     b.set(xlim=(0,80),ylim=(16,21.6),yticks=range(16,22),xticks=range(0,81,20),
           ylabel="AP50:95 (%)",xlabel="720p end-to-end p95 (ms, FP16, RTX 4090)")
     budget=33.33
@@ -235,22 +242,22 @@ def efficiency(d):
                 "right" if n in (DF,E) else "left")
 
 def supplement(d):
-    canvas(188)
+    canvas(203)
     head(1,7,"a","Scene exposure sensitivity")
     head(264,7,"b","Checkpoint selection variability")
-    a=axis(37,49,208,114,"y")
+    a=axis(37,39,204,137,"y")
     a.axhline(0,color=R,ls="--",lw=.85)
     a.set(xlim=(-.58,2.54),ylim=(-1.3,1.61),yticks=[-1,-.5,0,.5,1,1.5],
           ylabel="ΔPSNR (dB)",xticks=range(3),xticklabels=["Overall","Exposed (45)","Unexposed (90)"])
     for j,(n,vals) in enumerate(d["exposure"].items()):
         for i,v in enumerate(vals):
-            dots(a,i+(-.22 if j==0 else .05),v,[G,T][j])
+            dots(a,i+(-.22 if j==0 else .05),v,[G,T][j],jitter=.42)
     a.scatter(.33,d["exploratory"],marker="D",s=24,ec=V,fc="white",zorder=6)
 
-    txt(28,23,"◆ RGB Student",8,G)
-    txt(109,23,"◆ GridDehazeNet",8,T)
-    txt(28,36,"◇ DehazeFormer-S (1 seed)")
-    b=axis(292,49,211,114,"y")
+    txt(6,26,"◆ RGB Student",7.3,G)
+    txt(73,26,"◆ GridDehazeNet",7.3,T)
+    txt(149,26,"◇ DehazeFormer-S (1s)",7.3)
+    b=axis(296,39,207,137,"y")
     b.set(ylim=(0,1.45),yticks=[0,.4,.8,1.2],ylabel="Test PSNR sample SD (dB)",xticks=range(5),
           xticklabels=["RGB\nStudent","RGB-\nKD","Prior-\nKD","Oracle-\nKD","Zero-\nKD"])
     for i,c in enumerate([B,A]):
