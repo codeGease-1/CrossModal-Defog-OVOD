@@ -153,7 +153,12 @@ def intervention(d):
           xticklabels=["Prior\nTeacher","Oracle\nTeacher"])
     a.legend(ncol=3,loc="lower center",bbox_to_anchor=(.42,1),columnspacing=.6,
              handlelength=.8,handletextpad=.3,borderaxespad=0)
-    b=axis(186,37,108,111,"y")
+    ref=a.axhline(d["rgb_val"],lw=.55,ls="--",color="black",zorder=3)
+    a.add_artist(a.get_legend())
+    a.legend([ref],[f'RGB Teacher ({d["rgb_val"]:.2f} dB)'],loc="upper center",
+             bbox_to_anchor=(.42,-.22),handlelength=1.6,handletextpad=.4)
+    b=axis(193,37,101,111,"y")
+    b.set_ylabel("Test PSNR (dB)",labelpad=2)
     txt(240,23,"3 seeds, mean ± SD",align="center")
     for i,(n,v) in enumerate(d["students"].items()):
         dots(b,i,v,COL[n])
@@ -204,8 +209,12 @@ def efficiency(d):
         callout(a,x,y,*labels[n],n,B if n==E else INK)
 
     low,high=[data[k]["mean"] for k in (S,E)]
-    a.annotate("",(data[E]["ms"],high),(data[S]["ms"],low),arrowprops=dict(arrowstyle="->",lw=.8,color=B))
-    a.text(2.7,(high+low)/2,f"{high-low:+.2f} dB",rotation=90,ha="center",va="center",color=B)
+    x_gain=3.5
+    for k,y in [(S,low),(E,high)]:
+        a.plot([x_gain,data[k]["ms"]-1.2],[y,y],lw=.55,color=B)
+    a.annotate("",(x_gain,high),(x_gain,low),
+               arrowprops=dict(arrowstyle="<->",lw=.8,color=B,shrinkA=0,shrinkB=0))
+    a.text(7,(high+low)/2,f"{high-low:+.2f} dB",rotation=90,ha="center",va="center",color=B)
     handles=[Line2D([],[],marker="o",mfc="none",mec=G,ls="none",ms=np.sqrt(k*scale),label=f"{k}M") for k in (1,3,5)]
     a.legend(handles=handles,ncol=3,handletextpad=.3,columnspacing=.5,handlelength=1.4,loc="upper right")
     txt(143,20,"● 3 seeds ± SD     ○ 1 seed",align="center")
@@ -235,11 +244,11 @@ def supplement(d):
           ylabel="ΔPSNR (dB)",xticks=range(3),xticklabels=["Overall","Exposed (45)","Unexposed (90)"])
     for j,(n,vals) in enumerate(d["exposure"].items()):
         for i,v in enumerate(vals):
-            dots(a,i+(-.22 if j==0 else .05),v,[G,B][j])
+            dots(a,i+(-.22 if j==0 else .05),v,[G,T][j])
     a.scatter(.33,d["exploratory"],marker="D",s=24,ec=V,fc="white",zorder=6)
 
     txt(28,23,"◆ RGB Student",8,G)
-    txt(109,23,"◆ GridDehazeNet",8,B)
+    txt(109,23,"◆ GridDehazeNet",8,T)
     txt(28,36,"◇ DehazeFormer-S (1 seed)")
     b=axis(292,49,211,114,"y")
     b.set(ylim=(0,1.45),yticks=[0,.4,.8,1.2],ylabel="Test PSNR sample SD (dB)",xticks=range(5),
