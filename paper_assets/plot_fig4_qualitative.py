@@ -11,16 +11,17 @@ from PIL import Image
 ROOT=Path(__file__).resolve().parent
 DATA=ROOT/"fig4_data"
 d=json.loads((DATA/"frame.json").read_text(encoding="utf-8"))
-W,H=7.16*72,236
+TOP_PAD = 6  # extra points above the first panel, preserving all panel sizes
+W,H=7.16*72,236 + TOP_PAD
 mpl.rcParams.update({"font.family":"DejaVu Sans","font.size":7.5,"pdf.fonttype":42,
                      "ps.fonttype":42,"savefig.facecolor":"white"})
 fig=plt.figure(figsize=(W/72,H/72))
 def text(x,y,s,align="center",bold=False):
-    fig.text(x/W,1-y/H,s,ha=align,va="center",size=8 if bold else 7.5,
+    fig.text(x/W,1-(y+TOP_PAD)/H,s,ha=align,va="center",size=8 if bold else 7.5,
              weight="bold" if bold else "normal")
 
 def panel(x,y,w,h,image,extent):
-    ax=fig.add_axes([x/W,1-(y+h)/H,w/W,h/H])
+    ax=fig.add_axes([x/W,1-(y+h+TOP_PAD)/H,w/W,h/H])
     ax.imshow(image,extent=extent,interpolation="none",aspect="auto")
     ax.set_axis_off()
     ax.set_autoscale_on(False)
@@ -50,7 +51,7 @@ for i,left,width in columns(7,3):
 text(3,130,"(b) Cross-view aerial detection (HazyDet v2)","left",True)
 styles={"TP":("#2E8B57",1.0,"-"),"FN":("#C83E2B",1.1,(0,(1.75,1))),"FP":("#D9822B",1.0,"-")}
 for (c,lw,ls),pos,label in zip(styles.values(),[339,380,480],["TP","Missed GT (FN)","FP"]):
-    fig.add_artist(Line2D([pos/W,(pos+14)/W],[1-130/H]*2,transform=fig.transFigure,
+    fig.add_artist(Line2D([pos/W,(pos+14)/W],[1-(130+TOP_PAD)/H]*2,transform=fig.transFigure,
                           color=c,lw=lw,ls=ls))
     text(pos+18,130,label,"left")
 aerial=d["aerial"]

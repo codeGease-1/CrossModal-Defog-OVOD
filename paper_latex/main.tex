@@ -15,8 +15,11 @@
 \maketitle
 \bstctlcite{control}
 \begin{abstract}
-Adjacent satellite crops can share ground content across training and test sets. We find training matches for 45 of 135 test crops in a SateHaze1k release and all 304 original RRSHID test crops. After grouping crops by scene, we vary the information available to a teacher while holding the student architecture fixed at 1.51 million parameters. On SateHaze1k, RGB distillation improves PSNR by 2.09 dB over direct supervision. Adding handcrafted cues or a residual derived from paired clear images changes student PSNR by $+0.003$ and $-0.27$ dB, respectively. On RRSHID, RGB-KD reaches 22.00 dB at about one quarter of the latency of two external models. With a frozen aerial detector, its 95th-percentile latency is 19.63 ms at 720p, but detection AP falls from 20.91\% to 20.75\%. We recommend testing each front-end against direct detection before deployment.
+Satellite crops can share ground content across training and test sets. We find training matches for 45 of 135 SateHaze1k test crops and all 304 original RRSHID test crops. After grouping crops by scene, we vary teacher inputs while keeping the student architecture fixed at 1.51 million parameters. On SateHaze1k, RGB distillation improves PSNR by 2.09 dB over direct supervision. Adding handcrafted cues or paired image residuals changes student PSNR by $+0.003$ and $-0.27$ dB, respectively. On RRSHID, RGB-KD reaches 22.00 dB at about one quarter of the latency of two external models. With a frozen aerial detector, its 95th-percentile latency is 19.63 ms at 720p, but detection AP50:95 falls from 20.91\% to 20.75\%. These results support establishing a scene-disjoint RGB-KD baseline before adding training-time priors, and testing each front-end against direct detection before deployment.
 \end{abstract}
+\begin{IEEEkeywords}
+Remote sensing image dehazing, scene-disjoint evaluation, knowledge distillation, privileged information, aerial object detection.
+\end{IEEEkeywords}
 
 \section{Introduction}
 Haze reduces the contrast of roads, buildings and vegetation in optical satellite imagery. Large scenes are often divided into crops for supervised restoration. When adjacent crops enter different splits, the same stretch of road or group of buildings can appear in both training and test images. To evaluate a training method on unseen terrain, we first identify test crops that share ground content with training images.
@@ -56,7 +59,7 @@ We compare clear targets so that haze intensity does not determine whether two c
 
 \textbf{RRSHID.} All 304 original test crops have a match across splits. Assigning five, two and two components to training, validation and testing yields 2,173, 440 and 440 pairs, respectively. All subsequent RRSHID scores use the new test set.
 
-\textbf{RICE1.} We conduct a narrower screen for transfer evaluation. For each pair of splits, we rank exact RGB matches first, then sort by decreasing cosine similarity of mean-centered $32\times32$ grayscale thumbnails, breaking ties by increasing perceptual hash Hamming distance. Registration confirms no matches among the top 20 pairs per comparison. We retain the 100 original test images. This screen uses stricter registration criteria than the two scene audits: at least 80\% overlap, a phase peak of at least 0.30 and aligned luminance correlation of at least 0.95.
+\textbf{RICE1.} We use the 100 original test images only for zero-shot transfer and train no model on RICE1. We therefore screen for near duplicates rather than build a scene graph at 20\% overlap. For each pair of splits we rank exact RGB matches first, then sort by decreasing cosine similarity of mean-centered $32\times32$ grayscale thumbnails, breaking ties by increasing perceptual hash Hamming distance. None of the top 20 pairs per comparison meets all three criteria: at least 80\% overlap, a phase peak of at least 0.30 and aligned luminance correlation of at least 0.95.
 
 \subsection{Sensitivity to training set composition}
 We exchange 118 training pairs for the candidates connected to SateHaze1k test scenes. Both conditions use 624 training examples, matched counts by haze proxy, the same test set and the final checkpoint. Table~\ref{tab:exposure} reports the difference within each seed, averaged across three seeds.
@@ -87,8 +90,8 @@ RGB Student gains differ by only 0.03 dB between subsets. For GridDehazeNet the 
 \toprule
 Model & SateHaze1k & RRSHID & Params (M) & GMACs ($256^2$) & Latency ($512^2$, ms)\\
 \midrule
-AOD-Net & 17.91 / .7706 & --- & 0.002 & 0.11 & 0.43\\
-FFA-Net & 22.77 / .8274 & --- & 4.456 & 287.28 & 98.64\\
+AOD-Net & 17.91 / .7706 & \textemdash{} & 0.002 & 0.11 & 0.43\\
+FFA-Net & 22.77 / .8274 & \textemdash{} & 4.456 & 287.28 & 98.64\\
 GridDehazeNet & 23.04 / .8301$^*$ & 21.46 / .6686 & 0.958 & 19.20 & 69.13\\
 MixDehazeNet-S & 23.98 / .8319 & 21.88 / .6541 & 3.165 & 28.46 & 26.20\\
 DehazeFormer-S & \textbf{24.59 / .8397} & 21.86 / .6737 & 1.285 & 15.48 & 26.27\\
@@ -138,11 +141,11 @@ We reconstruct the features from this band and the three original high-frequency
 \end{figure*}
 
 \textbf{Student objective.}
-Let $\hat J_S$ and $\hat J_T$ denote the student and teacher outputs, and $F_S^s,F_T^s$ their features at relative resolution $s$. We minimize
+Let $\hat{J}_S$ and $\hat{J}_T$ denote the student and teacher outputs, and $F_S^s,F_T^s$ their features at relative resolution $s$. We minimize
 \begin{equation}
 \begin{aligned}
-\mathcal L={}&\mathcal L_{\rm Char}(\hat J_S,J)+0.05\,\mathcal L_{\rm edge}(\hat J_S,J)\\
-&+\lambda_{\rm out}\mathcal L_{\rm Char}(\hat J_S,\hat J_T)\\
+\mathcal L={}&\mathcal L_{\rm Char}(\hat{J}_S,J)+0.05\,\mathcal L_{\rm edge}(\hat{J}_S,J)\\
+&+\lambda_{\rm out}\mathcal L_{\rm Char}(\hat{J}_S,\hat{J}_T)\\
 &+\lambda_{\rm feat}\!\!\sum_{s\in\{1/2,1/8\}}\!\!
 \mathcal L_{\rm cos}(\phi_s(F_S^s),F_T^s).
 \end{aligned}
