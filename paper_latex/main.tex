@@ -1,0 +1,236 @@
+\ifdefined\RomanReview
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,cite}
+\author{Anonymous ICME Submission}
+\else
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\makeatletter
+\patchcmd{\ieeeconf@printanonymousauthors}{Anonymous submission}{Anonymous ICME Submission}{}{\errmessage{Check author block}}
+\makeatother
+\fi
+\usepackage{booktabs}
+\graphicspath{{../figures/}{../paper_assets/}}
+\title{Revisiting Efficient Remote Sensing Image Dehazing under Scene-Disjoint Evaluation}
+\begin{document}
+\maketitle
+\bstctlcite{control}
+\begin{abstract}
+Adjacent satellite crops can share ground content across training and test sets. We find training matches for 45 of 135 test crops in a SateHaze1k release and all 304 original RRSHID test crops. After grouping crops by scene, we vary the information available to a teacher while holding the student architecture fixed at 1.51 million parameters. On SateHaze1k, RGB distillation improves PSNR by 2.09 dB over direct supervision. Adding handcrafted cues or a residual derived from paired clear images changes student PSNR by $+0.003$ and $-0.27$ dB, respectively. On RRSHID, RGB-KD reaches 22.00 dB at about one quarter of the latency of two external models. With a frozen aerial detector, its 95th-percentile latency is 19.63 ms at 720p, but detection AP falls from 20.91\% to 20.75\%. We recommend testing each front-end against direct detection before deployment.
+\end{abstract}
+
+\section{Introduction}
+Haze reduces the contrast of roads, buildings and vegetation in optical satellite imagery. Large scenes are often divided into crops for supervised restoration. When adjacent crops enter different splits, the same stretch of road or group of buildings can appear in both training and test images. To evaluate a training method on unseen terrain, we first identify test crops that share ground content with training images.
+
+A second question concerns the information a compact model needs at inference. Computing a dark channel~\cite{he} for every image adds work to the processing pipeline, and bright surfaces such as white roofs can confound the estimate. Distillation~\cite{hint} offers a way to use additional information during training while deploying only an RGB student. A teacher can receive cues computed from the hazy input or a coarse residual derived from its clear counterpart. Only the latter provides information unavailable from the input alone.
+
+We examine these choices on SateHaze1k~\cite{sate}, RICE1~\cite{rice} and the paired RRSHID dataset~\cite{rr}. We then transfer the restoration models to aerial detection on HazyDet~\cite{hazy}. This final comparison asks whether a detector benefits enough from preprocessing to justify the extra time per frame. We report three findings.
+
+\textbf{Scene exposure.} Replacing training examples with crops connected to test scenes raises RGB Student PSNR by 0.61 dB at fixed training size. The increase is similar on directly exposed crops and on the remaining test images.
+
+\textbf{Student performance.} On SateHaze1k, RGB-KD gains 2.09 dB over RGB Student. Neither source of auxiliary information consistently improves on RGB-KD. On RRSHID, RGB-KD reaches 22.00 dB with 1.51 million parameters and takes 6.84 ms per $512\times512$ image.
+
+\textbf{Detection.} All five front-ends score below direct detection (Raw) in AP averaged over IoU thresholds from 0.50 to 0.95. Among the three timed dehazing front-ends, only RGB-KD meets the 33.33 ms (30 FPS) budget.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_scene_overlap_audit.pdf}
+\caption{Scene overlap in the original splits. (a,b) Registered crops share ground content despite translation. (c) Grouping the nine RRSHID components keeps matched crops together. (d) Coverage counts test images with direct matches. The asterisk marks the audited 1,035-pair RGB release. The RICE1 screen covers only the top 20 candidates per split pair.}
+\label{fig:audit}
+\end{figure*}
+
+\section{Related Work}
+\textbf{Restoration benchmarks.}
+Our study includes a compact convolutional model, AOD-Net~\cite{aod}, and two networks that fuse features across scales or channels, GridDehazeNet~\cite{grid} and FFA-Net~\cite{ffa}. We also evaluate the small variants of DehazeFormer~\cite{former} and MixDehazeNet~\cite{mix}. Comparing them on remote sensing imagery requires a choice of sampling unit. Spatial dependence can affect estimates of classification accuracy in remote sensing~\cite{space}. Here, paired clear images let us identify shared terrain directly and measure how restoration scores change when we replace training crops.
+
+\textbf{Information available during training.}
+Privileged information~\cite{vapnik} and generalized distillation~\cite{lopez} allow teachers and students to observe different inputs. Yang et al.~\cite{dual} study dual-view transfer for remote sensing dehazing. Teacher accuracy alone can be a poor guide to student performance~\cite{cho}. We separate the response of a frozen teacher to a change in input from the performance of students trained with its outputs.
+
+\textbf{Detection after restoration.}
+RESIDE~\cite{reside} includes task-driven evaluation alongside image quality metrics. Zhou et al.~\cite{zhou} report improvements for several combinations of dehazing models and detectors. We keep the detector fixed and measure the cost of adding a front-end to the same inference pipeline.
+
+\section{Scene-Disjoint Evaluation}
+\subsection{Identifying overlapping crops}
+We compare clear targets so that haze intensity does not determine whether two crops match. For SateHaze1k and RRSHID we check decoded RGB equality and estimate integer translations by full-resolution phase correlation. Within the aligned region, we compute Pearson correlations for luminance and its horizontal and vertical first differences. We require at least 20\% overlap, luminance correlation of at least 0.94 and both gradient correlations of at least 0.65. Matched crops form edges in a graph. We assign each connected component and its haze variants to one split (Fig.~\ref{fig:audit}).
+
+\textbf{SateHaze1k.} In the RGB release we examined, 45 of 135 test images directly match 67 of 900 training candidates. Following graph edges connects 118 training candidates to the test set. The graph contains six components and 22,428 direct edges, including two exact RGB matches. We retain the test set, remove those 118 candidates and reserve one scene of 158 pairs for validation, leaving 624 for training.
+
+\textbf{RRSHID.} All 304 original test crops have a match across splits. Assigning five, two and two components to training, validation and testing yields 2,173, 440 and 440 pairs, respectively. All subsequent RRSHID scores use the new test set.
+
+\textbf{RICE1.} We conduct a narrower screen for transfer evaluation. For each pair of splits, we rank exact RGB matches first, then sort by decreasing cosine similarity of mean-centered $32\times32$ grayscale thumbnails, breaking ties by increasing perceptual hash Hamming distance. Registration confirms no matches among the top 20 pairs per comparison. We retain the 100 original test images. This screen uses stricter registration criteria than the two scene audits: at least 80\% overlap, a phase peak of at least 0.30 and aligned luminance correlation of at least 0.95.
+
+\subsection{Sensitivity to training set composition}
+We exchange 118 training pairs for the candidates connected to SateHaze1k test scenes. Both conditions use 624 training examples, matched counts by haze proxy, the same test set and the final checkpoint. Table~\ref{tab:exposure} reports the difference within each seed, averaged across three seeds.
+
+\begin{table}[t]
+\caption{PSNR change after replacement (dB, mean $\pm$ sample SD)}
+\label{tab:exposure}
+\centering\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Model & All (135) & Exposed (45) & Other (90)\\
+\midrule
+RGB Student & $+0.61\pm0.15$ & $+0.59\pm0.31$ & $+0.62\pm0.08$\\
+GridDehazeNet & $+0.19\pm0.33$ & $-0.37\pm0.62$ & $+0.47\pm0.71$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For RGB Student the mean score rises from 20.91 to 21.52 dB, with positive shifts of 0.46, 0.76 and 0.61 dB. For GridDehazeNet the score rises from 23.04 to 23.24 dB, but one seed loses 0.18 dB. The corresponding mean SSIM changes are $+0.0056$ and $+0.0013$, respectively.
+
+RGB Student gains differ by only 0.03 dB between subsets. For GridDehazeNet the overall increase conceals a drop on directly exposed crops. Supplementary Fig.~S1 compares checkpoint rules. We use the scene-disjoint splits for all subsequent training comparisons.
+
+\begin{table*}[t]
+\caption{Scene-disjoint restoration and inference cost. Each dataset column reports PSNR (dB) / SSIM.}
+\label{tab:main}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrrr@{}}
+\toprule
+Model & SateHaze1k & RRSHID & Params (M) & GMACs ($256^2$) & Latency ($512^2$, ms)\\
+\midrule
+AOD-Net & 17.91 / .7706 & --- & 0.002 & 0.11 & 0.43\\
+FFA-Net & 22.77 / .8274 & --- & 4.456 & 287.28 & 98.64\\
+GridDehazeNet & 23.04 / .8301$^*$ & 21.46 / .6686 & 0.958 & 19.20 & 69.13\\
+MixDehazeNet-S & 23.98 / .8319 & 21.88 / .6541 & 3.165 & 28.46 & 26.20\\
+DehazeFormer-S & \textbf{24.59 / .8397} & 21.86 / .6737 & 1.285 & 15.48 & 26.27\\
+\midrule
+RGB Student & 20.91 / .8097$^*$ & 21.37 / .6660 & 1.512 & 4.74 & 6.81\\
+RGB-KD & 23.00 / .8259$^*$ & \textbf{22.00 / .6741}$^*$ & 1.512 & 4.74 & 6.84\\
+Prior-KD & 23.00 / .8254$^*$ & 21.93 / .6734$^*$ & 1.512 & 4.74 & 6.84\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize
+$^*$Mean over three seeds. Other scores use one run. Dashes mark models evaluated only on SateHaze1k. Bold indicates the highest PSNR and SSIM in each column. Distilled students share one inference architecture and its timing measurement.
+\end{minipage}
+\end{table*}
+
+\section{Controlled Study Design}
+\textbf{Shared architecture.}
+Both networks use a convolutional encoder and decoder with NAF blocks~\cite{naf}, three downsampling stages and skip connections. The networks use one block at each of three encoder resolutions and two at the bottleneck. The student and teacher start with 32 and 48 channels and have approximately 1.51 and 3.38 million parameters, respectively. Every student maps a hazy RGB image $I$ to a restored image using the paired clear target $J$ for supervision. Only the student runs at inference.
+
+\textbf{Auxiliary inputs.}
+RGB Student uses direct supervision. RGB-KD adds guidance from a frozen teacher trained on RGB alone. For Prior-KD, the teacher also receives a spatial map $H$ computed from $I$. For Oracle-KD, it receives a coarse residual $M$ computed from both images:
+\begin{equation}
+\begin{aligned}
+ H(I)&=\sum_{k=1}^{3} w_k\odot P_k(I),\\
+ w_k&=0.15+0.55\,\mathrm{softmax}(z)_k,\\
+ R&=\mathrm{AvgPool}_{8\times8}(\mathrm{mean}_{\mathrm{RGB}}|I-J|),\\
+ M(I,J)&=\mathrm{Up}(\mathrm{clip}(\alpha R,0,1)).
+\end{aligned}
+\label{eq:maps}
+\end{equation}
+In both cases the teacher sees the same hazy RGB image as the student. A matched clear image enters the paired residual only during training and teacher diagnostics. This distinction lets us test whether a signal that depends on the target offers a larger gain than features computed from the input.
+
+The maps $P_k$ encode dark channel, local absolute contrast and RGB color differences. We compute the dark channel over a $15\times15$ neighborhood and refine it with a guided filter. The contrast and color maps decay exponentially with the local measurements, using scales calibrated on training images. The fusion network predicts logits $z$ at each pixel. The three weights sum to one and each is at least 0.15. Pooling uses stride eight and $\mathrm{Up}$ restores the input size by bilinear interpolation. We set $\alpha=0.5/\mathrm{median}_{\mathrm{train}}(R)$ over all pooled training cells, giving $\alpha\approx2.27$ on SateHaze1k.
+
+\textbf{Teacher modulation.}
+After the first downsampling stage and at the bottleneck, we apply a two-dimensional Haar transform to the features. We resize the auxiliary map to the low-frequency band by bilinear interpolation and denote the result by $A$. A zero-initialized $1\times1$ convolution produces spatial gain and bias maps $\gamma$ and $\beta$. We update the low-frequency band as
+\begin{equation}
+\widetilde F_{LL}=[1+\rho(2A-1)+\gamma(A)]\odot F_{LL}+\beta(A).
+\label{eq:haar}
+\end{equation}
+We reconstruct the features from this band and the three original high-frequency bands. The RGB teacher always receives $A=0$ with $\rho=0$. Both auxiliary teachers use $\rho=0.02$. During training of the teacher for Oracle-KD, we independently zero the entire residual map with probability 0.5 per sample. Oracle-KD and Zero-KD share this frozen teacher. Only the former supplies $M$ during distillation. Comparing Oracle-KD with RGB-KD changes both the teacher and the information it receives. Comparing Oracle-KD with Zero-KD changes only the input to a single teacher. For Zero-KD the fixed gain term in~\eqref{eq:haar} is $-0.02$, and the teacher retains the weights learned with paired guidance.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_prior_ablation_and_intervention.pdf}
+\caption{Teacher interventions and student outcomes. (a) Validation PSNR with the original, zeroed or shuffled auxiliary map. (b) Student test PSNR on SateHaze1k. (c) Paired changes by seed. Both RRSHID rows compare Prior-KD with RGB-KD.}
+\label{fig:prior}
+\end{figure*}
+
+\textbf{Student objective.}
+Let $\hat J_S$ and $\hat J_T$ denote the student and teacher outputs, and $F_S^s,F_T^s$ their features at relative resolution $s$. We minimize
+\begin{equation}
+\begin{aligned}
+\mathcal L={}&\mathcal L_{\rm Char}(\hat J_S,J)+0.05\,\mathcal L_{\rm edge}(\hat J_S,J)\\
+&+\lambda_{\rm out}\mathcal L_{\rm Char}(\hat J_S,\hat J_T)\\
+&+\lambda_{\rm feat}\!\!\sum_{s\in\{1/2,1/8\}}\!\!
+\mathcal L_{\rm cos}(\phi_s(F_S^s),F_T^s).
+\end{aligned}
+\label{eq:loss}
+\end{equation}
+The Charbonnier loss uses $\epsilon=10^{-3}$. The edge term sums the mean absolute errors of horizontal and vertical first differences. Each adapter $\phi_s$ aligns channels with two $1\times1$ convolutions separated by GELU. We average one minus the cosine similarity of channel vectors over spatial positions. Both distillation weights are zero for RGB Student and 0.1 for all four distilled students.
+
+These adapters operate only during training. Increasing the teacher input dimension or adding a feature loss therefore leaves the student's forward pass unchanged.
+
+We train on batches of eight $256\times256$ crops with AdamW. The learning rate stays at $2\times10^{-4}$ for 80 epochs and follows a cosine schedule to $10^{-6}$ over the final 20 epochs.
+
+\section{Results}
+\subsection{Within-domain restoration}
+Each column of Table~\ref{tab:main} uses the same dataset for training and testing. We report mean per-image PSNR and SSIM at epoch 100. For paired comparisons, we fix teacher weights and report the mean and sample standard deviation of differences within student seeds 42, 123 and 2026. External models use their own training recipes on the same splits. We time full models on an RTX 4090 in FP32 with batch size one, averaging 200 synchronized runs after 50 warm-ups.
+
+We distinguish architectural cost from elapsed time. The student requires 4.74 billion multiply--accumulate operations per $256\times256$ input. GridDehazeNet has fewer parameters (0.96 versus 1.51 million) but requires 19.20 billion operations at the same resolution. The ordering by parameter count alone thus differs from the ordering by latency.
+
+On SateHaze1k, RGB-KD improves on RGB Student by $2.09\pm0.16$ dB and $0.0162\pm0.0013$ SSIM. RGB-KD trails GridDehazeNet by 0.04 dB while taking 6.84 versus 69.13 ms. DehazeFormer-S leads RGB-KD by 1.59 dB. On RRSHID, RGB-KD reaches 22.00 dB compared with 21.88 and 21.86 dB for MixDehazeNet-S and DehazeFormer-S, both of which take about 26 ms.
+
+\subsection{Teacher response and student gains}
+Zeroing the auxiliary input on SateHaze1k validation images reduces the prior teacher's PSNR by 0.21 dB and the paired teacher's PSNR from 27.44 to 24.26 dB. Shuffling the maps instead changes PSNR by $-0.05$ and $-8.54$ dB, respectively (Fig.~\ref{fig:prior}a). Shuffling the handcrafted prior on RRSHID changes validation PSNR by just $+0.004$ dB.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3_efficiency_and_deployment.pdf}
+\caption{Two timing protocols. (a) RRSHID restoration versus mean FP32 latency at $512\times512$. Marker size indicates parameter count. (b) Detection versus 95th-percentile FP16 pipeline latency at 720p. The dashed line marks the 30 FPS budget.}
+\label{fig:cost}
+\end{figure*}
+
+The two interventions answer different questions. A zero map removes the signal entirely, whereas permuting residual cells preserves their values while changing their location. The latter causes the larger drop for the paired teacher. We next compare students on the test split, using the same RGB input at inference in every condition.
+
+The corresponding students show little benefit from the extra inputs (Fig.~\ref{fig:prior}b,c). Relative to RGB-KD, Prior-KD changes test PSNR by $+0.003\pm0.085$ dB on SateHaze1k and $-0.07\pm0.05$ dB on RRSHID. On the thick-haze subset of RRSHID the change is $-0.28\pm0.44$ dB, with one positive difference in three runs.
+
+Rounding both SateHaze1k scores to 23.00 dB in Table~\ref{tab:main} hides a change in sign across seeds. Prior-KD changes PSNR by $-0.085$, $+0.011$ and $+0.084$ dB relative to RGB-KD. On RRSHID the three differences are all negative, despite the positive change for one seed on thick haze.
+
+Oracle-KD and Zero-KD average 22.73 and 22.93 dB on SateHaze1k. Oracle-KD trails RGB-KD in all three runs by an average of $0.27\pm0.14$ dB. Holding the teacher fixed, the paired differences between Oracle-KD and Zero-KD are $+0.15$, $-0.44$ and $-0.30$ dB. The teacher responds strongly to spatial alignment, yet access to the aligned residual yields no consistent student gain.
+
+In an exploratory run with 48 initial student channels, Oracle-KD trails RGB-KD at the same width by 0.21 dB. For the original width, selecting checkpoints by peak PSNR on the single validation scene changes the Oracle-KD minus Zero-KD contrast from $-0.20\pm0.30$ to $+0.02\pm1.05$ dB.
+
+\subsection{Transfer without adaptation}
+When trained on SateHaze1k and tested on RRSHID, RGB Student and RGB-KD reach only 8.29 and 8.27 dB, a paired change of $-0.02\pm0.19$ dB. On RICE1 they reach 18.63 and 18.73 dB, a change of $+0.10\pm0.36$ dB. For comparison, training RGB-KD on RRSHID raises its score there to 22.00 dB. Reporting the absolute values separates two effects: a small difference between training methods can coexist with a large loss in quality when the source dataset changes. Neither target reproduces the 2.09 dB improvement observed in the source domain.
+
+\subsection{Aerial detection and latency}
+We place each RRSHID front-end before a frozen YOLO11s adapted to clear aerial images. After fixing the detector and postprocessing, we evaluate all conditions once on 200 held-out HazyDet v2 images. Raw passes the input directly to the same detector. We report AP at IoU 0.50 and the average over thresholds from 0.50 to 0.95 in steps of 0.05.
+
+\begin{table}[t]
+\caption{HazyDet v2 blind evaluation and 720p latency}
+\label{tab:det}
+\centering\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Front-end & AP50 (\%) & AP50:95 (\%) & p95 (ms)\\
+\midrule
+Raw & 31.29 & \textbf{20.91} & \textbf{8.27}\\
+RGB Student & \textbf{32.14} & 20.52 & ---\\
+RGB-KD & 31.58 & 20.75 & 19.63\\
+Prior-KD & 30.77 & 20.29 & ---\\
+MixDehazeNet-S & 25.23 & 16.59 & 60.18\\
+DehazeFormer-S & 29.40 & 19.32 & 64.19\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright
+Dashes indicate untimed pipelines. RGB Student and Prior-KD share the inference architecture of RGB-KD.
+\end{table}
+
+RGB-KD raises AP50 from 31.29\% to 31.58\%, but AP50:95 falls from 20.91\% to 20.75\% (Table~\ref{tab:det}). All five front-ends fall below Raw on AP50:95. With the original COCO weights, all five also fall below Raw on both metrics (31.89\% and 21.76\%, respectively).
+
+The choice of IoU threshold also changes which model ranks first. RGB Student attains the highest AP50 at 32.14\%, followed by RGB-KD at 31.58\%. Averaging over the full range of thresholds reverses their order and places Raw above both. The gain at IoU 0.50 alone would favor inserting a front-end.
+
+Figure~\ref{fig:cost} distinguishes restoration time from the full detection pipeline. We measure GPU-resident 720p frames in FP16 at batch size one on an RTX 4090. After 30 warm-up frames we time 120 frames with synchronization, including resizing, detection and nonmaximum suppression but excluding host transfer and video I/O. RGB-KD takes 19.63 ms at the 95th percentile. Both external front-ends exceed 60 ms. Raw achieves the highest AP50:95 and the lowest measured latency.
+
+Zhou et al.~\cite[Table~16]{zhou} report an AP50:95 increase from 39.5\% to 44.0\% when DehazeFormer precedes Faster R-CNN trained on clear images. Here, DehazeFormer-S reduces AP50:95 from 20.91\% to 19.32\% with YOLO11s. The front-end version, detector and test images differ. These results motivate evaluating the intended combination before deployment.
+
+Figure~\ref{fig:examples} illustrates why individual frames and aggregate scores can suggest different choices. On the satellite crop RGB-KD improves PSNR by 0.71 dB over RGB Student, while SSIM changes from 0.669 to 0.668. In the aerial frame RGB-KD detects six of 18 objects with no false positives. Raw detects five with three false positives, although it leads on aggregate AP50:95.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{fig4_qualitative_comparison.pdf}
+\caption{Examples selected after evaluation. (a) A moderate-haze RRSHID crop with PSNR and SSIM. (b) A HazyDet v2 frame with true positives, misses and false positives at a fixed confidence threshold. The supplement specifies the selection criteria.}
+\label{fig:examples}
+\end{figure*}
+
+\section{Conclusion and Limitations}
+Grouping crops by scene exposes a distinction between the benefit of distillation and the incremental value of teacher inputs. On SateHaze1k, RGB-KD gains 2.09 dB over direct supervision, while extra teacher information yields no consistent improvement. On RRSHID, RGB-KD reaches 22.00 dB at roughly one quarter of the $512\times512$ latency of MixDehazeNet-S and DehazeFormer-S (6.84 versus about 26 ms). It meets the detection deadline, but Raw leads on AP50:95.
+
+The audit covers the releases and registration thresholds studied here, with a limited shortlist for RICE1. Replacement changes training content, and the 45 directly exposed crops coincide with the moderate-haze subset. The contrast therefore mixes scene exposure with changes in content and haze composition across test subsets. Three seeds measure student variation conditional on fixed teachers and training objectives. Detection and timing results pertain to the evaluated front-ends, detectors, sample and hardware.
+
+\IEEEtriggeratref{9}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

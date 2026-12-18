@@ -1,0 +1,90 @@
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\usepackage{booktabs,multicol}
+\makeatletter
+\patchcmd{\ieeeconf@printanonymousauthors}{Anonymous submission}{Anonymous ICME Submission}{}{\errmessage{Check author block}}
+\makeatother
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\title{Supplementary Material for Revisiting Efficient Remote Sensing Image Dehazing under Scene-Disjoint Evaluation}
+\begin{document}
+\onecolumn
+\maketitle
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.94\linewidth]{../figures/fig_s1_exposure_and_selection.pdf}
+\caption{Training set replacement and checkpoint selection. The 45 directly exposed SateHaze1k images are the moderate-haze subset. The other 90 images comprise thin and thick haze. Differences use paired student seeds.}
+\label{fig:sensitivity}
+\end{figure}
+\begin{multicols}{2}
+\section{Evaluation protocol}
+\textbf{What was fixed.}
+Results for the initial seed (42) and satellite evaluations were available before we specified the two additional seeds (123 and 2026) and the first HazyDet v2 blind evaluation. We fixed the splits, training recipes, seed-42 teacher checkpoints and prior fusion for these repetitions. The width-48 comparison and single-run external baselines are exploratory.
+
+\textbf{Paired estimates.}
+For each seed we average per-image scores over the same test set before subtracting the reference score. We then average the three differences and report their sample standard deviation with denominator two. Crops and target domains do not count as additional seeds. Epoch 100 is primary for all comparisons and is the only checkpoint used for transfer. The alternative selects the highest validation PSNR independently for each run.
+
+\textbf{Sensitivity.}
+For Oracle-KD minus Zero-KD, validation selection changes the mean from $-0.196$ to $+0.016$ dB. Only seed 42 gives a positive difference under either rule. The shift in the mean is driven by this seed, whose difference grows from $+0.146$ to $+1.227$ dB. For GridDehazeNet, replacing training crops changes mean PSNR by $+0.192$ dB at epoch 100 and $-0.115$ dB after validation selection.
+
+\textbf{Registration.}
+The RICE1 shortlist uses a 63-bit perceptual hash from AC coefficients of the discrete cosine transform. The first 20 pairs for each of training versus validation, training versus test and validation versus test undergo separate registration checks. For the two exhaustive scene audits, connected components include indirect matches. In the RRSHID graph, components 1, 2, 3, 5 and 7 form the training set, 8 and 9 form the validation set, and 4 and 6 form the test set.
+\end{multicols}
+\clearpage
+\begin{table}[t]
+\centering
+\caption{Paired PSNR differences in dB. Values are rounded after subtraction. The first four rows use SateHaze1k.}
+\label{tab:paired}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Contrast & 42 & 123 & 2026 & Mean $\pm$ SD\\
+\midrule
+RGB-KD minus RGB Student & $+2.250$ & $+1.935$ & $+2.092$ & $+2.092\pm0.157$\\
+Prior-KD minus RGB-KD & $-0.085$ & $+0.011$ & $+0.084$ & $+0.003\pm0.085$\\
+Oracle-KD minus RGB-KD & $-0.132$ & $-0.405$ & $-0.272$ & $-0.270\pm0.136$\\
+Oracle-KD minus Zero-KD & $+0.146$ & $-0.438$ & $-0.296$ & $-0.196\pm0.305$\\
+\midrule
+Prior-KD minus RGB-KD, RRSHID & $-0.020$ & $-0.059$ & $-0.125$ & $-0.068\pm0.053$\\
+Prior-KD minus RGB-KD, thick haze on RRSHID & $+0.229$ & $-0.528$ & $-0.547$ & $-0.282\pm0.442$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering
+\caption{Detection on the same 200 frames with two frozen YOLO11s checkpoints. All entries are percentages.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Clear aerial adaptation} & \multicolumn{2}{c}{COCO weights}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Front-end & AP50 & AP50:95 & AP50 & AP50:95\\
+\midrule
+Raw & 31.29 & \textbf{20.91} & \textbf{31.89} & \textbf{21.76}\\
+RGB Student & \textbf{32.14} & 20.52 & 25.57 & 17.16\\
+RGB-KD & 31.58 & 20.75 & 26.96 & 18.39\\
+Prior-KD & 30.77 & 20.29 & 26.82 & 18.28\\
+MixDehazeNet-S & 25.23 & 16.59 & 26.18 & 17.57\\
+DehazeFormer-S & 29.40 & 19.32 & 27.92 & 19.20\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{multicols}{2}
+\section{Training details}
+The local contrast is the absolute deviation from the mean luminance in a $15\times15$ window. We average the absolute red--green and red--blue channel differences for the color cue. We refine both maps and the dark channel with a luminance-guided filter (radius 15, regularization 0.01). For either refined contrast or color measurement $x$, the corresponding prior is $\exp(-x\log(2)/m)$ with training median $m$ specific to that cue.
+
+We use the published structure of MixDehazeNet-S with an absolute reconstruction loss and a contrastive loss weighted by 0.1. GridDehazeNet and DehazeFormer-S use a constant learning rate of $2\times10^{-4}$ with the Charbonnier and edge terms. These comparisons measure the models under their respective training recipes. The controlled teacher comparisons use a common student recipe.
+\section{Blind detection}
+Before opening the test set, we compared two implementations of nonmaximum suppression on cloned predictions for 400 development images. The checks covered Raw and Prior-KD with the adapted detector. We required absolute differences of at most 0.002 in AP50, AP50:95 and each class AP50 on the unit scale. The observed maximum difference was zero.
+
+We evaluated the 200 test images once using the original JPEG dimensions, a 640-pixel detector canvas, confidence threshold 0.001 and suppression IoU 0.70. All front-ends used the final RRSHID checkpoint from seed 42. The adapted detector was primary. The COCO checkpoint tested sensitivity to detector training.
+
+\section{Selection of Fig.~4}
+We selected both examples after evaluation. Tables in the main paper report the full test sets.
+
+\textbf{Satellite crop.}
+We started with 71 moderate or thick haze pairs for which RGB-KD and Prior-KD differed by at most 0.18 dB. We required a gain of 0.5 to 1.2 dB over RGB Student and agreement with archived RGB-KD PSNR within 0.002 dB. After previewing the images we required a mean channel standard deviation of at least 0.05 for visibility. Among three candidates, we minimized the sum of the largest absolute gap to either external model, the absolute gap to Prior-KD and 0.3 times the absolute deviation of the gain from 0.85 dB. The crop belongs to test component 4. Scores precede PNG rounding.
+
+\textbf{Aerial frame.}
+We matched detections to unused targets of the same class in descending confidence order at IoU $\geq0.50$, using a display threshold of 0.25. Errors count false positives plus missed targets. All 32 eligible frames contained 8--20 targets, had aspect ratios within 0.12 of $16{:}9$ and had fewer RGB-KD errors than at least one external front-end. We ranked candidates first by whether that difference held for both external models, then by distinct counts from Raw, aspect ratio within 0.015 of $16{:}9$, proximity to 14 targets, lower grayscale standard deviation and image ID. The panels show detector inputs without padding.
+\end{multicols}
+\end{document}
